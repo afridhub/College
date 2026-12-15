@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java Programming সাজেশন ও উত্তরমালা | Exam Prep</title>
+
+  <!-- Google Fonts: Hind Siliguri, Noto Sans Bengali, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar & smooth transitions */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.7);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Syntax Highlighting Colors */
+    .tok-kw { color: #c084fc; font-weight: 500; }     /* Keywords */
+    .tok-type { color: #38bdf8; }                   /* Types & Classes */
+    .tok-str { color: #4ade80; }                    /* Strings */
+    .tok-num { color: #fb923c; }                    /* Numbers */
+    .tok-com { color: #94a3b8; font-style: italic; }/* Comments */
+    .tok-ann { color: #facc15; }                    /* Annotations */
+
+    /* Card entry animation */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-card {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Title & Badge -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+              Java Programming সাজেশন ও উত্তরমালা
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              গুরুত্বপূর্ণ প্রশ্নোত্তর ও প্রোগ্রাম • <span id="headerCounter" class="font-semibold text-indigo-600 dark:text-indigo-400">মোট ৩১টি প্রশ্ন</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Action Controls: Self-Test Mode & Dark Mode -->
+        <div class="flex items-center gap-2">
+          <!-- Study / Self-Test Mode Toggle -->
+          <button
+            id="selfTestBtn"
+            onclick="toggleSelfTestMode()"
+            class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-150 bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-700"
+            title="Self-Test Mode চালু করলে সব উত্তর লুকানো থাকবে, ক্লিক করে উত্তর যাচাই করতে পারবেন"
+          >
+            <svg id="selfTestIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            <span id="selfTestLabel">Self-Test Mode: OFF</span>
+          </button>
+
+          <!-- Dark/Light Theme Toggle -->
+          <button
+            id="themeToggleBtn"
+            onclick="toggleTheme()"
+            class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+            aria-label="Toggle Dark Mode"
+            title="ডার্ক / লাইট মোড পরিবর্তন করুন"
+          >
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Bulk Controls Row -->
+      <div class="mt-3.5 flex flex-col sm:flex-row gap-2.5">
+        <!-- Search Box -->
+        <div class="relative flex-1">
+          <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400 pointer-events-none">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="প্রশ্ন, উত্তর বা কোড খুঁজুন (যেমন: JVM, Operator, Inheritance, বৃত্ত...)"
+            class="w-full pl-10 pr-9 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-slate-800 transition-all"
+          />
+          <button
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            class="hidden absolute inset-y-0 right-2.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 px-1"
+            title="সার্চ মুছুন"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Expand All / Collapse All & Bookmarks Filter -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="bookmarkFilterBtn"
+            onclick="toggleBookmarkFilter()"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-amber-900/20 transition-colors"
+            title="সংরক্ষিত / রিভিশন প্রশ্ন দেখুন"
+          >
+            <svg id="bookmarkFilterStar" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+            </svg>
+            <span>Revision</span>
+            <span id="bookmarkCountBadge" class="px-1.5 py-0.5 text-xs rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 font-bold">0</span>
+          </button>
+
+          <button
+            id="expandCollapseAllBtn"
+            onclick="toggleAllAnswers()"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+          >
+            <svg id="expandCollapseIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+            </svg>
+            <span id="expandCollapseText">সব বন্ধ করুন</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <nav id="categoryTabs" class="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Question Categories">
+        <!-- Populated dynamically by JS -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Self-Test Banner (visible when active) -->
+  <div id="selfTestBanner" class="hidden bg-indigo-600 text-white text-xs sm:text-sm py-2 px-4 text-center shadow-inner">
+    <div class="max-w-5xl mx-auto flex items-center justify-center gap-2 flex-wrap">
+      <span class="font-semibold">Self-Test Mode চালু আছে:</span>
+      <span>নিজেকে যাচাই করতে প্রতিটি প্রশ্নের কার্ডে ক্লিক করে উত্তর দেখুন।</span>
+      <button onclick="toggleSelfTestMode()" class="underline font-bold ml-1 hover:text-indigo-200">বন্ধ করুন</button>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- Status & Quick Summary Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <div id="statusSummary">দেখানো হচ্ছে <strong class="text-slate-800 dark:text-slate-200">৩১</strong> টি প্রশ্ন</div>
+      <div class="flex items-center gap-3">
+        <span id="studyProgressText" class="hidden sm:inline">রিভিশন মার্ক করা হয়েছে: <strong id="revisionCountText" class="text-amber-600 dark:text-amber-400">0</strong>/31</span>
+      </div>
+    </div>
+
+    <!-- Questions List Container -->
+    <div id="questionsContainer" class="space-y-4">
+      <!-- Cards rendered dynamically -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">কোনো প্রশ্ন পাওয়া যায়নি</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">আপনার সার্চ শব্দ বা ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।</p>
+      <button onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">
+        সব ফিল্টার রিসেট করুন
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-5 px-4 mt-10">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <p>Java Programming পরীক্ষার প্রস্তুতি গাইড • ৩১টি গুরুত্বপূর্ণ প্রশ্ন ও উত্তর</p>
+      <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium flex items-center gap-1">
+        <span>উপরে ফিরে যান</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 dark:bg-slate-800 text-white px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 text-sm font-medium flex items-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toastMessage">কপি করা হয়েছে!</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Complete Dataset of all 31 Important Questions & Answers
+     * Categories:
+     * - 'very_short': অতি সংক্ষিপ্ত প্রশ্ন (10)
+     * - 'short': সংক্ষিপ্ত প্রশ্ন (10)
+     * - 'descriptive': রচনামূলক প্রশ্ন (2)
+     * - 'program': প্রোগ্রাম (9)
+     */
+    const QUESTIONS_DATA = [
+      // ==================== অতি সংক্ষিপ্ত প্রশ্ন (10) ====================
+      {
+        id: 'vs-1',
+        category: 'very_short',
+        number: '১',
+        question: 'JDK কী?',
+        answerBlocks: [
+          {
+            type: 'text',
+            content: '<strong>JDK (Java Development Kit)</strong> হলো এমন একটি সফটওয়্যার প্যাকেজ, যা দিয়ে জাভা প্রোগ্রাম তৈরি, কম্পাইল, ডিবাগ এবং রান করা হয়। এতে JRE, কম্পাইলার (<code>javac</code>), ডিবাগার এবং অন্যান্য ডেভেলপমেন্ট টুলস থাকে।'
+          }
+        ]
+      },
+      {
+        id: 'vs-2',
+        category: 'very_short',
+        number: '২',
+        question: 'JVM বলতে কী বুঝায়? (অথবা, Java কে JVM বলা হয় কেন?)',
+        answerBlocks: [
+          {
+            type: 'text',
+            content: '<strong>JVM (Java Virtual Machine)</strong> হলো একটি ভার্চুয়াল কম্পিউটার পরিবেশ যা কম্পাইল করা Java Byte Code-কে মেশিন কোডে রূপান্তর করে এবং রান করে। এটি প্ল্যাটফর্ম-নির্ভর হলেও জাভাকে প্ল্যাটফর্ম-স্বাধীন (<em>"Write Once, Run Anywhere"</em>) করতে সাহায্য করে বলে একে ভার্চুয়াল মেশিন বলা হয়।'
+          }
+        ]
+      },
+      {
+        id: 'vs-3',
+        category: 'very_short',
+        number: '৩',
+        question: 'জাভা বাইট কোড (Java Byte Code) কী?',
+        answerBlocks: [
+          {
+            type: 'text',
+            content: 'জাভা সোর্স কোড (<code>.java</code>) কম্পাইল করার পর যে মধ্যবর্তী প্ল্যাটফর্ম-স্বাধীন কোড (<code>.class</code> ফাইলে) তৈরি হয়, তাকে <strong>Java Byte Code</strong> বলে। এটি সরাসরি হার্ডওয়্যারে না চলে JVM-এর মাধ্যমে রান হয়।'
+          }
+        ]
+      },
+      {
+        id: 'vs-4',
+        category: 'very_short',
+        number: '৪',
+        question: 'প্রিমিটিভ ও নন-প্রিমিটিভ ডাটা টাইপ কাকে বলে? (অথবা, Primitive Data Type বলতে কী বুঝায়?)',
+        answerBlocks: [
+          {
+            type: 'list',
+            items: [
+              '<strong>Primitive Data Type:</strong> জাভার মৌলিক ও পূর্বনির্ধারিত ডাটা টাইপ, যা সরাসরি মেমোরিতে সাধারণ মান (যেমন: <code>byte</code>, <code>short</code>, <code>int</code>, <code>long</code>, <code>float</code>, <code>double</code>, <code>char</code>, <code>boolean</code>) সংরক্ষণ করে।',
+              '<strong>Non-Primitive Data Type:</strong> যে ডাটা টাইপগুলো প্রিমিটিভ টাইপ থেকে তৈরি বা রেফারেন্সের মাধ্যমে অবজেক্ট/মেমোরি ঠিকানা নির্দেশ করে, যেমন: <code>String</code>, <code>Array</code>, <code>Class</code>, <code>Interface</code>।'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'vs-5',
+        category: 'very_short',
+        number: '৫',
+        question: 'স্কোপ ও লাইফ টাইম বলতে কী বুঝায়? (অথবা, ভেরিয়েবল লাইফটাইম বলতে কী বুঝ? / Variable এর Life Time কী?)',
+        answerBlocks: [
+          {
+            type: 'list',
+            items: [
+              '<strong>Scope:</strong> প্রোগ্রামের যে অংশ বা ব্লকের ভেতর থেকে একটি ভেরিয়েবল অ্যাক্সেস বা ব্যবহার করা যায়, সেটিই তার স্কোপ।',
+              '<strong>Life Time:</strong> একটি ভেরিয়েবল মেমোরিতে তৈরি হওয়া থেকে শুরু করে ধ্বংস বা গার্বেজ কালেক্ট হওয়া পর্যন্ত যতক্ষণ টিকে থাকে, সেই সময়কালই তার লাইফ টাইম।'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'vs-6',
+        category: 'very_short',
+        number: '৬',
+        question: 'Keyword কী? কয়েকটি Keyword এর নাম লেখ।',
+        answerBlocks: [
+          {
+            type: 'text',
+            content: '<strong>Keyword</strong> হলো জাভার পূর্বনির্ধারিত সংরক্ষিত শব্দ, যাদের নিজস্ব নির্দিষ্ট অর্থ রয়েছে এবং এগুলো ভেরিয়েবল, ক্লাস বা মেথডের নাম হিসেবে ব্যবহার করা যায় না। যেমন: <code>class</code>, <code>public</code>, <code>static</code>, <code>void</code>, <code>if</code>, <code>else</code>, <code>for</code>, <code>while</code>, <code>try</code>, <code>catch</code>।'
+          }
+        ]
+      },
+      {
+        id: 'vs-7',
+        category: 'very_short',
+        number: '৭',
+        question: 'Operator বলতে কী বুঝায়?',
+        answerBlocks: [
+          {
+            type: 'text',
+            content: '<strong>Operator</strong> হলো বিশেষ চিহ্ন বা প্রতীক, যা ভেরিয়েবল বা ভ্যালু (অপারেন্ড)-এর ওপর নির্দিষ্ট গাণিতিক, লজিক্যাল বা অন্যান্য অপারেশন সম্পন্ন করে।'
+          }
+        ]
+      },
+      {
+        id: 'vs-8',
+        category: 'very_short',
+        number: '৮',
+        question: 'ইউনারি ও বাইনারি অপারেটর বলতে কী বুঝ?',
+        answerBlocks: [
+          {
+            type: 'list',
+            items: [
+              '<strong>Unary Operator:</strong> যে অপারেটর মাত্র একটি অপারেন্ডের ওপর কাজ করে, যেমন: <code>++</code>, <code>--</code>, <code>+</code>, <code>-</code>, <code>!</code>।',
+              '<strong>Binary Operator:</strong> যে অপারেটর দুটি অপারেন্ডের ওপর কাজ করে, যেমন: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>, <code>&&</code>, <code>||</code>।'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'vs-9',
+        category: 'very_short',
+        number: '৯',
+        question: 'Conditional Control Flow Statement বলতে কী বুঝায়?',
+        answerBlocks: [
+          {
+            type: 'text',
+            content: 'যে স্টেটমেন্ট কোনো শর্ত (condition) সত্য বা মিথ্যা যাচাই করে প্রোগ্রামের নির্বাহের পথ নির্ধারণ করে, তাকে <strong>Conditional Control Flow Statement</strong> বলে। যেমন: <code>if</code>, <code>if-else</code>, <code>else if</code>, <code>switch</code>।'
+          }
+        ]
+      },
+      {
+        id: 'vs-10',
+        category: 'very_short',
+        number: '১০',
+        question: 'জাভা ভাষায় অ্যারে ডিক্লেয়ার করার স্টেটমেন্ট লেখ। (অথবা, Java Program এ Array ঘোষণার একটি Statement লেখ। / Java তে Array declaration করে দেখাও।)',
+        answerBlocks: [
+          {
+            type: 'code',
+            code: `int[] numbers;`
+          }
+        ]
+      },
+
+      // ==================== সংক্ষিপ্ত প্রশ্ন (10) ====================
+      {
+        id: 'sh-1',
+        category: 'short',
+        number: '১',
+        question: 'জাভা ভার্চুয়াল মেশিন (JVM) ব্যবহার করা হয় কেন? ব্যাখ্যা কর। (অথবা, Java একটি Virtual Machine (VM)- ব্যাখ্যা কর। / Java কে JVM বলার কারণ ব্যাখ্যা কর।)',
+        answerBlocks: [
+          {
+            type: 'text',
+            content: 'জাভা প্রোগ্রামকে বিভিন্ন অপারেটিং সিস্টেমে (Windows, Linux, macOS) পুনরায় না লিখে চালানোর জন্য <strong>JVM</strong> ব্যবহার করা হয়। জাভা কম্পাইলার সোর্স কোডকে Byte Code-এ রূপান্তর করে, আর প্রতিটি প্ল্যাটফর্মের নিজস্ব JVM সেই Byte Code পড়ে সংশ্লিষ্ট সিস্টেমের উপযোগী মেশিন কোডে রূপান্তর করে চালায়। যেহেতু এটি ফিজিক্যাল হার্ডওয়্যার না হয়ে সফটওয়্যার মাধ্যমে একটি প্রসেসরের কাজ করে, তাই একে ভার্চুয়াল মেশিন বলা হয়।'
+          }
+        ]
+      },
+      {
+        id: 'sh-2',
+        category: 'short',
+        number: '২',
+        question: 'জাভা ও সি++ এর মধ্যে পার্থক্য লেখ।',
+        answerBlocks: [
+          {
+            type: 'list',
+            items: [
+              '<strong>প্ল্যাটফর্ম নির্ভরতা:</strong> জাভা প্ল্যাটফর্ম-স্বাধীন (Byte Code + JVM), আর C++ সাধারণত প্ল্যাটফর্ম-নির্ভর।',
+              '<strong>মেমোরি ব্যবস্থাপনা:</strong> জাভাতে স্বয়ংক্রিয় Garbage Collection আছে; C++-এ ম্যানুয়াল মেমোরি ব্যবস্থাপনা (<code>new</code>/<code>delete</code>) ও পয়েন্টার ব্যবহৃত হয়।',
+              '<strong>ইনহেরিটেন্স:</strong> জাভা একাধিক ক্লাস থেকে সরাসরি Multiple Inheritance সমর্থন করে না (Interface ব্যবহার করা হয়), কিন্তু C++ Multiple Inheritance সমর্থন করে।',
+              '<strong>Operator Overloading:</strong> জাভায় Operator Overloading নেই, কিন্তু C++-এ আছে।'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sh-3',
+        category: 'short',
+        number: '৩',
+        question: 'Variable Declaration এর নিয়ম লেখ। (অথবা, Java Variable তৈরির নিয়মাবলি লেখ।)',
+        answerBlocks: [
+          {
+            type: 'list',
+            items: [
+              'ভেরিয়েবলের নামের শুরুতে অক্ষর (A–Z, a–z), আন্ডারস্কোর (<code>_</code>) বা ডলার সাইন (<code>$</code>) থাকতে পারে; সংখ্যা দিয়ে শুরু করা যায় না।',
+              'নামের মাঝে স্পেস বা বিশেষ চিহ্ন (<code>@</code>, <code>#</code>, <code>-</code> ইত্যাদি) ব্যবহার করা যায় না।',
+              'কোনো জাভা Keyword ভেরিয়েবলের নাম হতে পারে না।',
+              'জাভা কেস-সেন্সিটিভ, তাই <code>age</code> ও <code>Age</code> আলাদা ভেরিয়েবল।',
+              'ব্যবহারের আগে ডাটা টাইপসহ ডিক্লেয়ার করতে হয় (যেমন: <code>int count = 10;</code>)।'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sh-4',
+        category: 'short',
+        number: '৪',
+        question: 'Java তে Bitwise Operator গুলো প্রতীকসহ উল্লেখ কর।',
+        answerBlocks: [
+          {
+            type: 'list',
+            items: [
+              '<strong>Bitwise AND:</strong> <code>&amp;</code>',
+              '<strong>Bitwise OR:</strong> <code>|</code>',
+              '<strong>Bitwise XOR:</strong> <code>^</code>',
+              '<strong>Bitwise NOT (Complement):</strong> <code>~</code>',
+              '<strong>Signed Left Shift:</strong> <code>&lt;&lt;</code>',
+              '<strong>Signed Right Shift:</strong> <code>&gt;&gt;</code>',
+              '<strong>Unsigned Right Shift:</strong> <code>&gt;&gt;&gt;</code>'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sh-5',
+        category: 'short',
+        number: '৫',
+        question: 'if-else স্টেটমেন্টের ফরম্যাট লেখ।',
+        answerBlocks: [
+          {
+            type: 'code',
+            code: `if (condition) {
+    // শর্ত সত্য হলে চলবে
+} else {
+    // শর্ত মিথ্যা হলে চলবে
+}`
+          }
+        ]
+      },
+      {
+        id: 'sh-6',
+        category: 'short',
+        number: '৬',
+        question: 'else if স্টেটমেন্টের ফরম্যাট লেখ।',
+        answerBlocks: [
+          {
+            type: 'code',
+            code: `if (condition1) {
+    // প্রথম শর্ত সত্য হলে চলবে
+} else if (condition2) {
+    // দ্বিতীয় শর্ত সত্য হলে চলবে
+} else {
+    // কোনো শর্তই সত্য না হলে চলবে
+}`
+          }
+        ]
+      },
+      {
+        id: 'sh-7',
+        category: 'short',
+        number: '৭',
+        question: 'Switch Statement এর Format লেখ।',
+        answerBlocks: [
+          {
+            type: 'code',
+            code: `switch (expression) {
+    case value1:
+        // statements
+        break;
+    case value2:
+        // statements
+        break;
+    default:
+        // default statements
+}`
+          }
+        ]
+      },
+      {
+        id: 'sh-8',
+        category: 'short',
+        number: '৮',
+        question: 'While Statement এর Syntax লেখ।',
+        answerBlocks: [
+          {
+            type: 'code',
+            code: `while (condition) {
+    // শর্ত সত্য থাকা পর্যন্ত চলবে
+}`
+          }
+        ]
+      },
+      {
+        id: 'sh-9',
+        category: 'short',
+        number: '৯',
+        question: 'While ও do-while লুপ স্টেটমেন্টের মধ্যে পার্থক্য লেখ।',
+        answerBlocks: [
+          {
+            type: 'list',
+            items: [
+              '<strong>শর্ত যাচাইয়ের সময়:</strong> <code>while</code> লুপে ব্লক চালানোর আগেই শর্ত যাচাই করা হয়; <code>do-while</code> লুপে একবার ব্লক চালানোর পর শর্ত যাচাই করা হয়।',
+              '<strong>ন্যূনতম নির্বাহ:</strong> শর্ত শুরুতেই মিথ্যা হলে <code>while</code> লুপ ০ বার চলে, কিন্তু <code>do-while</code> লুপ অন্তত ১ বার চলে।',
+              '<strong>সিনট্যাক্স:</strong> <code>do-while</code> লুপের শেষে সেমিকোলন (<code>;</code>) বসে, <code>while</code> লুপে বসে না।'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sh-10',
+        category: 'short',
+        number: '১০',
+        question: 'ট্রাই-ক্যাচ-ফাইনালি কন্ট্রোল স্টেটমেন্টের সিনট্যাক্স লেখ। (অথবা, Try-Catch-Finally Control Statement এর Syntax লেখ।)',
+        answerBlocks: [
+          {
+            type: 'code',
+            code: `try {
+    // যে কোডে এক্সেপশন হতে পারে
+} catch (ExceptionType e) {
+    // এক্সেপশন হ্যান্ডেল করার কোড
+} finally {
+    // এক্সেপশন হোক বা না হোক, সবসময় চলবে
+}`
+          }
+        ]
+      },
+
+      // ==================== রচনামূলক প্রশ্ন (2) ====================
+      {
+        id: 'desc-1',
+        category: 'descriptive',
+        number: '১',
+        question: 'জাভা প্রোগ্রামের স্ট্রাকচার বা সংগঠন বর্ণনা কর। (অথবা, Java Program এর Structure উদাহরণসহ বর্ণনা কর।)',
+        answerBlocks: [
+          {
+            type: 'text',
+            content: 'একটি আদর্শ জাভা প্রোগ্রামের প্রধান অংশগুলো হলো:'
+          },
+          {
+            type: 'ordered_list',
+            items: [
+              '<strong>Package Declaration (ঐচ্ছিক):</strong> ক্লাসগুলোকে কোনো প্যাকেজের অন্তর্ভুক্ত করতে ফাইলের শুরুতে <code>package</code> স্টেটমেন্ট লেখা হয়।',
+              '<strong>Import Statements (ঐচ্ছিক):</strong> পূর্বনির্ধারিত বা অন্য প্যাকেজের ক্লাস ব্যবহার করতে <code>import</code> স্টেটমেন্ট লেখা হয় (যেমন: <code>import java.util.Scanner;</code>)।',
+              '<strong>Class Declaration:</strong> জাভায় প্রতিটি প্রোগ্রামের অন্তত একটি ক্লাস থাকে। সাধারণত ফাইলটির নাম পাবলিক ক্লাসের নামের সাথে মিলে যায়।',
+              '<strong>Main Method (<code>main</code>):</strong> প্রোগ্রাম নির্বাহ শুরু হয় <code>public static void main(String[] args)</code> মেথড থেকে।',
+              '<strong>Variables, Methods ও Statements:</strong> ক্লাসের ভেতর ডাটা রাখার জন্য ভেরিয়েবল এবং কাজ সম্পন্ন করার জন্য মেথড ও স্টেটমেন্ট লেখা হয়।'
+            ]
+          },
+          {
+            type: 'text',
+            content: '<strong>উদাহরণ:</strong>'
+          },
+          {
+            type: 'code',
+            code: `public class HelloJava {
+    public static void main(String[] args) {
+        String message = "Welcome to Java";
+        System.out.println(message);
+    }
+}`
+          }
+        ]
+      },
+      {
+        id: 'desc-2',
+        category: 'descriptive',
+        number: '২',
+        question: 'জাভায় ব্যবহৃত অপারেটরসমূহ বর্ণনা কর। (অথবা, Java তে ব্যবহৃত Operator গুলো বর্ণনা কর। / Java Language এ ব্যবহৃত বিভিন্ন প্রকার Operator এর উদাহরণসহ নাম লেখ।)',
+        answerBlocks: [
+          {
+            type: 'text',
+            content: 'জাভায় ব্যবহৃত প্রধান অপারেটরগুলো নিচে দেওয়া হলো:'
+          },
+          {
+            type: 'ordered_list',
+            items: [
+              '<strong>Arithmetic Operators:</strong> গাণিতিক হিসাবের জন্য ব্যবহৃত হয়। যেমন: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code> (উদাহরণ: <code>a + b</code>)।',
+              '<strong>Unary Operators:</strong> একটি অপারেন্ডের ওপর কাজ করে। যেমন: <code>++</code>, <code>--</code>, <code>+</code>, <code>-</code>, <code>!</code> (উদাহরণ: <code>x++</code>)।',
+              '<strong>Assignment Operators:</strong> ভেরিয়েবলে মান অ্যাসাইন করতে ব্যবহৃত হয়। যেমন: <code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code> (উদাহরণ: <code>x += 5</code>)।',
+              '<strong>Relational (Comparison) Operators:</strong> দুটি মানের তুলনা করে <code>boolean</code> (<code>true</code>/<code>false</code>) ফলাফল দেয়। যেমন: <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (উদাহরণ: <code>a &gt; b</code>)।',
+              '<strong>Logical Operators:</strong> বুলিয়ান শর্ত যুক্ত করতে ব্যবহৃত হয়। যেমন: <code>&amp;&amp;</code> (AND), <code>||</code> (OR), <code>!</code> (NOT) (উদাহরণ: <code>a &gt; 0 &amp;&amp; b &gt; 0</code>)।',
+              '<strong>Bitwise &amp; Shift Operators:</strong> বিট পর্যায়ে কাজ করে। যেমন: <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, <code>&gt;&gt;&gt;</code> (উদাহরণ: <code>a &amp; b</code>)।',
+              '<strong>Ternary Operator (<code>? :</code>):</strong> সংক্ষিপ্ত শর্তমূলক অভিব্যক্তির জন্য ব্যবহৃত হয়। যেমন: <code>condition ? expr1 : expr2</code>।',
+              '<strong>Type / Member Operators:</strong> যেমন <code>instanceof</code> (অবজেক্টের টাইপ যাচাই) এবং <code>.</code> (মেম্বার অ্যাক্সেস)।'
+            ]
+          }
+        ]
+      },
+
+      // ==================== প্রোগ্রাম (9) ====================
+      {
+        id: 'prog-2',
+        category: 'program',
+        number: '2',
+        question: 'বৃত্তের ক্ষেত্রফল বের করার প্রোগ্রাম।',
+        answerBlocks: [
+          {
+            type: 'code',
+            filename: 'CircleArea.java',
+            code: `import java.util.Scanner;
+
+public class CircleArea {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("ব্যাসার্ধ (r) দিন: ");
+        double r = sc.nextDouble();
+        double area = Math.PI * r * r;
+        System.out.println("বৃত্তের ক্ষেত্রফল: " + area);
+        sc.close();
+    }
+}`
+          }
+        ]
+      },
+      {
+        id: 'prog-5',
+        category: 'program',
+        number: '5',
+        question: 'তিনটি সংখ্যা হতে বড় সংখ্যা বের করার প্রোগ্রাম।',
+        answerBlocks: [
+          {
+            type: 'code',
+            filename: 'LargestOfThree.java',
+            code: `import java.util.Scanner;
+
+public class LargestOfThree {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("তিনটি সংখ্যা দিন: ");
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        int c = sc.nextInt();
+
+        int largest;
+        if (a >= b && a >= c) {
+            largest = a;
+        } else if (b >= a && b >= c) {
+            largest = b;
+        } else {
+            largest = c;
+        }
+
+        System.out.println("সবচেয়ে বড় সংখ্যা: " + largest);
+        sc.close();
+    }
+}`
+          }
+        ]
+      },
+      {
+        id: 'prog-6',
+        category: 'program',
+        number: '6',
+        question: 'শর্ত সাপেক্ষে বিষমবাহু বা অসমবাহু ত্রিভুজের ক্ষেত্রফল বের করার প্রোগ্রাম।',
+        answerBlocks: [
+          {
+            type: 'code',
+            filename: 'ScaleneTriangleArea.java',
+            code: `import java.util.Scanner;
+
+public class ScaleneTriangleArea {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("ত্রিভুজের তিনটি বাহুর দৈর্ঘ্য দিন: ");
+        double a = sc.nextDouble();
+        double b = sc.nextDouble();
+        double c = sc.nextDouble();
+
+        if (a + b > c && a + c > b && b + c > a && a > 0 && b > 0 && c > 0) {
+            double s = (a + b + c) / 2.0;
+            double area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
+            System.out.println("ত্রিভুজের ক্ষেত্রফল: " + area);
+        } else {
+            System.out.println("প্রদত্ত বাহু দিয়ে ত্রিভুজ গঠন সম্ভব নয়।");
+        }
+        sc.close();
+    }
+}`
+          }
+        ]
+      },
+      {
+        id: 'prog-7',
+        category: 'program',
+        number: '7',
+        question: 'দ্বিঘাত সমীকরণ (Quadratic Equation) এর মূল বের করার প্রোগ্রাম।',
+        answerBlocks: [
+          {
+            type: 'code',
+            filename: 'QuadraticRoots.java',
+            code: `import java.util.Scanner;
+
+public class QuadraticRoots {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("a, b এবং c এর মান দিন: ");
+        double a = sc.nextDouble();
+        double b = sc.nextDouble();
+        double c = sc.nextDouble();
+
+        double discriminant = b * b - 4 * a * c;
+
+        if (a == 0) {
+            System.out.println("a এর মান শূন্য হতে পারবে না (এটি দ্বিঘাত সমীকরণ নয়)।");
+        } else if (discriminant > 0) {
+            double r1 = (-b + Math.sqrt(discriminant)) / (2 * a);
+            double r2 = (-b - Math.sqrt(discriminant)) / (2 * a);
+            System.out.println("মূল দুটি বাস্তব ও অসমান: root1 = " + r1 + ", root2 = " + r2);
+        } else if (discriminant == 0) {
+            double r = -b / (2 * a);
+            System.out.println("মূল দুটি বাস্তব ও সমান: root1 = root2 = " + r);
+        } else {
+            double real = -b / (2 * a);
+            double imag = Math.sqrt(-discriminant) / (2 * a);
+            System.out.println("মূল দুটি জটিল (Complex): " + real + " + " + imag + "i এবং " + real + " - " + imag + "i");
+        }
+        sc.close();
+    }
+}`
+          }
+        ]
+      },
+      {
+        id: 'prog-12',
+        category: 'program',
+        number: '12',
+        question: 'Method Overloading ব্যবহার করে জাভা প্রোগ্রাম।',
+        answerBlocks: [
+          {
+            type: 'code',
+            filename: 'MethodOverloadingDemo.java',
+            code: `public class MethodOverloadingDemo {
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    int add(int a, int b, int c) {
+        return a + b + c;
+    }
+
+    double add(double a, double b) {
+        return a + b;
+    }
+
+    public static void main(String[] args) {
+        MethodOverloadingDemo obj = new MethodOverloadingDemo();
+        System.out.println("দুটি int এর যোগফল: " + obj.add(5, 10));
+        System.out.println("তিনটি int এর যোগফল: " + obj.add(5, 10, 15));
+        System.out.println("দুটি double এর যোগফল: " + obj.add(4.5, 3.2));
+    }
+}`
+          }
+        ]
+      },
+      {
+        id: 'prog-14',
+        category: 'program',
+        number: '14',
+        question: 'Copy Constructor ব্যবহার করে জাভা প্রোগ্রাম।',
+        answerBlocks: [
+          {
+            type: 'code',
+            filename: 'CopyConstructorDemo.java',
+            code: `class Student {
+    String name;
+    int roll;
+
+    Student(String name, int roll) {
+        this.name = name;
+        this.roll = roll;
+    }
+
+    // Copy Constructor
+    Student(Student other) {
+        this.name = other.name;
+        this.roll = other.roll;
+    }
+
+    void display() {
+        System.out.println("Name: " + name + ", Roll: " + roll);
+    }
+}
+
+public class CopyConstructorDemo {
+    public static void main(String[] args) {
+        Student s1 = new Student("Afrid", 101);
+        Student s2 = new Student(s1);
+        s1.display();
+        s2.display();
+    }
+}`
+          }
+        ]
+      },
+      {
+        id: 'prog-15',
+        category: 'program',
+        number: '15',
+        question: 'Single Inheritance বা Super Class ও Sub Class ব্যবহার করে জাভা প্রোগ্রাম।',
+        answerBlocks: [
+          {
+            type: 'code',
+            filename: 'SingleInheritanceDemo.java',
+            code: `class Animal {
+    void eat() {
+        System.out.println("Animal is eating...");
+    }
+}
+
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Dog is barking...");
+    }
+}
+
+public class SingleInheritanceDemo {
+    public static void main(String[] args) {
+        Dog d = new Dog();
+        d.eat();
+        d.bark();
+    }
+}`
+          }
+        ]
+      },
+      {
+        id: 'prog-16',
+        category: 'program',
+        number: '16',
+        question: 'Multilevel Inheritance ব্যবহার করে Java Program.',
+        answerBlocks: [
+          {
+            type: 'code',
+            filename: 'MultilevelInheritanceDemo.java',
+            code: `class GrandParent {
+    void showGrandParent() {
+        System.out.println("GrandParent class");
+    }
+}
+
+class Parent extends GrandParent {
+    void showParent() {
+        System.out.println("Parent class");
+    }
+}
+
+class Child extends Parent {
+    void showChild() {
+        System.out.println("Child class");
+    }
+}
+
+public class MultilevelInheritanceDemo {
+    public static void main(String[] args) {
+        Child c = new Child();
+        c.showGrandParent();
+        c.showParent();
+        c.showChild();
+    }
+}`
+          }
+        ]
+      },
+      {
+        id: 'prog-17',
+        category: 'program',
+        number: '17',
+        question: 'Overridden Method ব্যবহার করে জাভা প্রোগ্রাম।',
+        answerBlocks: [
+          {
+            type: 'code',
+            filename: 'MethodOverridingDemo.java',
+            code: `class Vehicle {
+    void run() {
+        System.out.println("Vehicle is running");
+    }
+}
+
+class Bike extends Vehicle {
+    @Override
+    void run() {
+        System.out.println("Bike is running safely");
+    }
+}
+
+public class MethodOverridingDemo {
+    public static void main(String[] args) {
+        Vehicle v = new Bike();
+        v.run();
+    }
+}`
+          }
+        ]
+      }
+    ];
+
+    // Category Metadata
+    const CATEGORIES = [
+      { id: 'all', label: 'সব (All)', badgeClass: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300' },
+      { id: 'very_short', label: 'অতি সংক্ষিপ্ত প্রশ্ন', badgeClass: 'bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300' },
+      { id: 'short', label: 'সংক্ষিপ্ত প্রশ্ন', badgeClass: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' },
+      { id: 'descriptive', label: 'রচনামূলক প্রশ্ন', badgeClass: 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300' },
+      { id: 'program', label: 'প্রোগ্রাম (Programs)', badgeClass: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300' }
+    ];
+
+    // Application State
+    let state = {
+      activeCategory: 'all',
+      searchQuery: '',
+      onlyBookmarked: false,
+      selfTestMode: false,
+      openIds: new Set(QUESTIONS_DATA.map(q => q.id)), // All expanded initially
+      bookmarks: new Set(JSON.parse(localStorage.getItem('java_prep_bookmarks') || '[]'))
+    };
+
+    // Initialize Theme
+    function initTheme() {
+      const savedTheme = localStorage.getItem('java_prep_theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('java_prep_theme', isDark ? 'dark' : 'light');
+    }
+
+    // Syntax Highlighter for Java Code
+    function highlightJava(code) {
+      // Escape HTML first
+      let escaped = code
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      // Tokenize strings and comments safely using placeholders
+      const placeholders = [];
+      const addPlaceholder = (html) => {
+        const idx = placeholders.length;
+        placeholders.push(html);
+        return `___TOK_${idx}___`;
+      };
+
+      // 1. Single-line comments
+      escaped = escaped.replace(/(\/\/[^\n]*)/g, match => addPlaceholder(`<span class="tok-com">${match}</span>`));
+
+      // 2. Strings
+      escaped = escaped.replace(/(".*?")/g, match => addPlaceholder(`<span class="tok-str">${match}</span>`));
+
+      // 3. Annotations (@Override)
+      escaped = escaped.replace(/(@[A-Za-z_]\w*)/g, match => addPlaceholder(`<span class="tok-ann">${match}</span>`));
+
+      // 4. Java Keywords
+      const keywords = /\b(public|private|protected|class|interface|extends|implements|static|final|void|return|if|else|switch|case|default|break|continue|while|do|for|try|catch|finally|throw|throws|new|this|super|import|package|instanceof)\b/g;
+      escaped = escaped.replace(keywords, '<span class="tok-kw">$1</span>');
+
+      // 5. Primitive Types & Common Java Classes
+      const types = /\b(int|double|float|long|short|byte|char|boolean|String|Scanner|Math|System)\b/g;
+      escaped = escaped.replace(types, '<span class="tok-type">$1</span>');
+
+      // 6. Numbers
+      escaped = escaped.replace(/\b(\d+(\.\d+)?)\b/g, '<span class="tok-num">$1</span>');
+
+      // Restore placeholders
+      escaped = escaped.replace(/___TOK_(\d+)___/g, (_, idx) => placeholders[Number(idx)]);
+
+      return escaped;
+    }
+
+    // Show Toast Feedback
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+      toastMessage.textContent = msg;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-16', 'opacity-0');
+      }, 2200);
+    }
+
+    // Copy Code Function (Using document.execCommand for broad compatibility)
+    function copyCode(buttonEl, questionId, blockIndex) {
+      const q = QUESTIONS_DATA.find(item => item.id === questionId);
+      if (!q || !q.answerBlocks[blockIndex]) return;
+      const rawCode = q.answerBlocks[blockIndex].code;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = rawCode;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        const origHTML = buttonEl.innerHTML;
+        buttonEl.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span class="text-emerald-400 font-semibold">Copied!</span>
+        `;
+        showToast('Java কোড কপি করা হয়েছে!');
+        setTimeout(() => {
+          buttonEl.innerHTML = origHTML;
+        }, 1800);
+      } catch (err) {
+        showToast('কপি করতে সমস্যা হয়েছে');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // Toggle Bookmark
+    function toggleBookmark(e, id) {
+      e.stopPropagation();
+      if (state.bookmarks.has(id)) {
+        state.bookmarks.delete(id);
+        showToast('রিভিশন তালিকা থেকে সরানো হয়েছে');
+      } else {
+        state.bookmarks.add(id);
+        showToast('রিভিশনের জন্য সংরক্ষিত হয়েছে ★');
+      }
+      localStorage.setItem('java_prep_bookmarks', JSON.stringify([...state.bookmarks]));
+      render();
+    }
+
+    // Toggle Single Card Open/Close
+    function toggleCard(id) {
+      if (state.openIds.has(id)) {
+        state.openIds.delete(id);
+      } else {
+        state.openIds.add(id);
+      }
+      render();
+    }
+
+    // Toggle Self-Test Mode
+    function toggleSelfTestMode() {
+      state.selfTestMode = !state.selfTestMode;
+      if (state.selfTestMode) {
+        state.openIds.clear();
+        showToast('Self-Test Mode চালু: উত্তর দেখতে কার্ডে ক্লিক করুন');
+      } else {
+        QUESTIONS_DATA.forEach(q => state.openIds.add(q.id));
+        showToast('Self-Test Mode বন্ধ: সব উত্তর দেখানো হচ্ছে');
+      }
+      render();
+    }
+
+    // Toggle Expand All / Collapse All
+    function toggleAllAnswers() {
+      const filtered = getFilteredQuestions();
+      const allFilteredOpen = filtered.length > 0 && filtered.every(q => state.openIds.has(q.id));
+
+      if (allFilteredOpen) {
+        filtered.forEach(q => state.openIds.delete(q.id));
+      } else {
+        filtered.forEach(q => state.openIds.add(q.id));
+      }
+      render();
+    }
+
+    // Filter Helpers
+    function setCategory(catId) {
+      state.activeCategory = catId;
+      render();
+    }
+
+    function toggleBookmarkFilter() {
+      state.onlyBookmarked = !state.onlyBookmarked;
+      render();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      render();
+    }
+
+    function resetAllFilters() {
+      state.activeCategory = 'all';
+      state.searchQuery = '';
+      state.onlyBookmarked = false;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      render();
+    }
+
+    // Compute Filtered Questions
+    function getFilteredQuestions() {
+      const query = state.searchQuery.trim().toLowerCase();
+
+      return QUESTIONS_DATA.filter(q => {
+        // Category filter
+        if (state.activeCategory !== 'all' && q.category !== state.activeCategory) {
+          return false;
+        }
+
+        // Bookmark filter
+        if (state.onlyBookmarked && !state.bookmarks.has(q.id)) {
+          return false;
+        }
+
+        // Search query filter
+        if (query) {
+          const inQuestion = q.question.toLowerCase().includes(query);
+          const inAnswers = q.answerBlocks.some(block => {
+            if (block.content) {
+              return block.content.replace(/<[^>]*>/g, '').toLowerCase().includes(query);
+            }
+            if (block.items) {
+              return block.items.some(item => item.replace(/<[^>]*>/g, '').toLowerCase().includes(query));
+            }
+            if (block.code) {
+              return block.code.toLowerCase().includes(query);
+            }
+            return false;
+          });
+          return inQuestion || inAnswers;
+        }
+
+        return true;
+      });
+    }
+
+    // Render Category Tabs
+    function renderTabs() {
+      const nav = document.getElementById('categoryTabs');
+      nav.innerHTML = CATEGORIES.map(cat => {
+        const count = cat.id === 'all'
+          ? QUESTIONS_DATA.length
+          : QUESTIONS_DATA.filter(q => q.category === cat.id).length;
+
+        const isActive = state.activeCategory === cat.id;
+        const btnStyle = isActive
+          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+          : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700';
+
+        const countStyle = isActive
+          ? 'bg-white/20 text-white'
+          : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300';
+
+        return `
+          <button
+            onclick="setCategory('${cat.id}')"
+            class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap transition-all ${btnStyle}"
+          >
+            <span>${cat.label}</span>
+            <span class="px-1.5 py-0.5 text-xs rounded-md ${countStyle}">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Render Answer Content Blocks
+    function renderAnswerBlocks(question) {
+      return question.answerBlocks.map((block, idx) => {
+        if (block.type === 'text') {
+          return `<p class="text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base">${block.content}</p>`;
+        }
+
+        if (block.type === 'list') {
+          const itemsHTML = block.items.map(item => `
+            <li class="flex items-start gap-2.5 text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+              <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2.5 shrink-0"></span>
+              <span>${item}</span>
+            </li>
+          `).join('');
+          return `<ul class="space-y-2">${itemsHTML}</ul>`;
+        }
+
+        if (block.type === 'ordered_list') {
+          const itemsHTML = block.items.map((item, i) => `
+            <li class="flex items-start gap-2.5 text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 text-xs font-bold mt-0.5 shrink-0">${i + 1}</span>
+              <span>${item}</span>
+            </li>
+          `).join('');
+          return `<ol class="space-y-2">${itemsHTML}</ol>`;
+        }
+
+        if (block.type === 'code') {
+          const highlighted = highlightJava(block.code);
+          const fileHeader = block.filename
+            ? `<span class="text-xs font-mono text-slate-400 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+                ${block.filename}
+              </span>`
+            : `<span class="text-xs font-mono text-slate-400">Java</span>`;
+
+          return `
+            <div class="rounded-xl overflow-hidden bg-slate-900 border border-slate-800 shadow-inner">
+              <div class="flex items-center justify-between px-3.5 py-2 bg-slate-800/90 border-b border-slate-700/80">
+                ${fileHeader}
+                <button
+                  onclick="copyCode(this, '${question.id}', ${idx})"
+                  class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-700/80 hover:bg-slate-600 text-slate-200 text-xs font-medium transition-colors"
+                  title="কোড কপি করুন"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span>Copy Code</span>
+                </button>
+              </div>
+              <pre class="p-3.5 sm:p-4 overflow-x-auto text-xs sm:text-sm font-mono text-slate-100 leading-relaxed"><code>${highlighted}</code></pre>
+            </div>
+          `;
+        }
+        return '';
+      }).join('<div class="h-3"></div>');
+    }
+
+    // Main Render Function
+    function render() {
+      renderTabs();
+
+      const filtered = getFilteredQuestions();
+      const container = document.getElementById('questionsContainer');
+      const emptyState = document.getElementById('emptyState');
+
+      // Update Counters & Header Controls
+      document.getElementById('bookmarkCountBadge').textContent = state.bookmarks.size;
+      document.getElementById('revisionCountText').textContent = state.bookmarks.size;
+      document.getElementById('statusSummary').innerHTML = `দেখানো হচ্ছে <strong class="text-slate-800 dark:text-slate-200">${filtered.length}</strong> টি প্রশ্ন (মোট ৩১টির মধ্যে)`;
+
+      // Bookmark filter button styling
+      const bmBtn = document.getElementById('bookmarkFilterBtn');
+      const bmStar = document.getElementById('bookmarkFilterStar');
+      if (state.onlyBookmarked) {
+        bmBtn.classList.add('ring-2', 'ring-amber-400', 'bg-amber-50', 'dark:bg-amber-900/30');
+        bmStar.setAttribute('fill', 'currentColor');
+      } else {
+        bmBtn.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-50', 'dark:bg-amber-900/30');
+        bmStar.setAttribute('fill', 'none');
+      }
+
+      // Self-Test Mode UI sync
+      const selfTestBtn = document.getElementById('selfTestBtn');
+      const selfTestLabel = document.getElementById('selfTestLabel');
+      const selfTestBanner = document.getElementById('selfTestBanner');
+      if (state.selfTestMode) {
+        selfTestBtn.classList.remove('bg-slate-100', 'text-slate-700', 'border-slate-200', 'dark:bg-slate-800', 'dark:text-slate-200');
+        selfTestBtn.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600', 'shadow-sm');
+        selfTestLabel.textContent = 'Self-Test Mode: ON';
+        selfTestBanner.classList.remove('hidden');
+      } else {
+        selfTestBtn.classList.add('bg-slate-100', 'text-slate-700', 'border-slate-200', 'dark:bg-slate-800', 'dark:text-slate-200');
+        selfTestBtn.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600', 'shadow-sm');
+        selfTestLabel.textContent = 'Self-Test Mode: OFF';
+        selfTestBanner.classList.add('hidden');
+      }
+
+      // Expand/Collapse All Button sync
+      const allOpen = filtered.length > 0 && filtered.every(q => state.openIds.has(q.id));
+      document.getElementById('expandCollapseText').textContent = allOpen ? 'সব বন্ধ করুন' : 'সব উত্তর খুলুন';
+
+      // Empty state check
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      } else {
+        emptyState.classList.add('hidden');
+      }
+
+      // Render Question Cards
+      container.innerHTML = filtered.map(q => {
+        const catObj = CATEGORIES.find(c => c.id === q.category);
+        const isOpen = state.openIds.has(q.id);
+        const isBookmarked = state.bookmarks.has(q.id);
+
+        return `
+          <article class="animate-card bg-white dark:bg-slate-900 rounded-2xl border ${isBookmarked ? 'border-amber-300 dark:border-amber-700/70' : 'border-slate-200 dark:border-slate-800'} shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden">
+            <!-- Card Header (Clickable to toggle answer) -->
+            <div
+              onclick="toggleCard('${q.id}')"
+              role="button"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard('${q.id}');}"
+              class="p-4 sm:p-5 cursor-pointer select-none flex items-start justify-between gap-3 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors"
+            >
+              <div class="flex-1 min-w-0">
+                <!-- Category Badge & Number -->
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-semibold ${catObj.badgeClass}">
+                    ${catObj.label}
+                  </span>
+                  <span class="text-xs font-semibold text-slate-400 dark:text-slate-500">
+                    প্রশ্ন #${q.number}
+                  </span>
+                  ${state.selfTestMode && !isOpen ? '<span class="text-xs font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 px-2 py-0.5 rounded-md">উত্তর দেখতে ক্লিক করুন</span>' : ''}
+                </div>
+
+                <!-- Question Title -->
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                  ${q.question}
+                </h2>
+              </div>
+
+              <!-- Right Action Icons: Bookmark & Chevron -->
+              <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
+                <button
+                  onclick="toggleBookmark(event, '${q.id}')"
+                  class="p-2 rounded-xl transition-colors ${isBookmarked ? 'text-amber-500 bg-amber-50 dark:bg-amber-900/30' : 'text-slate-400 hover:text-amber-500 hover:bg-slate-100 dark:hover:bg-slate-800'}"
+                  title="${isBookmarked ? 'রিভিশন থেকে সরান' : 'রিভিশনের জন্য মার্ক করুন'}"
+                  aria-label="Bookmark Question"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="${isBookmarked ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                  </svg>
+                </button>
+
+                <div class="p-2 rounded-xl text-slate-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 transform transition-transform duration-200 ${isOpen ? 'rotate-180 text-indigo-600 dark:text-indigo-400' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Collapsible Answer Body -->
+            <div class="${isOpen ? 'block' : 'hidden'} px-4 sm:px-5 pb-4 sm:pb-5 pt-2 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/40 dark:bg-slate-900/50">
+              <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>উত্তর (Answer)</span>
+              </div>
+              <div class="space-y-3 [&_code:not(pre_code)]:px-1.5 [&_code:not(pre_code)]:py-0.5 [&_code:not(pre_code)]:rounded-md [&_code:not(pre_code)]:bg-slate-200/70 [&_code:not(pre_code)]:dark:bg-slate-800 [&_code:not(pre_code)]:text-indigo-700 [&_code:not(pre_code)]:dark:text-indigo-300 [&_code:not(pre_code)]:font-mono [&_code:not(pre_code)]:text-xs [&_code:not(pre_code)]:sm:text-sm">
+                ${renderAnswerBlocks(q)}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Event Listeners
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (state.searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      render();
+    });
+
+    // Boot App
+    initTheme();
+    render();
+  </script>
+</body>
+</html>
