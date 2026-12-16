@@ -59,8 +59,9 @@
     }
 
     .page-shell {
-      width: min(1120px, calc(100% - 64px));
-      margin: 0 auto;
+      width: 100%;
+      margin: 0;
+      padding: 0 clamp(20px, 4vw, 72px);
     }
 
     .topbar {
@@ -264,6 +265,76 @@
       gap: 15px;
     }
 
+    .programs { margin-top: 54px; }
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .program-card {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 13px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      text-decoration: none;
+      transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+    }
+
+    .program-card:hover,
+    .program-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgb(201 242 122 / 48%);
+      background: var(--surface-raised);
+      outline: none;
+    }
+
+    .program-card:focus-visible { box-shadow: 0 0 0 3px rgb(201 242 122 / 20%); }
+
+    .program-icon {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 11px;
+      background: rgb(201 242 122 / 10%);
+      color: var(--accent);
+    }
+
+    .program-icon .icon { width: 18px; height: 18px; }
+
+    .program-info { min-width: 0; }
+
+    .program-name {
+      display: block;
+      overflow: hidden;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 580;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .program-type {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .program-arrow {
+      width: 15px;
+      height: 15px;
+      margin-left: auto;
+      color: var(--muted);
+    }
+
     .resource-card {
       --card-accent: var(--accent);
       display: flex;
@@ -391,7 +462,7 @@
     footer a:hover { color: var(--accent); }
 
     @media (max-width: 760px) {
-      .page-shell { width: min(100% - 40px, 560px); }
+      .page-shell { padding-inline: 20px; }
       .hero {
         grid-template-columns: 1fr;
         gap: 34px;
@@ -409,10 +480,11 @@
       .aside-label { margin-bottom: 4px; }
       .aside-title { font-size: 15px; }
       .resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 520px) {
-      .page-shell { width: calc(100% - 36px); }
+      .page-shell { padding-inline: 18px; }
       .topbar { min-height: 72px; }
       .topbar-note { font-size: 0; }
       .topbar-note .online-dot { width: 8px; height: 8px; }
@@ -422,7 +494,9 @@
       .hero-copy { margin-top: 18px; font-size: 14px; }
       .section-heading { align-items: center; }
       h2 { font-size: 22px; }
-      .resource-grid { grid-template-columns: 1fr; gap: 11px; }
+      .resource-grid,
+      .program-grid { grid-template-columns: 1fr; }
+      .resource-grid { gap: 11px; }
       .resource-card { min-height: 218px; padding: 19px; }
       .bottom-note { align-items: flex-start; }
       footer { flex-direction: column; gap: 8px; }
@@ -551,6 +625,54 @@
             </div>
           </a>
         </div>
+
+        <section class="programs" aria-labelledby="programs-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Java programming</p>
+              <h2 id="programs-title">Practice programs</h2>
+            </div>
+            <span class="resource-count">07 source files</span>
+          </div>
+
+          <div class="program-grid">
+            <a class="program-card" href="java-programming/CircleArea.java">
+              <span class="program-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg></span>
+              <span class="program-info"><span class="program-name">Circle area</span><span class="program-type">Java source</span></span>
+              <svg class="icon program-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </a>
+            <a class="program-card" href="java-programming/EvenOdd.java">
+              <span class="program-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg></span>
+              <span class="program-info"><span class="program-name">Even or odd</span><span class="program-type">Java source</span></span>
+              <svg class="icon program-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </a>
+            <a class="program-card" href="java-programming/ForLoop.java">
+              <span class="program-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg></span>
+              <span class="program-info"><span class="program-name">For loop</span><span class="program-type">Java source</span></span>
+              <svg class="icon program-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </a>
+            <a class="program-card" href="java-programming/GreatestNumber.java">
+              <span class="program-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg></span>
+              <span class="program-info"><span class="program-name">Greatest number</span><span class="program-type">Java source</span></span>
+              <svg class="icon program-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </a>
+            <a class="program-card" href="java-programming/SwitchProgram.java">
+              <span class="program-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg></span>
+              <span class="program-info"><span class="program-name">Switch program</span><span class="program-type">Java source</span></span>
+              <svg class="icon program-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </a>
+            <a class="program-card" href="java-programming/TriangleArea.java">
+              <span class="program-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg></span>
+              <span class="program-info"><span class="program-name">Triangle area</span><span class="program-type">Java source</span></span>
+              <svg class="icon program-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </a>
+            <a class="program-card" href="java-programming/WhileLoop.java">
+              <span class="program-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg></span>
+              <span class="program-info"><span class="program-name">While loop</span><span class="program-type">Java source</span></span>
+              <svg class="icon program-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </a>
+          </div>
+        </section>
 
         <div class="bottom-note">
           <svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg>
