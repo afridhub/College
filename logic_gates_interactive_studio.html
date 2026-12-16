@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logic Gates Studio — Visual & Interactive Learning</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              925: '#0a0f1c',
+              950: '#060913',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom subtle animations for active logic wires & pulses */
+    @keyframes signalFlow {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+
+    .wire-active {
+      stroke: #10b981;
+      filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.75));
+      transition: stroke 0.25s ease, filter 0.25s ease;
+    }
+
+    .wire-inactive {
+      stroke: #334155;
+      transition: stroke 0.25s ease, filter 0.25s ease;
+    }
+
+    .light-mode .wire-inactive {
+      stroke: #cbd5e1;
+    }
+
+    .pulse-flow {
+      stroke-dasharray: 6 6;
+      animation: signalFlow 0.7s linear infinite;
+    }
+
+    .bulb-glow {
+      filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.85));
+    }
+
+    .toggle-knob {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
+
+    /* Smooth tab panel fade */
+    .tab-panel {
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200 transition-colors duration-300">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 text-slate-950 font-extrabold text-lg">
+          &amp;1
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-none text-white" id="brand-title">
+            Logic Gates Studio
+          </h1>
+          <p class="text-xs text-slate-400 hidden sm:block mt-0.5" id="brand-subtitle">
+            Visual, hands-on digital logic for beginners
+          </p>
+        </div>
+      </div>
+
+      <!-- Primary Mode Tabs -->
+      <nav class="flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-800" aria-label="Learning Modes">
+        <button onclick="switchTab('explore')" id="tab-btn-explore"
+          class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-emerald-500 text-slate-950 shadow-sm">
+          1. Explore Gates
+        </button>
+        <button onclick="switchTab('combine')" id="tab-btn-combine"
+          class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">
+          2. Combine Gates
+        </button>
+        <button onclick="switchTab('quiz')" id="tab-btn-quiz"
+          class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white flex items-center gap-1.5">
+          <span>3. Test Yourself</span>
+          <span id="nav-score-badge" class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-slate-800 text-emerald-400">0/6</span>
+        </button>
+      </nav>
+
+      <!-- Sound & Theme Controls -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleSound()" id="sound-toggle-btn" title="Toggle Click Sound Effects"
+          class="p-2.5 rounded-xl border border-slate-800 bg-slate-900/80 hover:bg-slate-800 text-emerald-400 transition-colors">
+          <!-- Sound ON SVG -->
+          <svg id="icon-sound-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+          </svg>
+          <!-- Sound OFF SVG -->
+          <svg id="icon-sound-off" class="w-4 h-4 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+          </svg>
+        </button>
+
+        <button onclick="toggleTheme()" id="theme-toggle-btn" title="Toggle Light / Dark Theme"
+          class="p-2.5 rounded-xl border border-slate-800 bg-slate-900/80 hover:bg-slate-800 text-slate-300 transition-colors">
+          <svg id="icon-sun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5" />
+            <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =========================================================
+         TAB 1: INTERACTIVE LOGIC GATE EXPLORER (MAIN SANDBOX)
+         ========================================================= -->
+    <section id="panel-explore" class="tab-panel space-y-6">
+
+      <!-- Beginner Quick Tip Banner -->
+      <div id="intro-banner" class="rounded-2xl bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-sky-500/10 border border-emerald-500/25 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold shrink-0">START HERE</span>
+          <p class="text-sm text-slate-300 leading-relaxed" id="intro-text">
+            Computers think using <strong class="text-emerald-400">1 (ON)</strong> and <strong class="text-slate-400">0 (OFF)</strong>. Pick a gate below and flip the switches to see how it decides!
+          </p>
+        </div>
+        <button onclick="document.getElementById('intro-banner').remove()" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded-lg self-end sm:self-center">
+          Got it ✕
+        </button>
+      </div>
+
+      <!-- Gate Selector Bar (7 Fundamental Gates) -->
+      <div class="grid grid-cols-4 sm:grid-cols-7 gap-2 sm:gap-3" role="tablist" aria-label="Select Logic Gate">
+        <button onclick="selectGate('AND')" data-gate="AND" class="gate-pill active-gate rounded-2xl p-3 text-center border transition-all font-bold">
+          <div class="text-sm sm:text-base">AND</div>
+          <div class="text-[11px] font-normal opacity-80">Both ON</div>
+        </button>
+        <button onclick="selectGate('OR')" data-gate="OR" class="gate-pill rounded-2xl p-3 text-center border transition-all font-bold">
+          <div class="text-sm sm:text-base">OR</div>
+          <div class="text-[11px] font-normal opacity-80">Either ON</div>
+        </button>
+        <button onclick="selectGate('NOT')" data-gate="NOT" class="gate-pill rounded-2xl p-3 text-center border transition-all font-bold">
+          <div class="text-sm sm:text-base">NOT</div>
+          <div class="text-[11px] font-normal opacity-80">Flip / Invert</div>
+        </button>
+        <button onclick="selectGate('NAND')" data-gate="NAND" class="gate-pill rounded-2xl p-3 text-center border transition-all font-bold">
+          <div class="text-sm sm:text-base">NAND</div>
+          <div class="text-[11px] font-normal opacity-80">Not Both</div>
+        </button>
+        <button onclick="selectGate('NOR')" data-gate="NOR" class="gate-pill rounded-2xl p-3 text-center border transition-all font-bold">
+          <div class="text-sm sm:text-base">NOR</div>
+          <div class="text-[11px] font-normal opacity-80">Neither ON</div>
+        </button>
+        <button onclick="selectGate('XOR')" data-gate="XOR" class="gate-pill rounded-2xl p-3 text-center border transition-all font-bold">
+          <div class="text-sm sm:text-base">XOR</div>
+          <div class="text-[11px] font-normal opacity-80">Different</div>
+        </button>
+        <button onclick="selectGate('XNOR')" data-gate="XNOR" class="gate-pill rounded-2xl p-3 text-center border transition-all font-bold col-span-4 sm:col-span-1">
+          <div class="text-sm sm:text-base">XNOR</div>
+          <div class="text-[11px] font-normal opacity-80">Matching</div>
+        </button>
+      </div>
+
+      <!-- Main Interactive Workbench Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- LEFT / CENTER: Interactive Simulator + Real-World Analogy (8 cols) -->
+        <div class="lg:col-span-8 space-y-6">
+
+          <!-- Simulator Card -->
+          <div class="card-surface rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-7 shadow-xl">
+            <!-- Gate Header & Metadata -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-800/80">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <h2 id="gate-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">AND Gate</h2>
+                  <span id="gate-ic" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-slate-800 text-slate-300 border border-slate-700">IC 7408</span>
+                </div>
+                <p id="gate-rule" class="text-base sm:text-lg text-emerald-400 font-medium mt-1">
+                  Output is ON (1) only when BOTH Input A and Input B are ON (1).
+                </p>
+              </div>
+              <div class="px-4 py-2 rounded-2xl bg-slate-950/80 border border-slate-800 text-right">
+                <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Boolean Formula</div>
+                <div id="gate-formula" class="font-mono text-lg font-bold text-sky-400">Q = A · B</div>
+              </div>
+            </div>
+
+            <!-- Interactive Switches + Animated SVG Circuit + Output Bulb -->
+            <div class="py-6 grid grid-cols-1 md:grid-cols-12 items-center gap-4">
+
+              <!-- Tactile Input Switches Column (3 cols) -->
+              <div class="md:col-span-3 flex md:flex-col justify-center gap-4">
+                <!-- Switch A -->
+                <button onclick="toggleInput('A')" id="btn-input-a" aria-pressed="false"
+                  class="group flex-1 md:flex-none rounded-2xl p-3.5 border-2 border-slate-700 bg-slate-950/90 hover:border-slate-500 transition-all flex items-center justify-between md:justify-center md:flex-col gap-2 cursor-pointer select-none">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Input A</span>
+                  <div class="w-16 h-9 rounded-full bg-slate-800 p-1 flex items-center transition-colors" id="track-a">
+                    <div class="toggle-knob w-7 h-7 rounded-full bg-slate-400 shadow-md" id="knob-a"></div>
+                  </div>
+                  <span id="label-a" class="font-mono text-sm font-extrabold text-slate-400">0 (OFF)</span>
+                </button>
+
+                <!-- Switch B (Hidden automatically for NOT gate) -->
+                <button onclick="toggleInput('B')" id="btn-input-b" aria-pressed="false"
+                  class="group flex-1 md:flex-none rounded-2xl p-3.5 border-2 border-slate-700 bg-slate-950/90 hover:border-slate-500 transition-all flex items-center justify-between md:justify-center md:flex-col gap-2 cursor-pointer select-none">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Input B</span>
+                  <div class="w-16 h-9 rounded-full bg-slate-800 p-1 flex items-center transition-colors" id="track-b">
+                    <div class="toggle-knob w-7 h-7 rounded-full bg-slate-400 shadow-md" id="knob-b"></div>
+                  </div>
+                  <span id="label-b" class="font-mono text-sm font-extrabold text-slate-400">0 (OFF)</span>
+                </button>
+              </div>
+
+              <!-- Animated IEEE Gate SVG Diagram (6 cols) -->
+              <div class="md:col-span-6 flex items-center justify-center">
+                <svg id="gate-svg" viewBox="0 0 360 200" class="w-full max-w-[360px] h-auto overflow-visible" role="img" aria-label="Interactive Logic Gate Circuit Diagram">
+                  <!-- Background subtle grid dots -->
+                  <defs>
+                    <pattern id="smallGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                      <circle cx="2" cy="2" r="1" fill="rgba(148, 163, 184, 0.14)" />
+                    </pattern>
+                  </defs>
+                  <rect width="360" height="200" rx="16" fill="url(#smallGrid)" />
+
+                  <!-- Input A Wire (Dual-input position y=65, Single-input NOT position y=100) -->
+                  <g id="wire-group-a">
+                    <path id="wire-a-base" d="M 20 65 L 130 65" stroke-width="5" stroke-linecap="round" fill="none" class="wire-inactive" />
+                    <path id="wire-a-pulse" d="M 20 65 L 130 65" stroke-width="5" stroke-linecap="round" fill="none" class="hidden stroke-emerald-300 pulse-flow" />
+                    <circle id="node-a" cx="20" cy="65" r="7" fill="#475569" />
+                    <text id="svg-text-a" x="14" y="48" class="font-mono text-xs font-bold fill-slate-400">A = 0</text>
+                  </g>
+
+                  <!-- Input B Wire -->
+                  <g id="wire-group-b">
+                    <path id="wire-b-base" d="M 20 135 L 130 135" stroke-width="5" stroke-linecap="round" fill="none" class="wire-inactive" />
+                    <path id="wire-b-pulse" d="M 20 135 L 130 135" stroke-width="5" stroke-linecap="round" fill="none" class="hidden stroke-emerald-300 pulse-flow" />
+                    <circle id="node-b" cx="20" cy="135" r="7" fill="#475569" />
+                    <text id="svg-text-b" x="14" y="162" class="font-mono text-xs font-bold fill-slate-400">B = 0</text>
+                  </g>
+
+                  <!-- Output Q Wire -->
+                  <g id="wire-group-q">
+                    <path id="wire-q-base" d="M 235 100 L 340 100" stroke-width="5" stroke-linecap="round" fill="none" class="wire-inactive" />
+                    <path id="wire-q-pulse" d="M 235 100 L 340 100" stroke-width="5" stroke-linecap="round" fill="none" class="hidden stroke-emerald-300 pulse-flow" />
+                    <circle id="node-q" cx="340" cy="100" r="7" fill="#475569" />
+                    <text id="svg-text-q" x="294" y="82" class="font-mono text-xs font-bold fill-slate-400">Q = 0</text>
+                  </g>
+
+                  <!-- IEEE Logic Gate Body Container (Dynamically rendered per gate) -->
+                  <g id="gate-symbol-container"></g>
+                </svg>
+              </div>
+
+              <!-- Output Lightbulb & Status Display (3 cols) -->
+              <div class="md:col-span-3 flex flex-col items-center justify-center">
+                <div id="output-card" class="w-full rounded-2xl p-4 border-2 border-slate-700 bg-slate-950/90 flex flex-col items-center justify-center text-center transition-all duration-300">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Output Q</span>
+
+                  <!-- Visual Lightbulb SVG -->
+                  <div class="relative w-16 h-16 flex items-center justify-center my-1">
+                    <svg id="output-bulb-svg" viewBox="0 0 64 64" class="w-16 h-16 transition-all duration-300">
+                      <!-- Bulb Glass -->
+                      <path id="bulb-glass" d="M32 8C20.95 8 12 16.95 12 28c0 7.38 4.02 13.82 10 17.28V50a2 2 0 002 2h16a2 2 0 002-2v-4.72c5.98-3.46 10-9.9 10-17.28 0-11.05-8.95-20-20-20z"
+                        fill="#1e293b" stroke="#475569" stroke-width="2.5" />
+                      <!-- Filament -->
+                      <path id="bulb-filament" d="M26 42V31l3 3 3-4 3 4 3-3v11" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      <!-- Base -->
+                      <rect x="24" y="52" width="16" height="4" rx="1.5" fill="#64748b" />
+                      <rect x="26" y="57" width="12" height="3" rx="1.5" fill="#475569" />
+                    </svg>
+                  </div>
+
+                  <div id="output-badge" class="mt-2 px-3 py-1 rounded-full font-mono text-sm font-extrabold bg-slate-800 text-slate-400 transition-colors">
+                    0 (OFF)
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Plain-English Reason Banner -->
+            <div id="live-explanation-box" class="rounded-2xl bg-slate-950/80 border border-slate-800 px-4 py-3 flex items-center gap-3">
+              <span class="text-xl" id="live-emoji">💡</span>
+              <p id="live-explanation-text" class="text-sm text-slate-300">
+                Right now, both <strong>A</strong> and <strong>B</strong> are <strong>OFF (0)</strong>, so the output stays <strong>OFF (0)</strong>. Try turning both switches ON!
+              </p>
+            </div>
+          </div>
+
+          <!-- Real-World Everyday Analogy Visualizer Card -->
+          <div class="card-surface rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-400 text-xs font-bold uppercase tracking-wider">Real-World Analogy</span>
+                <h3 id="analogy-title" class="font-bold text-base sm:text-lg text-white">Two Switches in a Row (Series Circuit)</h3>
+              </div>
+              <span class="text-xs text-slate-400">Updates live with your switches ↑</span>
+            </div>
+
+            <p id="analogy-desc" class="text-sm text-slate-300 mb-4 leading-relaxed">
+              Imagine electricity flowing from a battery through <strong>Switch A</strong> and then <strong>Switch B</strong> to reach a lamp. If either switch is open (OFF), the path is broken!
+            </p>
+
+            <!-- Interactive SVG Real-World Circuit Analogy -->
+            <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-4 flex items-center justify-center">
+              <svg id="analogy-svg" viewBox="0 0 520 150" class="w-full max-w-[520px] h-auto" role="img" aria-label="Real-world electrical switch analogy">
+                <!-- Dynamically populated per gate & switch state -->
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Live Interactive Truth Table & Key Takeaways (4 cols) -->
+        <div class="lg:col-span-4 space-y-6">
+
+          <!-- Live Truth Table Card -->
+          <div class="card-surface rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6 shadow-xl">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-extrabold text-lg text-white">Live Truth Table</h3>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400">Active Row Lit</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-4">
+              Shows every possible combination of inputs. Click any row to test those inputs immediately!
+            </p>
+
+            <div class="overflow-hidden rounded-2xl border border-slate-800">
+              <table class="w-full text-center border-collapse">
+                <thead id="truth-table-head" class="bg-slate-950 text-xs uppercase tracking-wider text-slate-400 font-bold">
+                  <!-- Populated dynamically -->
+                </thead>
+                <tbody id="truth-table-body" class="divide-y divide-slate-800/80 font-mono text-sm">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Memory Trick / Where Is It Used Card -->
+          <div class="card-surface rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6 shadow-xl space-y-4">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">Easy Memory Trick</div>
+              <p id="memory-trick" class="text-sm text-slate-200 leading-relaxed">
+                Think of <strong>AND</strong> like a strict rule: <em>"You need your ticket <strong>AND</strong> your ID to enter."</em> Missing even one means no entry!
+              </p>
+            </div>
+            <div class="pt-3 border-t border-slate-800">
+              <div class="text-xs font-bold uppercase tracking-wider text-purple-400 mb-1">Used in Real Life For</div>
+              <p id="real-world-use" class="text-sm text-slate-300 leading-relaxed">
+                Microwave safety interlocks (door closed AND timer set), ATM withdrawals (card inserted AND valid PIN).
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: COMBINE GATES (MINI CIRCUIT PLAYGROUND)
+         ========================================================= -->
+    <section id="panel-combine" class="tab-panel hidden space-y-6">
+      <div class="card-surface rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-7 shadow-xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+          <div>
+            <span class="px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 text-xs font-bold uppercase tracking-wider">Combinational Logic</span>
+            <h2 class="text-2xl font-extrabold text-white mt-1.5">How Gates Team Up</h2>
+            <p class="text-sm text-slate-400 mt-0.5">
+              Real computer chips connect the output of one gate into the input of another. Choose a preset circuit or customize the gates!
+            </p>
+          </div>
+
+          <!-- Preset Circuits Selector -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="loadComboPreset('custom')" id="preset-custom" class="combo-preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition">
+              Custom 2-Gate Chain
+            </button>
+            <button onclick="loadComboPreset('half_adder')" id="preset-half_adder" class="combo-preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              Binary Half-Adder (1 + 1)
+            </button>
+            <button onclick="loadComboPreset('alarm')" id="preset-alarm" class="combo-preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              Home Security Alarm
+            </button>
+          </div>
+        </div>
+
+        <!-- Preset Story Description -->
+        <div id="combo-story" class="mt-5 rounded-2xl bg-slate-950/80 border border-slate-800 p-4 text-sm text-slate-300">
+          <strong>Custom 2-Gate Chain:</strong> Input A and Input B go into <strong>Gate 1</strong>. Its result travels along the middle wire into <strong>Gate 2</strong> alongside Input C!
+        </div>
+
+        <!-- Interactive 2-Stage Circuit Builder & Visualizer -->
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+
+          <!-- Left Inputs (3 cols) -->
+          <div class="lg:col-span-3 flex lg:flex-col gap-3 justify-center">
+            <button onclick="toggleComboInput('A')" id="combo-btn-a"
+              class="flex-1 rounded-2xl p-3 border-2 border-slate-700 bg-slate-950 flex items-center justify-between gap-2 transition">
+              <span class="text-xs font-bold text-slate-300" id="combo-name-a">Input A</span>
+              <span id="combo-val-a" class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400">0 (OFF)</span>
+            </button>
+
+            <button onclick="toggleComboInput('B')" id="combo-btn-b"
+              class="flex-1 rounded-2xl p-3 border-2 border-slate-700 bg-slate-950 flex items-center justify-between gap-2 transition">
+              <span class="text-xs font-bold text-slate-300" id="combo-name-b">Input B</span>
+              <span id="combo-val-b" class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400">0 (OFF)</span>
+            </button>
+
+            <button onclick="toggleComboInput('C')" id="combo-btn-c"
+              class="flex-1 rounded-2xl p-3 border-2 border-slate-700 bg-slate-950 flex items-center justify-between gap-2 transition">
+              <span class="text-xs font-bold text-slate-300" id="combo-name-c">Input C</span>
+              <span id="combo-val-c" class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400">0 (OFF)</span>
+            </button>
+          </div>
+
+          <!-- Center Multi-Gate SVG Diagram + Gate Selectors (6 cols) -->
+          <div class="lg:col-span-6 space-y-4">
+            <!-- Gate Dropdowns (Enabled in Custom Mode) -->
+            <div id="custom-gate-selectors" class="grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-2.5 flex items-center justify-between">
+                <label for="select-gate-1" class="text-xs font-bold text-slate-400">Stage 1 Gate:</label>
+                <select id="select-gate-1" onchange="updateComboCircuit()" class="bg-slate-800 text-emerald-400 font-mono text-xs font-bold rounded-lg px-2.5 py-1.5 border border-slate-700 focus:outline-none">
+                  <option value="AND" selected>AND</option>
+                  <option value="OR">OR</option>
+                  <option value="NAND">NAND</option>
+                  <option value="NOR">NOR</option>
+                  <option value="XOR">XOR</option>
+                  <option value="XNOR">XNOR</option>
+                </select>
+              </div>
+              <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-2.5 flex items-center justify-between">
+                <label for="select-gate-2" class="text-xs font-bold text-slate-400">Stage 2 Gate:</label>
+                <select id="select-gate-2" onchange="updateComboCircuit()" class="bg-slate-800 text-emerald-400 font-mono text-xs font-bold rounded-lg px-2.5 py-1.5 border border-slate-700 focus:outline-none">
+                  <option value="XOR" selected>XOR</option>
+                  <option value="AND">AND</option>
+                  <option value="OR">OR</option>
+                  <option value="NAND">NAND</option>
+                  <option value="NOR">NOR</option>
+                  <option value="XNOR">XNOR</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Combinational SVG -->
+            <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-3 flex items-center justify-center">
+              <svg id="combo-svg" viewBox="0 0 460 220" class="w-full h-auto" role="img" aria-label="2-Stage Combinational Circuit">
+                <!-- Populated dynamically -->
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Final Output Display (3 cols) -->
+          <div class="lg:col-span-3 space-y-3">
+            <!-- Primary Output -->
+            <div id="combo-out1-card" class="rounded-2xl p-4 border-2 border-slate-700 bg-slate-950 text-center transition-all">
+              <div id="combo-out1-label" class="text-xs font-bold uppercase tracking-wider text-slate-400">Final Output Q</div>
+              <div id="combo-out1-val" class="font-mono text-2xl font-extrabold text-slate-400 my-1">0 (OFF)</div>
+              <div id="combo-out1-sub" class="text-xs text-slate-500">Stage 2 Result</div>
+            </div>
+
+            <!-- Secondary Output (Shown for Half Adder Carry bit) -->
+            <div id="combo-out2-card" class="hidden rounded-2xl p-4 border-2 border-slate-700 bg-slate-950 text-center transition-all">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Carry Bit (AND)</div>
+              <div id="combo-out2-val" class="font-mono text-2xl font-extrabold text-slate-400 my-1">0 (OFF)</div>
+              <div id="combo-out2-sub" class="text-xs text-slate-500">Carries to next digit</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: TEST YOURSELF (INTERACTIVE PUZZLE & QUIZ MODE)
+         ========================================================= -->
+    <section id="panel-quiz" class="tab-panel hidden space-y-6">
+      <div class="max-w-3xl mx-auto card-surface rounded-3xl border border-slate-800 bg-slate-900/70 p-6 sm:p-8 shadow-xl">
+
+        <!-- Quiz Header & Progress -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-800">
+          <div>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">Interactive Practice</span>
+            <h2 class="text-2xl font-extrabold text-white mt-1.5" id="quiz-progress-title">Challenge 1 of 6</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <div class="text-xs text-slate-400">Your Score</div>
+              <div class="font-mono text-xl font-extrabold text-emerald-400" id="quiz-score-display">0 / 6</div>
+            </div>
+            <button onclick="resetQuiz()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+              Restart
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mt-4">
+          <div id="quiz-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 16.66%"></div>
+        </div>
+
+        <!-- Question Body -->
+        <div id="quiz-body" class="py-6 space-y-6">
+          <p id="quiz-question-text" class="text-lg sm:text-xl font-bold text-white leading-snug">
+            Loading challenge...
+          </p>
+
+          <!-- Dynamic Interactive Puzzle Area (Either Switch Puzzle or Multiple Choice) -->
+          <div id="quiz-interactive-area"></div>
+
+          <!-- Feedback Message Box -->
+          <div id="quiz-feedback" class="hidden rounded-2xl p-4 border text-sm font-medium flex items-start gap-3">
+            <span id="quiz-feedback-icon" class="text-xl">🎉</span>
+            <div class="flex-1">
+              <div id="quiz-feedback-title" class="font-bold"></div>
+              <p id="quiz-feedback-desc" class="mt-0.5 opacity-90"></p>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex items-center justify-between pt-2">
+            <button onclick="prevQuestion()" id="quiz-prev-btn" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 disabled:opacity-40 transition">
+              ← Previous
+            </button>
+            <button onclick="nextQuestion()" id="quiz-next-btn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition shadow-lg shadow-emerald-500/20">
+              Next Challenge →
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
+    Logic Gates Studio • Click switches or truth table rows to explore binary logic in real time
+  </footer>
+
+  <!-- =========================================================
+       APPLICATION LOGIC & INTERACTIVE ENGINE
+       ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. AUDIO SYNTHESIZER (Subtle tactile clicks via Web Audio API)
+    // ---------------------------------------------------------
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playClickSound(isOn) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(isOn ? 580 : 360, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(isOn ? 780 : 240, audioCtx.currentTime + 0.06);
+
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.065);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.07);
+      } catch (e) {
+        // Ignore audio errors if blocked by browser policy
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('icon-sound-on').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', soundEnabled);
+    }
+
+    // ---------------------------------------------------------
+    // 2. THEME SWITCHER (DARK / LIGHT)
+    // ---------------------------------------------------------
+    let isDark = true;
+    function toggleTheme() {
+      isDark = !isDark;
+      const body = document.body;
+      const header = document.querySelector('header');
+      document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+
+      if (isDark) {
+        body.classList.remove('light-mode', 'bg-slate-100', 'text-slate-900');
+        body.classList.add('bg-slate-950', 'text-slate-100');
+        header.classList.remove('bg-white/90', 'border-slate-200');
+        header.classList.add('bg-slate-950/90', 'border-slate-800/80');
+        document.getElementById('brand-title').classList.replace('text-slate-900', 'text-white');
+      } else {
+        body.classList.add('light-mode', 'bg-slate-100', 'text-slate-900');
+        body.classList.remove('bg-slate-950', 'text-slate-100');
+        header.classList.add('bg-white/90', 'border-slate-200');
+        header.classList.remove('bg-slate-950/90', 'border-slate-800/80');
+        document.getElementById('brand-title').classList.replace('text-white', 'text-slate-900');
+      }
+
+      document.querySelectorAll('.card-surface').forEach(el => {
+        if (isDark) {
+          el.classList.remove('bg-white', 'border-slate-200');
+          el.classList.add('bg-slate-900/70', 'border-slate-800');
+        } else {
+          el.classList.add('bg-white', 'border-slate-200');
+          el.classList.remove('bg-slate-900/70', 'border-slate-800');
+        }
+      });
+
+      renderExplorer();
+      updateComboCircuit();
+    }
+
+    // ---------------------------------------------------------
+    // 3. GATE DEFINITIONS & EDUCATIONAL METADATA
+    // ---------------------------------------------------------
+    const GATES = {
+      AND: {
+        name: 'AND Gate',
+        ic: 'IC 7408',
+        inputs: 2,
+        formula: 'Q = A · B',
+        rule: 'Output is ON (1) only when BOTH Input A and Input B are ON (1).',
+        eval: (a, b) => (a && b ? 1 : 0),
+        memory: 'Think of <strong>AND</strong> like a strict rule: <em>"You need your ticket <strong>AND</strong> your ID to enter."</em> Missing even one means no entry!',
+        realWorld: 'Microwave safety doors (door closed AND start pressed), ATM cash withdrawal (valid card AND correct PIN).',
+        analogyTitle: 'Two Switches in a Row (Series Circuit)',
+        analogyDesc: 'Electricity must pass through <strong>Switch A</strong> and then <strong>Switch B</strong> to reach the bulb. Both switches must be closed (ON) to complete the path!',
+        explainState: (a, b, q) => {
+          if (q === 1) return 'Both <strong>A</strong> and <strong>B</strong> are <strong>ON (1)</strong>! Because both conditions are met, the AND gate outputs <strong>ON (1)</strong>.';
+          if (!a && !b) return 'Both <strong>A</strong> and <strong>B</strong> are <strong>OFF (0)</strong>, so the output stays <strong>OFF (0)</strong>. Turn both ON to light the bulb!';
+          return `Only <strong>${a ? 'Input A' : 'Input B'}</strong> is ON, while <strong>${a ? 'Input B' : 'Input A'}</strong> is OFF. An AND gate needs <strong>BOTH</strong> to be ON.`;
+        }
+      },
+      OR: {
+        name: 'OR Gate',
+        ic: 'IC 7432',
+        inputs: 2,
+        formula: 'Q = A + B',
+        rule: 'Output is ON (1) when AT LEAST ONE input (A or B, or both) is ON (1).',
+        eval: (a, b) => (a || b ? 1 : 0),
+        memory: 'Think of <strong>OR</strong> like an inclusive choice: <em>"You get dessert if you eat your veggies <strong>OR</strong> finish your soup."</em> Doing either (or both!) works.',
+        realWorld: 'Doorbell buttons at front door OR back door ringing the same chime; car dome light turning on if driver door OR passenger door opens.',
+        analogyTitle: 'Two Side-by-Side Paths (Parallel Circuit)',
+        analogyDesc: 'Electricity has two separate bridges: <strong>Switch A</strong> or <strong>Switch B</strong>. Closing either switch lets power flow to the bulb!',
+        explainState: (a, b, q) => {
+          if (a && b) return '<strong>Both A and B</strong> are ON (1)! Since at least one input is ON, the OR gate outputs <strong>ON (1)</strong>.';
+          if (q === 1) return `<strong>${a ? 'Input A' : 'Input B'}</strong> is ON (1), which is enough for an OR gate! Output is <strong>ON (1)</strong>.`;
+          return 'Both <strong>A</strong> and <strong>B</strong> are <strong>OFF (0)</strong>. Turn on either switch to light the bulb!';
+        }
+      },
+      NOT: {
+        name: 'NOT Gate (Inverter)',
+        ic: 'IC 7404',
+        inputs: 1,
+        formula: 'Q = Ā  (or ¬A)',
+        rule: 'Output is always the EXACT OPPOSITE of Input A.',
+        eval: (a) => (a ? 0 : 1),
+        memory: 'Think of <strong>NOT</strong> as a "rebel" or "opposite day" gate: whatever you give it, it flips to the reverse (0 becomes 1, 1 becomes 0).',
+        realWorld: 'Automatic street lights (when sunlight is OFF, street lamp turns ON); refrigerator interior light (door switch pressed IN turns light OFF).',
+        analogyTitle: 'Push-to-Break Fridge Door Switch',
+        analogyDesc: 'When the fridge door is open (Switch = 0 / not pressed), electricity flows and the light is <strong>ON</strong>. Pressing the switch (1) breaks the circuit and turns the light <strong>OFF</strong>!',
+        explainState: (a, _, q) => {
+          return a === 1
+            ? 'Input A is <strong>ON (1)</strong>, so the NOT gate flips it to <strong>OFF (0)</strong>.'
+            : 'Input A is <strong>OFF (0)</strong>, so the NOT gate flips it to <strong>ON (1)</strong>.';
+        }
+      },
+      NAND: {
+        name: 'NAND Gate (NOT-AND)',
+        ic: 'IC 7400',
+        inputs: 2,
+        formula: 'Q = (A · B)̅',
+        rule: 'Output is ON (1) UNLESS both inputs are ON (1). It is the exact opposite of AND.',
+        eval: (a, b) => (!(a && b) ? 1 : 0),
+        memory: '<strong>NAND</strong> = <strong>N</strong>ot <strong>AND</strong>. Notice the little bubble on its tip—that bubble means "flip the AND result"! Only 1 & 1 turns it OFF.',
+        realWorld: 'Universal building block of modern flash memory (NAND Flash in SSDs and phones) and industrial fail-safe alarms.',
+        analogyTitle: 'Overload Safety Shutoff',
+        analogyDesc: 'Power stays <strong>ON</strong> normally, unless <strong>BOTH</strong> Heater A and Heater B run at the same time—tripping the safety breaker <strong>OFF</strong>!',
+        explainState: (a, b, q) => {
+          if (q === 0) return '<strong>Both A and B are ON (1)</strong>! That is the ONLY case where a NAND gate turns <strong>OFF (0)</strong>.';
+          return 'Because at least one input is OFF (0), the NAND gate keeps the output <strong>ON (1)</strong>.';
+        }
+      },
+      NOR: {
+        name: 'NOR Gate (NOT-OR)',
+        ic: 'IC 7402',
+        inputs: 2,
+        formula: 'Q = (A + B)̅',
+        rule: 'Output is ON (1) only when NEITHER input is ON (both A and B must be 0).',
+        eval: (a, b) => (!(a || b) ? 1 : 0),
+        memory: '<strong>NOR</strong> = <strong>N</strong>ot <strong>OR</strong>. Think of a quiet library: <em>"The green light stays ON only when <strong>NEITHER</strong> person is talking."</em>',
+        realWorld: 'Car "Ready to Drive" indicator (seatbelt unbuckled NOR handbrake engaged), memory latches (SR Latch).',
+        analogyTitle: 'All-Clear Green Status Light',
+        analogyDesc: 'The green status bulb only shines when <strong>Sensor A</strong> is clear (0) <strong>AND Sensor B</strong> is clear (0). Any trigger turns the green light OFF.',
+        explainState: (a, b, q) => {
+          if (q === 1) return 'Both <strong>A</strong> and <strong>B</strong> are <strong>OFF (0)</strong>! Since neither input is active, NOR outputs <strong>ON (1)</strong>.';
+          return 'At least one input is ON (1), so the NOR gate turns the output <strong>OFF (0)</strong>.';
+        }
+      },
+      XOR: {
+        name: 'XOR Gate (Exclusive OR)',
+        ic: 'IC 7486',
+        inputs: 2,
+        formula: 'Q = A ⊕ B',
+        rule: 'Output is ON (1) only when Input A and Input B are DIFFERENT (one ON, one OFF).',
+        eval: (a, b) => (a !== b ? 1 : 0),
+        memory: '<strong>XOR</strong> stands for <strong>eXclusive OR</strong>: <em>"You can have cake <strong>OR</strong> ice cream, but NOT both!"</em> Different inputs = 1, matching inputs = 0.',
+        realWorld: 'Two-way staircase light switches (flipping either downstairs or upstairs switch toggles the light), binary addition in CPUs.',
+        analogyTitle: 'Two-Way Staircase Light Switch',
+        analogyDesc: 'One switch is downstairs (A) and one is upstairs (B). When they point in <strong>opposite directions</strong>, the wire connects and the hallway light turns <strong>ON</strong>!',
+        explainState: (a, b, q) => {
+          if (q === 1) return `<strong>A (${a})</strong> and <strong>B (${b})</strong> are <strong>DIFFERENT</strong>, so the XOR gate outputs <strong>ON (1)</strong>!`;
+          return `<strong>A (${a})</strong> and <strong>B (${b})</strong> are the <strong>SAME</strong>. XOR requires them to be different to output 1.`;
+        }
+      },
+      XNOR: {
+        name: 'XNOR Gate (Equivalence)',
+        ic: 'IC 74266',
+        inputs: 2,
+        formula: 'Q = A ⊙ B',
+        rule: 'Output is ON (1) only when Input A and Input B are the SAME (both 0 or both 1).',
+        eval: (a, b) => (a === b ? 1 : 0),
+        memory: '<strong>XNOR</strong> is the "Twin Detector" or "Equality Gate": it lights up whenever A and B match each other!',
+        realWorld: 'Digital password/bit comparators inside processors that check if two binary numbers are equal.',
+        analogyTitle: 'Twin Key Vault Lock',
+        analogyDesc: 'Both security dials must match (either both set to 0 or both set to 1) for the vault green light to turn <strong>ON</strong>!',
+        explainState: (a, b, q) => {
+          if (q === 1) return `<strong>A (${a})</strong> and <strong>B (${b})</strong> <strong>MATCH</strong> each other! The XNOR equality gate outputs <strong>ON (1)</strong>.`;
+          return `<strong>A (${a})</strong> and <strong>B (${b})</strong> do not match. Make both 0 or both 1 to turn XNOR ON.`;
+        }
+      }
+    };
+
+    // State for Tab 1 (Explore)
+    let currentGate = 'AND';
+    let inputA = 0;
+    let inputB = 0;
+
+    // ---------------------------------------------------------
+    // 4. TAB NAVIGATION
+    // ---------------------------------------------------------
+    function switchTab(tabName) {
+      ['explore', 'combine', 'quiz'].forEach(name => {
+        const panel = document.getElementById(`panel-${name}`);
+        const btn = document.getElementById(`tab-btn-${name}`);
+        if (name === tabName) {
+          panel.classList.remove('hidden');
+          btn.classList.add('bg-emerald-500', 'text-slate-950', 'shadow-sm');
+          btn.classList.remove('text-slate-300', 'hover:text-white');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('bg-emerald-500', 'text-slate-950', 'shadow-sm');
+          btn.classList.add('text-slate-300', 'hover:text-white');
+        }
+      });
+
+      if (tabName === 'combine') updateComboCircuit();
+      if (tabName === 'quiz') renderQuizQuestion();
+    }
+
+    // ---------------------------------------------------------
+    // 5. EXPLORER LOGIC & SVG RENDERING
+    // ---------------------------------------------------------
+    function selectGate(gateKey) {
+      currentGate = gateKey;
+      playClickSound(true);
+
+      // Update active pill styling
+      document.querySelectorAll('.gate-pill').forEach(btn => {
+        const isSelected = btn.dataset.gate === gateKey;
+        if (isSelected) {
+          btn.classList.add('bg-emerald-500', 'text-slate-950', 'border-emerald-400', 'shadow-lg', 'shadow-emerald-500/20', 'scale-[1.02]');
+          btn.classList.remove('bg-slate-900/80', 'text-slate-300', 'border-slate-800', 'hover:border-slate-600');
+        } else {
+          btn.classList.remove('bg-emerald-500', 'text-slate-950', 'border-emerald-400', 'shadow-lg', 'shadow-emerald-500/20', 'scale-[1.02]');
+          btn.classList.add('bg-slate-900/80', 'text-slate-300', 'border-slate-800', 'hover:border-slate-600');
+        }
+      });
+
+      renderExplorer();
+    }
+
+    function toggleInput(which) {
+      if (which === 'A') {
+        inputA = inputA === 1 ? 0 : 1;
+        playClickSound(inputA === 1);
+      } else {
+        inputB = inputB === 1 ? 0 : 1;
+        playClickSound(inputB === 1);
+      }
+      renderExplorer();
+    }
+
+    function setInputsFromTable(a, b) {
+      inputA = a;
+      inputB = b;
+      playClickSound(true);
+      renderExplorer();
+    }
+
+    function getGateSymbolSVG(gateKey, isOutputOn) {
+      const strokeColor = isOutputOn ? '#10b981' : (isDark ? '#94a3b8' : '#475569');
+      const fillColor = isOutputOn
+        ? 'rgba(16, 185, 129, 0.14)'
+        : (isDark ? '#0f172a' : '#f8fafc');
+
+      switch (gateKey) {
+        case 'AND':
+          return `
+            <path d="M 130 45 L 180 45 A 55 55 0 0 1 180 155 L 130 155 Z"
+              fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
+            <text x="168" y="105" text-anchor="middle" class="font-sans text-sm font-extrabold" fill="${strokeColor}">AND</text>
+          `;
+        case 'NAND':
+          return `
+            <path d="M 130 45 L 172 45 A 55 55 0 0 1 172 155 L 130 155 Z"
+              fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
+            <circle cx="235" cy="100" r="8" fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" />
+            <text x="165" y="105" text-anchor="middle" class="font-sans text-xs font-extrabold" fill="${strokeColor}">NAND</text>
+          `;
+        case 'OR':
+          return `
+            <path d="M 122 45 Q 148 100 122 155 Q 190 155 235 100 Q 190 45 122 45 Z"
+              fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
+            <text x="172" y="105" text-anchor="middle" class="font-sans text-sm font-extrabold" fill="${strokeColor}">OR</text>
+          `;
+        case 'NOR':
+          return `
+            <path d="M 122 45 Q 148 100 122 155 Q 184 155 226 100 Q 184 45 122 45 Z"
+              fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
+            <circle cx="235" cy="100" r="8" fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" />
+            <text x="168" y="105" text-anchor="middle" class="font-sans text-xs font-extrabold" fill="${strokeColor}">NOR</text>
+          `;
+        case 'XOR':
+          return `
+            <path d="M 110 45 Q 136 100 110 155" fill="none" stroke="${strokeColor}" stroke-width="4" stroke-linecap="round" />
+            <path d="M 124 45 Q 150 100 124 155 Q 192 155 235 100 Q 192 45 124 45 Z"
+              fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
+            <text x="174" y="105" text-anchor="middle" class="font-sans text-xs font-extrabold" fill="${strokeColor}">XOR</text>
+          `;
+        case 'XNOR':
+          return `
+            <path d="M 110 45 Q 136 100 110 155" fill="none" stroke="${strokeColor}" stroke-width="4" stroke-linecap="round" />
+            <path d="M 124 45 Q 150 100 124 155 Q 185 155 226 100 Q 185 45 124 45 Z"
+              fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
+            <circle cx="235" cy="100" r="8" fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" />
+            <text x="169" y="105" text-anchor="middle" class="font-sans text-[11px] font-extrabold" fill="${strokeColor}">XNOR</text>
+          `;
+        case 'NOT':
+          return `
+            <polygon points="130,52 130,148 222,100"
+              fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round" />
+            <circle cx="231" cy="100" r="8" fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" />
+            <text x="162" y="104" text-anchor="middle" class="font-sans text-xs font-extrabold" fill="${strokeColor}">NOT</text>
+          `;
+      }
+    }
+
+    function renderExplorer() {
+      const gate = GATES[currentGate];
+      const isSingleInput = gate.inputs === 1;
+      const outputQ = gate.eval(inputA, inputB);
+
+      // Text Metadata
+      const titleEl = document.getElementById('gate-title');
+      titleEl.textContent = gate.name;
+      titleEl.className = `text-2xl sm:text-3xl font-extrabold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`;
+
+      document.getElementById('gate-ic').textContent = gate.ic;
+      document.getElementById('gate-rule').textContent = gate.rule;
+      document.getElementById('gate-formula').textContent = gate.formula;
+      document.getElementById('memory-trick').innerHTML = gate.memory;
+      document.getElementById('real-world-use').textContent = gate.realWorld;
+      document.getElementById('analogy-title').textContent = gate.analogyTitle;
+      document.getElementById('analogy-desc').innerHTML = gate.analogyDesc;
+
+      // Update Switch A UI
+      updateSwitchUI('a', inputA === 1);
+
+      // Show/Hide Switch B for NOT gate
+      const btnB = document.getElementById('btn-input-b');
+      const wireGroupB = document.getElementById('wire-group-b');
+      if (isSingleInput) {
+        btnB.classList.add('hidden');
+        wireGroupB.classList.add('hidden');
+      } else {
+        btnB.classList.remove('hidden');
+        wireGroupB.classList.remove('hidden');
+        updateSwitchUI('b', inputB === 1);
+      }
+
+      // Position Wire A (center y=100 for NOT gate, y=65 for 2-input gates)
+      const wireAY = isSingleInput ? 100 : 65;
+      const wireAEndX = (currentGate === 'OR' || currentGate === 'NOR') ? 132 : (currentGate === 'XOR' || currentGate === 'XNOR') ? 120 : 130;
+      const wireBEndX = (currentGate === 'OR' || currentGate === 'NOR') ? 132 : (currentGate === 'XOR' || currentGate === 'XNOR') ? 120 : 130;
+
+      const wireABase = document.getElementById('wire-a-base');
+      const wireAPulse = document.getElementById('wire-a-pulse');
+      wireABase.setAttribute('d', `M 20 ${wireAY} L ${wireAEndX} ${wireAY}`);
+      wireAPulse.setAttribute('d', `M 20 ${wireAY} L ${wireAEndX} ${wireAY}`);
+      document.getElementById('node-a').setAttribute('cy', wireAY);
+      document.getElementById('svg-text-a').setAttribute('y', wireAY - 16);
+
+      document.getElementById('wire-b-base').setAttribute('d', `M 20 135 L ${wireBEndX} 135`);
+      document.getElementById('wire-b-pulse').setAttribute('d', `M 20 135 L ${wireBEndX} 135`);
+
+      // Wire Active States
+      setWireState('a', inputA === 1);
+      if (!isSingleInput) setWireState('b', inputB === 1);
+      setWireState('q', outputQ === 1);
+
+      document.getElementById('svg-text-a').textContent = `A = ${inputA}`;
+      document.getElementById('svg-text-b').textContent = `B = ${inputB}`;
+      document.getElementById('svg-text-q').textContent = `Q = ${outputQ}`;
+
+      // Render IEEE Gate Symbol
+      document.getElementById('gate-symbol-container').innerHTML = getGateSymbolSVG(currentGate, outputQ === 1);
+
+      // Update Output Lightbulb Card
+      const outCard = document.getElementById('output-card');
+      const outBadge = document.getElementById('output-badge');
+      const bulbSvg = document.getElementById('output-bulb-svg');
+      const bulbGlass = document.getElementById('bulb-glass');
+      const bulbFilament = document.getElementById('bulb-filament');
+
+      if (outputQ === 1) {
+        outCard.className = 'w-full rounded-2xl p-4 border-2 border-emerald-500/70 bg-emerald-950/30 flex flex-col items-center justify-center text-center transition-all duration-300 shadow-lg shadow-emerald-500/15';
+        outBadge.className = 'mt-2 px-3 py-1 rounded-full font-mono text-sm font-extrabold bg-emerald-500 text-slate-950';
+        outBadge.textContent = '1 (ON)';
+        bulbSvg.classList.add('bulb-glow');
+        bulbGlass.setAttribute('fill', '#facc15');
+        bulbGlass.setAttribute('stroke', '#fef08a');
+        bulbFilament.setAttribute('stroke', '#ca8a04');
+      } else {
+        outCard.className = `w-full rounded-2xl p-4 border-2 ${isDark ? 'border-slate-700 bg-slate-950/90' : 'border-slate-200 bg-slate-50'} flex flex-col items-center justify-center text-center transition-all duration-300`;
+        outBadge.className = 'mt-2 px-3 py-1 rounded-full font-mono text-sm font-extrabold bg-slate-800 text-slate-400';
+        outBadge.textContent = '0 (OFF)';
+        bulbSvg.classList.remove('bulb-glow');
+        bulbGlass.setAttribute('fill', isDark ? '#1e293b' : '#e2e8f0');
+        bulbGlass.setAttribute('stroke', isDark ? '#475569' : '#94a3b8');
+        bulbFilament.setAttribute('stroke', '#64748b');
+      }
+
+      // Live Plain-English Explanation
+      document.getElementById('live-emoji').textContent = outputQ === 1 ? '⚡' : '🔌';
+      document.getElementById('live-explanation-text').innerHTML = gate.explainState(inputA, inputB, outputQ);
+
+      // Render Truth Table & Real-World Analogy
+      renderTruthTable(gate);
+      renderAnalogySVG(currentGate, inputA, inputB, outputQ);
+    }
+
+    function updateSwitchUI(id, isOn) {
+      const btn = document.getElementById(`btn-input-${id}`);
+      const track = document.getElementById(`track-${id}`);
+      const knob = document.getElementById(`knob-${id}`);
+      const label = document.getElementById(`label-${id}`);
+
+      btn.setAttribute('aria-pressed', isOn);
+      if (isOn) {
+        btn.classList.add('border-emerald-500', 'bg-emerald-950/25', 'shadow-md', 'shadow-emerald-500/10');
+        btn.classList.remove('border-slate-700', 'bg-slate-950/90');
+        track.classList.add('bg-emerald-500');
+        track.classList.remove('bg-slate-800');
+        knob.style.transform = 'translateX(28px)';
+        knob.classList.add('bg-white');
+        knob.classList.remove('bg-slate-400');
+        label.textContent = '1 (ON)';
+        label.classList.add('text-emerald-400');
+        label.classList.remove('text-slate-400');
+      } else {
+        btn.classList.remove('border-emerald-500', 'bg-emerald-950/25', 'shadow-md', 'shadow-emerald-500/10');
+        btn.classList.add('border-slate-700', 'bg-slate-950/90');
+        track.classList.remove('bg-emerald-500');
+        track.classList.add('bg-slate-800');
+        knob.style.transform = 'translateX(0px)';
+        knob.classList.remove('bg-white');
+        knob.classList.add('bg-slate-400');
+        label.textContent = '0 (OFF)';
+        label.classList.remove('text-emerald-400');
+        label.classList.add('text-slate-400');
+      }
+    }
+
+    function setWireState(id, isOn) {
+      const base = document.getElementById(`wire-${id}-base`);
+      const pulse = document.getElementById(`wire-${id}-pulse`);
+      const node = document.getElementById(`node-${id}`);
+      const text = document.getElementById(`svg-text-${id}`);
+
+      if (isOn) {
+        base.classList.remove('wire-inactive');
+        base.classList.add('wire-active');
+        pulse.classList.remove('hidden');
+        node.setAttribute('fill', '#10b981');
+        text.setAttribute('fill', '#34d399');
+      } else {
+        base.classList.add('wire-inactive');
+        base.classList.remove('wire-active');
+        pulse.classList.add('hidden');
+        node.setAttribute('fill', '#475569');
+        text.setAttribute('fill', '#94a3b8');
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 6. LIVE TRUTH TABLE RENDERER
+    // ---------------------------------------------------------
+    function renderTruthTable(gate) {
+      const head = document.getElementById('truth-table-head');
+      const body = document.getElementById('truth-table-body');
+
+      if (gate.inputs === 1) {
+        head.innerHTML = `
+          <tr>
+            <th class="py-3 px-4">Input A</th>
+            <th class="py-3 px-4 text-emerald-400">Output Q</th>
+          </tr>
+        `;
+        const rows = [0, 1];
+        body.innerHTML = rows.map(a => {
+          const q = gate.eval(a);
+          const isMatch = a === inputA;
+          return `
+            <tr onclick="setInputsFromTable(${a}, 0)"
+              class="cursor-pointer transition-colors ${isMatch ? 'bg-emerald-500/20 font-bold text-white' : 'hover:bg-slate-800/50 text-slate-400'}">
+              <td class="py-3 px-4">${a} <span class="text-[11px] opacity-70">(${a ? 'ON' : 'OFF'})</span></td>
+              <td class="py-3 px-4">
+                <span class="px-2.5 py-0.5 rounded-md ${q ? 'bg-emerald-500 text-slate-950 font-extrabold' : 'bg-slate-800 text-slate-400'}">
+                  ${q} (${q ? 'ON' : 'OFF'})
+                </span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } else {
+        head.innerHTML = `
+          <tr>
+            <th class="py-3 px-3">Input A</th>
+            <th class="py-3 px-3">Input B</th>
+            <th class="py-3 px-3 text-emerald-400">Output Q</th>
+          </tr>
+        `;
+        const combinations = [
+          [0, 0],
+          [0, 1],
+          [1, 0],
+          [1, 1]
+        ];
+        body.innerHTML = combinations.map(([a, b]) => {
+          const q = gate.eval(a, b);
+          const isMatch = a === inputA && b === inputB;
+          return `
+            <tr onclick="setInputsFromTable(${a}, ${b})"
+              class="cursor-pointer transition-colors ${isMatch ? 'bg-emerald-500/20 font-bold text-white ring-1 ring-inset ring-emerald-500/50' : 'hover:bg-slate-800/50 text-slate-400'}">
+              <td class="py-3 px-3">${a}</td>
+              <td class="py-3 px-3">${b}</td>
+              <td class="py-3 px-3">
+                <span class="px-2.5 py-0.5 rounded-md ${q ? 'bg-emerald-500 text-slate-950 font-extrabold' : 'bg-slate-800 text-slate-400'}">
+                  ${q} (${q ? 'ON' : 'OFF'})
+                </span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 7. REAL-WORLD ANALOGY SVG VISUALIZER
+    // ---------------------------------------------------------
+    function renderAnalogySVG(gateKey, a, b, q) {
+      const svg = document.getElementById('analogy-svg');
+      const liveColor = '#10b981';
+      const deadColor = '#475569';
+      const bulbFill = q === 1 ? '#facc15' : '#1e293b';
+      const bulbStroke = q === 1 ? '#fef08a' : '#64748b';
+
+      // Battery on left (x=45, y=75) & Bulb on right (x=460, y=75)
+      const batteryAndBulb = `
+        <!-- Battery -->
+        <g transform="translate(30, 50)">
+          <rect x="0" y="10" width="28" height="34" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+          <rect x="8" y="4" width="12" height="6" rx="1.5" fill="#f59e0b" />
+          <text x="14" y="31" text-anchor="middle" fill="#fbbf24" class="font-mono text-[10px] font-bold">+9V</text>
+        </g>
+
+        <!-- Bulb -->
+        <g transform="translate(455, 48)">
+          <circle cx="20" cy="24" r="18" fill="${bulbFill}" stroke="${bulbStroke}" stroke-width="2.5" />
+          <rect x="13" y="42" width="14" height="7" rx="2" fill="#64748b" />
+          <text x="20" y="64" text-anchor="middle" fill="${q ? '#facc15' : '#94a3b8'}" class="font-mono text-[11px] font-bold">
+            ${q ? 'LIT!' : 'DARK'}
+          </text>
+        </g>
+      `;
+
+      if (gateKey === 'AND') {
+        // Two switches in series
+        const swA_y2 = a ? 75 : 52;
+        const swB_y2 = b ? 75 : 52;
+        svg.innerHTML = `
+          ${batteryAndBulb}
+          <!-- Battery to Switch A -->
+          <line x1="58" y1="75" x2="130" y2="75" stroke="${liveColor}" stroke-width="4" />
+          <!-- Switch A -->
+          <circle cx="130" cy="75" r="5" fill="${liveColor}" />
+          <line x1="130" y1="75" x2="185" y2="${swA_y2}" stroke="${a ? liveColor : '#f59e0b'}" stroke-width="4" stroke-linecap="round" />
+          <circle cx="185" cy="75" r="5" fill="${a ? liveColor : deadColor}" />
+          <text x="158" y="102" text-anchor="middle" fill="#94a3b8" class="font-mono text-xs font-bold">Switch A (${a ? 'Closed' : 'Open'})</text>
+
+          <!-- Middle Wire A to B -->
+          <line x1="185" y1="75" x2="275" y2="75" stroke="${a ? liveColor : deadColor}" stroke-width="4" />
+
+          <!-- Switch B -->
+          <circle cx="275" cy="75" r="5" fill="${a ? liveColor : deadColor}" />
+          <line x1="275" y1="75" x2="330" y2="${swB_y2}" stroke="${b ? (a ? liveColor : '#f59e0b') : '#f59e0b'}" stroke-width="4" stroke-linecap="round" />
+          <circle cx="330" cy="75" r="5" fill="${q ? liveColor : deadColor}" />
+          <text x="302" y="102" text-anchor="middle" fill="#94a3b8" class="font-mono text-xs font-bold">Switch B (${b ? 'Closed' : 'Open'})</text>
+
+          <!-- Switch B to Bulb -->
+          <line x1="330" y1="75" x2="455" y2="75" stroke="${q ? liveColor : deadColor}" stroke-width="4" />
+        `;
+      } else if (gateKey === 'OR') {
+        // Two switches in parallel
+        const swA_y2 = a ? 42 : 24;
+        const swB_y2 = b ? 108 : 90;
+        svg.innerHTML = `
+          ${batteryAndBulb}
+          <!-- Main trunk from battery -->
+          <line x1="58" y1="75" x2="140" y2="75" stroke="${liveColor}" stroke-width="4" />
+          <!-- Split vertical -->
+          <line x1="140" y1="42" x2="140" y2="108" stroke="${liveColor}" stroke-width="4" />
+
+          <!-- Top Branch (Switch A) -->
+          <line x1="140" y1="42" x2="210" y2="42" stroke="${liveColor}" stroke-width="4" />
+          <circle cx="210" cy="42" r="5" fill="${liveColor}" />
+          <line x1="210" y1="42" x2="270" y2="${swA_y2}" stroke="${a ? liveColor : '#f59e0b'}" stroke-width="4" stroke-linecap="round" />
+          <circle cx="270" cy="42" r="5" fill="${a ? liveColor : deadColor}" />
+          <line x1="270" y1="42" x2="350" y2="42" stroke="${a ? liveColor : deadColor}" stroke-width="4" />
+          <text x="240" y="20" text-anchor="middle" fill="#94a3b8" class="font-mono text-xs font-bold">Switch A (${a ? 'Closed' : 'Open'})</text>
+
+          <!-- Bottom Branch (Switch B) -->
+          <line x1="140" y1="108" x2="210" y2="108" stroke="${liveColor}" stroke-width="4" />
+          <circle cx="210" cy="108" r="5" fill="${liveColor}" />
+          <line x1="210" y1="108" x2="270" y2="${swB_y2}" stroke="${b ? liveColor : '#f59e0b'}" stroke-width="4" stroke-linecap="round" />
+          <circle cx="270" cy="108" r="5" fill="${b ? liveColor : deadColor}" />
+          <line x1="270" y1="108" x2="350" y2="108" stroke="${b ? liveColor : deadColor}" stroke-width="4" />
+          <text x="240" y="132" text-anchor="middle" fill="#94a3b8" class="font-mono text-xs font-bold">Switch B (${b ? 'Closed' : 'Open'})</text>
+
+          <!-- Rejoin vertical & to bulb -->
+          <line x1="350" y1="42" x2="350" y2="108" stroke="${q ? liveColor : deadColor}" stroke-width="4" />
+          <line x1="350" y1="75" x2="455" y2="75" stroke="${q ? liveColor : deadColor}" stroke-width="4" />
+        `;
+      } else if (gateKey === 'NOT') {
+        // Push-to-break normally closed button
+        const barY = a ? 50 : 75;
+        svg.innerHTML = `
+          ${batteryAndBulb}
+          <line x1="58" y1="75" x2="215" y2="75" stroke="${liveColor}" stroke-width="4" />
+          <circle cx="215" cy="75" r="5" fill="${liveColor}" />
+          <!-- Contact bar lifted when A=1 -->
+          <line x1="215" y1="${barY}" x2="295" y2="${barY}" stroke="${q ? liveColor : '#ef4444'}" stroke-width="5" stroke-linecap="round" />
+          <line x1="255" y1="${barY - 22}" x2="255" y2="${barY}" stroke="#94a3b8" stroke-width="3" />
+          <rect x="235" y="${barY - 30}" width="40" height="9" rx="3" fill="${a ? '#10b981' : '#64748b'}" />
+          <circle cx="295" cy="75" r="5" fill="${q ? liveColor : deadColor}" />
+          <line x1="295" y1="75" x2="455" y2="75" stroke="${q ? liveColor : deadColor}" stroke-width="4" />
+          <text x="255" y="112" text-anchor="middle" fill="#94a3b8" class="font-mono text-xs font-bold">
+            ${a ? 'Button Pressed (1) → Circuit Broken!' : 'Button Released (0) → Circuit Connected!'}
+          </text>
+        `;
+      } else if (gateKey === 'XOR') {
+        // Two-way staircase switch
+        const topWireOn = a === 1 && b === 0;
+        const botWireOn = a === 0 && b === 1;
+        svg.innerHTML = `
+          ${batteryAndBulb}
+          <line x1="58" y1="75" x2="145" y2="75" stroke="${liveColor}" stroke-width="4" />
+          <circle cx="145" cy="75" r="5" fill="${liveColor}" />
+          <!-- Left 2-way toggle -->
+          <line x1="145" y1="75" x2="205" y2="${a ? 45 : 105}" stroke="${liveColor}" stroke-width="4" stroke-linecap="round" />
+          <text x="165" y="132" text-anchor="middle" fill="#94a3b8" class="font-mono text-xs font-bold">Downstairs A=${a}</text>
+
+          <!-- Top & Bottom Traveler Wires -->
+          <line x1="205" y1="45" x2="315" y2="45" stroke="${topWireOn ? liveColor : deadColor}" stroke-width="4" />
+          <line x1="205" y1="105" x2="315" y2="105" stroke="${botWireOn ? liveColor : deadColor}" stroke-width="4" />
+
+          <!-- Right 2-way toggle (B=0 connects top, B=1 connects bottom) -->
+          <line x1="375" y1="75" x2="315" y2="${b ? 105 : 45}" stroke="${q ? liveColor : '#f59e0b'}" stroke-width="4" stroke-linecap="round" />
+          <circle cx="375" cy="75" r="5" fill="${q ? liveColor : deadColor}" />
+          <text x="355" y="132" text-anchor="middle" fill="#94a3b8" class="font-mono text-xs font-bold">Upstairs B=${b}</text>
+
+          <line x1="375" y1="75" x2="455" y2="75" stroke="${q ? liveColor : deadColor}" stroke-width="4" />
+        `;
+      } else {
+        // Visual state comparator / controller block for NAND, NOR, XNOR
+        svg.innerHTML = `
+          ${batteryAndBulb}
+          <line x1="58" y1="75" x2="165" y2="75" stroke="${liveColor}" stroke-width="4" />
+          <rect x="165" y="35" width="180" height="80" rx="14" fill="#0f172a" stroke="${q ? liveColor : '#ef4444'}" stroke-width="3" />
+          <text x="255" y="65" text-anchor="middle" fill="#e2e8f0" class="font-sans text-xs font-bold">
+            Smart Controller (${gateKey})
+          </text>
+          <text x="255" y="88" text-anchor="middle" fill="${q ? '#34d399' : '#f87171'}" class="font-mono text-xs font-bold">
+            A=${a}, B=${b} → Power ${q ? 'ALLOWED' : 'BLOCKED'}
+          </text>
+          <line x1="345" y1="75" x2="455" y2="75" stroke="${q ? liveColor : deadColor}" stroke-width="4" />
+        `;
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 8. TAB 2: COMBINATIONAL CIRCUIT BUILDER
+    // ---------------------------------------------------------
+    let comboState = {
+      preset: 'custom',
+      A: 0,
+      B: 0,
+      C: 0
+    };
+
+    function loadComboPreset(presetName) {
+      comboState.preset = presetName;
+      playClickSound(true);
+
+      document.querySelectorAll('.combo-preset-btn').forEach(btn => {
+        const isCurrent = btn.id === `preset-${presetName}`;
+        if (isCurrent) {
+          btn.classList.add('bg-emerald-500', 'text-slate-950');
+          btn.classList.remove('bg-slate-800', 'text-slate-300', 'hover:bg-slate-700');
+        } else {
+          btn.classList.remove('bg-emerald-500', 'text-slate-950');
+          btn.classList.add('bg-slate-800', 'text-slate-300', 'hover:bg-slate-700');
+        }
+      });
+
+      const storyEl = document.getElementById('combo-story');
+      const selectors = document.getElementById('custom-gate-selectors');
+      const btnC = document.getElementById('combo-btn-c');
+      const out2Card = document.getElementById('combo-out2-card');
+
+      if (presetName === 'custom') {
+        selectors.classList.remove('hidden');
+        btnC.classList.remove('hidden');
+        out2Card.classList.add('hidden');
+        document.getElementById('combo-name-a').textContent = 'Input A';
+        document.getElementById('combo-name-b').textContent = 'Input B';
+        document.getElementById('combo-name-c').textContent = 'Input C';
+        document.getElementById('combo-out1-label').textContent = 'Final Output Q';
+        document.getElementById('combo-out1-sub').textContent = 'Stage 2 Result';
+        storyEl.innerHTML = '<strong>Custom 2-Gate Chain:</strong> Input A and Input B go into <strong>Gate 1</strong>. Its result travels along the middle wire into <strong>Gate 2</strong> alongside Input C!';
+      } else if (presetName === 'half_adder') {
+        selectors.classList.add('hidden');
+        btnC.classList.add('hidden');
+        out2Card.classList.remove('hidden');
+        document.getElementById('combo-name-a').textContent = 'Bit A';
+        document.getElementById('combo-name-b').textContent = 'Bit B';
+        document.getElementById('combo-out1-label').textContent = 'Sum Bit (XOR)';
+        document.getElementById('combo-out1-sub').textContent = '1 + 1 = 0 (carry 1)';
+        storyEl.innerHTML = '<strong>Binary Half-Adder:</strong> Inside every CPU! Adding two binary digits (A + B) uses an <strong>XOR</strong> gate for the Sum digit and an <strong>AND</strong> gate for the Carry digit. Try setting both Bit A and Bit B to 1!';
+      } else if (presetName === 'alarm') {
+        selectors.classList.add('hidden');
+        btnC.classList.remove('hidden');
+        out2Card.classList.add('hidden');
+        document.getElementById('combo-name-a').textContent = 'Door Open';
+        document.getElementById('combo-name-b').textContent = 'Window Open';
+        document.getElementById('combo-name-c').textContent = 'System Armed';
+        document.getElementById('combo-out1-label').textContent = 'Siren Alarm';
+        document.getElementById('combo-out1-sub').textContent = '(Door OR Window) AND Armed';
+        storyEl.innerHTML = '<strong>Home Security Alarm:</strong> First, an <strong>OR</strong> gate checks if the Door <em>OR</em> Window opened. Next, an <strong>AND</strong> gate sounds the Siren only if the System is also <em>Armed</em>!';
+      }
+
+      updateComboCircuit();
+    }
+
+    function toggleComboInput(key) {
+      comboState[key] = comboState[key] === 1 ? 0 : 1;
+      playClickSound(comboState[key] === 1);
+      updateComboCircuit();
+    }
+
+    function updateComboCircuit() {
+      ['A', 'B', 'C'].forEach(k => {
+        const val = comboState[k];
+        const btn = document.getElementById(`combo-btn-${k.toLowerCase()}`);
+        const badge = document.getElementById(`combo-val-${k.toLowerCase()}`);
+        if (val === 1) {
+          btn.classList.add('border-emerald-500', 'bg-emerald-950/25');
+          btn.classList.remove('border-slate-700', 'bg-slate-950');
+          badge.className = 'font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950';
+          badge.textContent = '1 (ON)';
+        } else {
+          btn.classList.remove('border-emerald-500', 'bg-emerald-950/25');
+          btn.classList.add('border-slate-700', 'bg-slate-950');
+          badge.className = 'font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400';
+          badge.textContent = '0 (OFF)';
+        }
+      });
+
+      const svg = document.getElementById('combo-svg');
+      const a = comboState.A;
+      const b = comboState.B;
+      const c = comboState.C;
+
+      if (comboState.preset === 'half_adder') {
+        const sum = GATES.XOR.eval(a, b);
+        const carry = GATES.AND.eval(a, b);
+        updateComboOutputCard('combo-out1', sum);
+        updateComboOutputCard('combo-out2', carry);
+
+        svg.innerHTML = `
+          <!-- Input A & B Splits -->
+          <path d="M 30 60 L 180 60" stroke="${a ? '#10b981' : '#475569'}" stroke-width="4" fill="none" />
+          <path d="M 100 60 L 100 150 L 180 150" stroke="${a ? '#10b981' : '#475569'}" stroke-width="4" fill="none" />
+          <circle cx="100" cy="60" r="5" fill="${a ? '#10b981' : '#475569'}" />
+
+          <path d="M 30 175 L 180 175" stroke="${b ? '#10b981' : '#475569'}" stroke-width="4" fill="none" />
+          <path d="M 130 175 L 130 85 L 180 85" stroke="${b ? '#10b981' : '#475569'}" stroke-width="4" fill="none" />
+          <circle cx="130" cy="175" r="5" fill="${b ? '#10b981' : '#475569'}" />
+
+          <!-- XOR Box (Sum) -->
+          <rect x="180" y="42" width="110" height="60" rx="14" fill="${sum ? 'rgba(16,185,129,0.18)' : '#0f172a'}" stroke="${sum ? '#10b981' : '#64748b'}" stroke-width="3" />
+          <text x="235" y="77" text-anchor="middle" fill="${sum ? '#34d399' : '#cbd5e1'}" class="font-sans text-sm font-extrabold">XOR (Sum)</text>
+          <line x1="290" y1="72" x2="430" y2="72" stroke="${sum ? '#10b981' : '#475569'}" stroke-width="4" />
+          <text x="360" y="60" text-anchor="middle" fill="${sum ? '#34d399' : '#94a3b8'}" class="font-mono text-xs font-bold">Sum = ${sum}</text>
+
+          <!-- AND Box (Carry) -->
+          <rect x="180" y="132" width="110" height="60" rx="14" fill="${carry ? 'rgba(16,185,129,0.18)' : '#0f172a'}" stroke="${carry ? '#10b981' : '#64748b'}" stroke-width="3" />
+          <text x="235" y="167" text-anchor="middle" fill="${carry ? '#34d399' : '#cbd5e1'}" class="font-sans text-sm font-extrabold">AND (Carry)</text>
+          <line x1="290" y1="162" x2="430" y2="162" stroke="${carry ? '#10b981' : '#475569'}" stroke-width="4" />
+          <text x="360" y="150" text-anchor="middle" fill="${carry ? '#34d399' : '#94a3b8'}" class="font-mono text-xs font-bold">Carry = ${carry}</text>
+        `;
+      } else {
+        const g1Key = comboState.preset === 'alarm' ? 'OR' : document.getElementById('select-gate-1').value;
+        const g2Key = comboState.preset === 'alarm' ? 'AND' : document.getElementById('select-gate-2').value;
+
+        const mid = GATES[g1Key].eval(a, b);
+        const finalQ = GATES[g2Key].eval(mid, c);
+        updateComboOutputCard('combo-out1', finalQ);
+
+        svg.innerHTML = `
+          <!-- Input A & B to Gate 1 -->
+          <line x1="25" y1="52" x2="115" y2="52" stroke="${a ? '#10b981' : '#475569'}" stroke-width="4" />
+          <text x="30" y="42" fill="${a ? '#34d399' : '#94a3b8'}" class="font-mono text-xs font-bold">A=${a}</text>
+
+          <line x1="25" y1="92" x2="115" y2="92" stroke="${b ? '#10b981' : '#475569'}" stroke-width="4" />
+          <text x="30" y="110" fill="${b ? '#34d399' : '#94a3b8'}" class="font-mono text-xs font-bold">B=${b}</text>
+
+          <!-- Gate 1 Box -->
+          <rect x="115" y="34" width="96" height="76" rx="14" fill="${mid ? 'rgba(16,185,129,0.18)' : '#0f172a'}" stroke="${mid ? '#10b981' : '#64748b'}" stroke-width="3" />
+          <text x="163" y="77" text-anchor="middle" fill="${mid ? '#34d399' : '#e2e8f0'}" class="font-sans text-sm font-extrabold">${g1Key}</text>
+
+          <!-- Middle Wire (Gate 1 -> Gate 2) -->
+          <path d="M 211 72 L 245 72 L 245 105 L 285 105" stroke="${mid ? '#10b981' : '#475569'}" stroke-width="4" fill="none" />
+          <text x="248" y="62" text-anchor="middle" fill="${mid ? '#34d399' : '#94a3b8'}" class="font-mono text-xs font-bold">Mid=${mid}</text>
+
+          <!-- Input C Wire -->
+          <line x1="25" y1="155" x2="285" y2="155" stroke="${c ? '#10b981' : '#475569'}" stroke-width="4" />
+          <text x="30" y="174" fill="${c ? '#34d399' : '#94a3b8'}" class="font-mono text-xs font-bold">C=${c}</text>
+
+          <!-- Gate 2 Box -->
+          <rect x="285" y="88" width="96" height="84" rx="14" fill="${finalQ ? 'rgba(16,185,129,0.18)' : '#0f172a'}" stroke="${finalQ ? '#10b981' : '#64748b'}" stroke-width="3" />
+          <text x="333" y="135" text-anchor="middle" fill="${finalQ ? '#34d399' : '#e2e8f0'}" class="font-sans text-sm font-extrabold">${g2Key}</text>
+
+          <!-- Final Output Wire -->
+          <line x1="381" y1="130" x2="440" y2="130" stroke="${finalQ ? '#10b981' : '#475569'}" stroke-width="4" />
+          <text x="412" y="118" text-anchor="middle" fill="${finalQ ? '#34d399' : '#94a3b8'}" class="font-mono text-xs font-bold">Q=${finalQ}</text>
+        `;
+      }
+    }
+
+    function updateComboOutputCard(prefix, val) {
+      const card = document.getElementById(`${prefix}-card`);
+      const valEl = document.getElementById(`${prefix}-val`);
+      if (val === 1) {
+        card.className = 'rounded-2xl p-4 border-2 border-emerald-500 bg-emerald-950/30 text-center transition-all shadow-lg shadow-emerald-500/15';
+        valEl.className = 'font-mono text-2xl font-extrabold text-emerald-400 my-1';
+        valEl.textContent = '1 (ON)';
+      } else {
+        card.className = 'rounded-2xl p-4 border-2 border-slate-700 bg-slate-950 text-center transition-all';
+        valEl.className = 'font-mono text-2xl font-extrabold text-slate-400 my-1';
+        valEl.textContent = '0 (OFF)';
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 9. TAB 3: INTERACTIVE CHALLENGE / QUIZ ENGINE
+    // ---------------------------------------------------------
+    const QUIZ_QUESTIONS = [
+      {
+        type: 'choice',
+        question: 'Which logic gate outputs 1 (ON) ONLY when BOTH Input A and Input B are 1 (ON)?',
+        options: ['OR Gate', 'AND Gate', 'XOR Gate', 'NOT Gate'],
+        answer: 1,
+        explanation: 'Spot on! The AND gate requires every input to be ON (1) before it turns its output ON.'
+      },
+      {
+        type: 'puzzle',
+        gate: 'XOR',
+        targetQ: 1,
+        initialA: 1,
+        initialB: 1,
+        question: 'Interactive Puzzle: Currently A = 1 and B = 1, so the XOR gate is OFF (0). Flip ONE switch to turn the XOR output ON (1)!',
+        explanation: 'Awesome! XOR (Exclusive OR) turns ON when the two inputs are DIFFERENT (1 and 0, or 0 and 1).'
+      },
+      {
+        type: 'choice',
+        question: 'You feed Input A = 1 into a NOT gate (Inverter). What comes out?',
+        options: ['0 (OFF)', '1 (ON)', 'It depends on Input B', 'Nothing'],
+        answer: 0,
+        explanation: 'Correct! A NOT gate always reverses its single input: 1 flips to 0, and 0 flips to 1.'
+      },
+      {
+        type: 'puzzle',
+        gate: 'NOR',
+        targetQ: 1,
+        initialA: 1,
+        initialB: 0,
+        question: 'Interactive Puzzle: Set the switches so this NOR gate outputs 1 (ON).',
+        explanation: 'Nailed it! A NOR (Not-OR) gate only turns ON when NEITHER input is active (A = 0 and B = 0).'
+      },
+      {
+        type: 'choice',
+        question: 'A staircase has a light switch at the bottom and another at the top. Flipping EITHER switch toggles the light. Which gate behaves just like this?',
+        options: ['AND Gate', 'NAND Gate', 'XOR Gate', 'NOR Gate'],
+        answer: 2,
+        explanation: 'Yes! Two-way staircase switches work like an XOR gate—changing either input flips the output state.'
+      },
+      {
+        type: 'choice',
+        question: 'Mystery Gate: Its output is 1 for (0,0), (0,1), and (1,0), and ONLY turns 0 when both inputs are (1,1). Which gate is it?',
+        options: ['NAND Gate', 'OR Gate', 'XNOR Gate', 'AND Gate'],
+        answer: 0,
+        explanation: 'Brilliant! That is the exact opposite of an AND gate—which makes it a NAND (Not-AND) gate!'
+      }
+    ];
+
+    let quizIndex = 0;
+    let quizAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+    let puzzleA = 0;
+    let puzzleB = 0;
+
+    function renderQuizQuestion() {
+      const q = QUIZ_QUESTIONS[quizIndex];
+      const total = QUIZ_QUESTIONS.length;
+      const solvedCount = quizAnswers.filter(x => x === true).length;
+
+      document.getElementById('quiz-progress-title').textContent = `Challenge ${quizIndex + 1} of ${total}`;
+      document.getElementById('quiz-score-display').textContent = `${solvedCount} / ${total}`;
+      document.getElementById('nav-score-badge').textContent = `${solvedCount}/${total}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((quizIndex + 1) / total) * 100}%`;
+      document.getElementById('quiz-question-text').textContent = q.question;
+
+      document.getElementById('quiz-prev-btn').disabled = quizIndex === 0;
+      document.getElementById('quiz-next-btn').textContent = quizIndex === total - 1 ? 'Finish & Review' : 'Next Challenge →';
+
+      const area = document.getElementById('quiz-interactive-area');
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.add('hidden');
+
+      if (q.type === 'choice') {
+        area.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${q.options.map((opt, idx) => `
+              <button onclick="submitChoiceAnswer(${idx})"
+                class="quiz-opt-btn text-left p-4 rounded-2xl border-2 border-slate-700 bg-slate-950/90 hover:border-emerald-500/60 font-bold text-slate-200 transition flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-mono text-xs flex items-center justify-center">${String.fromCharCode(65 + idx)}</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        puzzleA = q.initialA;
+        puzzleB = q.initialB;
+        renderQuizPuzzle();
+      }
+    }
+
+    function submitChoiceAnswer(selectedIdx) {
+      const q = QUIZ_QUESTIONS[quizIndex];
+      const isCorrect = selectedIdx === q.answer;
+      quizAnswers[quizIndex] = isCorrect;
+      playClickSound(isCorrect);
+
+      document.querySelectorAll('.quiz-opt-btn').forEach((btn, idx) => {
+        btn.classList.remove('border-emerald-500', 'bg-emerald-950/40', 'border-rose-500', 'bg-rose-950/40');
+        if (idx === q.answer) {
+          btn.classList.add('border-emerald-500', 'bg-emerald-950/40');
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add('border-rose-500', 'bg-rose-950/40');
+        }
+      });
+
+      showQuizFeedback(isCorrect, q.explanation);
+      updateQuizScoreBadge();
+    }
+
+    function togglePuzzleSwitch(which) {
+      if (which === 'A') puzzleA = puzzleA ? 0 : 1;
+      else puzzleB = puzzleB ? 0 : 1;
+      playClickSound(true);
+      renderQuizPuzzle();
+    }
+
+    function renderQuizPuzzle() {
+      const q = QUIZ_QUESTIONS[quizIndex];
+      const gateObj = GATES[q.gate];
+      const currentOut = gateObj.eval(puzzleA, puzzleB);
+      const isSolved = currentOut === q.targetQ;
+
+      const area = document.getElementById('quiz-interactive-area');
+      area.innerHTML = `
+        <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-5 flex flex-col sm:flex-row items-center justify-around gap-6">
+          <div class="flex sm:flex-col gap-3">
+            <button onclick="togglePuzzleSwitch('A')"
+              class="px-5 py-3 rounded-xl border-2 font-mono text-sm font-extrabold transition ${puzzleA ? 'border-emerald-500 bg-emerald-950/30 text-emerald-400' : 'border-slate-700 bg-slate-900 text-slate-400'}">
+              Input A: ${puzzleA} (${puzzleA ? 'ON' : 'OFF'})
+            </button>
+            <button onclick="togglePuzzleSwitch('B')"
+              class="px-5 py-3 rounded-xl border-2 font-mono text-sm font-extrabold transition ${puzzleB ? 'border-emerald-500 bg-emerald-950/30 text-emerald-400' : 'border-slate-700 bg-slate-900 text-slate-400'}">
+              Input B: ${puzzleB} (${puzzleB ? 'ON' : 'OFF'})
+            </button>
+          </div>
+
+          <div class="px-6 py-4 rounded-2xl border-2 border-slate-700 bg-slate-900 font-extrabold text-lg text-sky-400">
+            ${q.gate} Gate
+          </div>
+
+          <div class="px-6 py-4 rounded-2xl border-2 text-center transition-all ${isSolved ? 'border-emerald-500 bg-emerald-950/40 text-emerald-400 shadow-lg shadow-emerald-500/20' : 'border-slate-700 bg-slate-900 text-slate-400'}">
+            <div class="text-xs uppercase font-bold tracking-wider mb-1">Output Q</div>
+            <div class="font-mono text-2xl font-extrabold">${currentOut} (${currentOut ? 'ON' : 'OFF'})</div>
+          </div>
+        </div>
+      `;
+
+      if (isSolved) {
+        quizAnswers[quizIndex] = true;
+        showQuizFeedback(true, q.explanation);
+        updateQuizScoreBadge();
+      }
+    }
+
+    function showQuizFeedback(isCorrect, text) {
+      const box = document.getElementById('quiz-feedback');
+      box.classList.remove('hidden', 'border-emerald-500/50', 'bg-emerald-950/30', 'text-emerald-200', 'border-rose-500/50', 'bg-rose-950/30', 'text-rose-200');
+      if (isCorrect) {
+        box.classList.add('border-emerald-500/50', 'bg-emerald-950/30', 'text-emerald-200');
+        document.getElementById('quiz-feedback-icon').textContent = '🎉';
+        document.getElementById('quiz-feedback-title').textContent = 'Correct!';
+      } else {
+        box.classList.add('border-rose-500/50', 'bg-rose-950/30', 'text-rose-200');
+        document.getElementById('quiz-feedback-icon').textContent = '🤔';
+        document.getElementById('quiz-feedback-title').textContent = 'Not quite — try again!';
+      }
+      document.getElementById('quiz-feedback-desc').textContent = text;
+    }
+
+    function updateQuizScoreBadge() {
+      const solvedCount = quizAnswers.filter(x => x === true).length;
+      const total = QUIZ_QUESTIONS.length;
+      document.getElementById('quiz-score-display').textContent = `${solvedCount} / ${total}`;
+      document.getElementById('nav-score-badge').textContent = `${solvedCount}/${total}`;
+    }
+
+    function nextQuestion() {
+      if (quizIndex < QUIZ_QUESTIONS.length - 1) {
+        quizIndex++;
+        renderQuizQuestion();
+      } else {
+        const solvedCount = quizAnswers.filter(x => x === true).length;
+        showQuizFeedback(true, `You completed all ${QUIZ_QUESTIONS.length} challenges with a score of ${solvedCount}/${QUIZ_QUESTIONS.length}! Feel free to restart or explore more gates.`);
+      }
+    }
+
+    function prevQuestion() {
+      if (quizIndex > 0) {
+        quizIndex--;
+        renderQuizQuestion();
+      }
+    }
+
+    function resetQuiz() {
+      quizIndex = 0;
+      quizAnswers.fill(null);
+      updateQuizScoreBadge();
+      renderQuizQuestion();
+    }
+
+    // ---------------------------------------------------------
+    // 10. INITIALIZE ON LOAD
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      selectGate('AND');
+      renderQuizQuestion();
+    });
+  </script>
+</body>
+</html>
