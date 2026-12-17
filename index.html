@@ -359,6 +359,7 @@
     .resource-card:focus-visible { box-shadow: 0 0 0 3px rgb(201 242 122 / 20%); }
 
     .resource-card.java { --card-accent: var(--orange); }
+    .resource-card.exam { --card-accent: var(--orange); }
     .resource-card.logic { --card-accent: var(--blue); }
     .resource-card.misc { --card-accent: var(--violet); }
 
@@ -426,6 +427,35 @@
       border: 1px solid color-mix(in srgb, var(--card-accent) 27%, transparent);
       border-radius: 50%;
       transition: transform 180ms ease;
+    }
+
+    .exam-links {
+      display: grid;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 20px;
+    }
+
+    .exam-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 42px;
+      padding: 10px 12px;
+      border: 1px solid color-mix(in srgb, var(--card-accent) 20%, var(--line));
+      border-radius: 10px;
+      color: var(--card-accent);
+      font-size: 11px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .exam-link:hover,
+    .exam-link:focus-visible {
+      border-color: color-mix(in srgb, var(--card-accent) 55%, var(--line));
+      background: color-mix(in srgb, var(--card-accent) 8%, transparent);
+      outline: none;
     }
 
     .resource-card:hover .card-arrow { transform: translate(2px, -2px); }
@@ -580,20 +610,26 @@
         </div>
 
         <div class="resource-grid">
-          <a class="resource-card java" href="java-programming/java_programming_exam_prep.html">
+          <div class="resource-card exam">
             <div class="card-topline">
               <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg></span>
               <span class="card-tag">EXAM PREP</span>
             </div>
             <div class="card-content">
-              <h3 class="card-title">Java exam prep</h3>
-              <p class="card-description">Review core concepts and get ready for the mid-term with focused study material.</p>
+              <h3 class="card-title">Exam prep</h3>
+              <p class="card-description">Choose a subject and open its study guide.</p>
             </div>
-            <div class="card-footer">
-              <span>Open study guide</span>
-              <span class="card-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></span>
+            <div class="exam-links">
+              <a class="exam-link" href="digital_electronics_ii_study_guide.html">
+                <span>Digital Electronics II</span>
+                <svg class="icon card-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+              </a>
+              <a class="exam-link" href="java-programming/java_programming_exam_prep.html">
+                <span>Java Programming</span>
+                <svg class="icon card-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+              </a>
             </div>
-          </a>
+          </div>
 
           <a class="resource-card logic" href="digital-logic/logic_gates_interactive_studio.html">
             <div class="card-topline">

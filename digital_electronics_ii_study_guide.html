@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Electronics-II — প্রশ্ন ও উত্তর</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      width: 100%;
+      min-height: 100%;
+      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    #qa-list {
+      list-style-position: outside;
+      padding-left: 1.75rem;
+    }
+
+    #qa-list li::marker {
+      font-weight: 700;
+      color: #171717;
+    }
+
+    .diagram {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      line-height: 1.45;
+      white-space: pre;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body class="bg-white text-neutral-900 antialiased">
+  <main class="w-full min-h-screen px-4 py-8 sm:px-8 sm:py-12 lg:px-12">
+    <header class="mb-6 pb-4 border-b border-neutral-200">
+      <h1 class="text-xl sm:text-2xl font-bold text-neutral-950">
+        Digital Electronics-II — প্রশ্ন ও উত্তর
+      </h1>
+    </header>
+
+    <!-- Category Tabs -->
+    <nav aria-label="প্রশ্নের ধরন" role="tablist" class="flex flex-wrap gap-2 mb-8 border-b border-neutral-200 pb-4">
+      <button
+        type="button"
+        role="tab"
+        id="tab-very-short"
+        aria-selected="true"
+        data-category="very-short"
+        class="px-4 py-2 text-sm sm:text-base font-semibold rounded border transition-colors bg-neutral-900 text-white border-neutral-900 cursor-pointer"
+      >
+        অতি সংক্ষিপ্ত
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-short"
+        aria-selected="false"
+        data-category="short"
+        class="px-4 py-2 text-sm sm:text-base font-semibold rounded border transition-colors bg-white text-neutral-800 border-neutral-300 hover:bg-neutral-100 cursor-pointer"
+      >
+        সংক্ষিপ্ত
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-essay"
+        aria-selected="false"
+        data-category="essay"
+        class="px-4 py-2 text-sm sm:text-base font-semibold rounded border transition-colors bg-white text-neutral-800 border-neutral-300 hover:bg-neutral-100 cursor-pointer"
+      >
+        রচনামূলক
+      </button>
+    </nav>
+
+    <!-- Active Category Questions & Answers -->
+    <section aria-live="polite" id="qa-panel">
+      <div class="mb-4 flex justify-end">
+        <button
+          type="button"
+          id="toggle-all-answers"
+          class="px-4 py-2 text-sm font-semibold rounded border border-neutral-300 bg-white text-neutral-800 hover:bg-neutral-100 transition-colors cursor-pointer"
+        >
+          সব উত্তর দেখুন
+        </button>
+      </div>
+      <ol id="qa-list" class="space-y-1 list-decimal"></ol>
+    </section>
+  </main>
+
+  <script>
+    // Strip leading chapter prefix ("১। ", "২। ", etc.) so chapter labels are not displayed
+    function stripChapterPrefix(text) {
+      return text.replace(/^[০-৯0-9]+\s*।\s*/, '');
+    }
+
+    const VERY_SHORT_QA = [
+      {
+        q: '১। রেজিস্টার (Register) বলতে কী বুঝ?',
+        a: 'একাধিক ফ্লিপ-ফ্লপের সমন্বয়ে গঠিত এমন একটি ডিজিটাল সার্কিট যা এক বা একাধিক বিট বাইনারি তথ্য সাময়িকভাবে সংরক্ষণ ও স্থানান্তর করতে পারে।'
+      },
+      {
+        q: '১। রেজিস্টার কেন ব্যবহার করা হয়?',
+        a: 'ডিজিটাল সিস্টেম বা প্রসেসরে ডেটা সাময়িকভাবে সংরক্ষণ, স্থানান্তর এবং শিফট করার জন্য রেজিস্টার ব্যবহার করা হয়।'
+      },
+      {
+        q: '১। বাফার রেজিস্টার (Buffer Register) কাকে বলে?',
+        a: 'যে রেজিস্টার দুটি সার্কিট বা ডিভাইসের মধ্যে সাময়িকভাবে ডেটা ধরে রেখে গতি ও সামঞ্জস্য বজায় রাখে, তাকে বাফার রেজিস্টার বলে।'
+      },
+      {
+        q: '১। Shift Register বলতে কী বুঝ?',
+        a: 'যে রেজিস্টারে সংরক্ষিত বাইনারি বিটগুলো ক্লক পালসের প্রভাবে বামে বা ডানে স্থানান্তরিত (Shift) করা যায়, তাকে শিফট রেজিস্টার বলে।'
+      },
+      {
+        q: '১। রেজিস্টারকে শিফট রেজিস্টার বলা হয় কেন?',
+        a: 'কারণ এটি কেবল ডেটা সংরক্ষণই করে না, বরং প্রতিটি ক্লক পালসে এর বিটগুলোকে এক ঘর করে বামে বা ডানে স্থানান্তর করতে পারে।'
+      },
+      {
+        q: '২। কাউন্টার (Counter) কাকে বলে?',
+        a: 'ফ্লিপ-ফ্লপের সমন্বয়ে গঠিত এমন একটি সিকোয়েনশিয়াল লজিক সার্কিট যা ইনপুটে আসা ক্লক পালসের সংখ্যা গণনা করে।'
+      },
+      {
+        q: '২। বাইনারি কাউন্টার (Binary Counter) বলতে কী বুঝায়?',
+        a: 'যে কাউন্টার ইনপুট পালসগুলোকে স্বাভাবিক বাইনারি ক্রমে (যেমন: 0000, 0001, 0010, 0011...) গণনা করে, তাকে বাইনারি কাউন্টার বলে।'
+      },
+      {
+        q: '২। Asynchronous বা রিপল (Ripple) কাউন্টার বলতে কী বুঝায়?',
+        a: 'যে কাউন্টারে সব ফ্লিপ-ফ্লপে একসাথে ক্লক পালস না দিয়ে প্রথম ফ্লিপ-ফ্লপের আউটপুট পরবর্তী ফ্লিপ-ফ্লপের ক্লক হিসেবে ব্যবহৃত হয় এবং ঢেউয়ের মতো (Ripple) সংকেত অগ্রসর হয়, তাকে অ্যাসিনক্রোনাস বা রিপল কাউন্টার বলে।'
+      },
+      {
+        q: '২। Synchronous (সিনক্রোনাস) কাউন্টার কাকে বলে?',
+        a: 'যে কাউন্টারে সব ফ্লিপ-ফ্লপে একই সাথে অভিন্ন ক্লক পালস প্রয়োগ করা হয়, তাকে সিনক্রোনাস কাউন্টার বলে।'
+      },
+      {
+        q: '২। কাউন্টার মডুলাস (Counter Modulus) কী?',
+        a: 'একটি কাউন্টার পুনরাবৃত্তির আগে যতগুলো ভিন্ন বাইনারি স্টেট বা গণনা ধাপ অতিক্রম করে, সেই মোট সংখ্যাকে কাউন্টার মডুলাস (MOD) বলে; n-বিট কাউন্টারের সর্বোচ্চ মডুলাস 2^n।'
+      },
+      {
+        q: '২। Divided by N Counter বলতে কী বুঝায়?',
+        a: 'যে কাউন্টার ইনপুট ক্লক ফ্রিকোয়েন্সিকে N দিয়ে ভাগ করে আউটপুট ফ্রিকোয়েন্সি তৈরি করে (অর্থাৎ প্রতি N সংখ্যক পালসে একটি আউটপুট পালস দেয়), তাকে Divide-by-N কাউন্টার বলে।'
+      },
+      {
+        q: '২। ডিকেড কাউন্টার বা MOD 10 Counter কী?',
+        a: 'যে কাউন্টার ১০টি ভিন্ন স্টেট (০ থেকে ৯ পর্যন্ত বাইনারি মান) গণনা করে দশম পালসে পুনরায় শূন্যে ফিরে আসে, তাকে ডিকেড বা MOD-10 কাউন্টার বলে।'
+      },
+      {
+        q: '২। MOD-10 কাউন্টারের কাজ কী?',
+        a: 'দশমিক সংখ্যা (০–৯) গণনা করা, BCD কোড তৈরি বা ডিকোড করা এবং ইনপুট ক্লক ফ্রিকোয়েন্সিকে ১০ দিয়ে ভাগ করা।'
+      },
+      {
+        q: '২। MOD-6 কাউন্টারের জন্য কয়টি ফ্লিপ-ফ্লপ প্রয়োজন?',
+        a: '৩টি ফ্লিপ-ফ্লপ প্রয়োজন (কারণ 2^2 = 4 < 6 <= 2^3 = 8)।'
+      },
+      {
+        q: '২। রিং কাউন্টার (Ring Counter) কী?',
+        a: 'যে শিফট রেজিস্টারে শেষ ফ্লিপ-ফ্লপের আউটপুট পুনরায় প্রথম ফ্লিপ-ফ্লপের ইনপুটে সংযুক্ত থাকে এবং একটি \'1\' বিট চক্রাকারে ঘুরতে থাকে, তাকে রিং কাউন্টার বলে।'
+      },
+      {
+        q: '২। জনসন কাউন্টার (Johnson Counter) কী?',
+        a: 'যে শিফট রেজিস্টারে শেষ ফ্লিপ-ফ্লপের কমপ্লিমেন্টারি (Q̄) আউটপুট প্রথম ফ্লিপ-ফ্লপের ইনপুটে যুক্ত করা হয়, তাকে জনসন বা টুইস্টেড রিং কাউন্টার বলে।'
+      },
+      {
+        q: '৩। মেমরি (Memory) বলতে কী বুঝায়?',
+        a: 'যে ইলেকট্রনিক মাধ্যম বা ডিভাইসে বাইনারি আকারে ডেটা ও প্রোগ্রাম নির্দেশাবলি স্থায়ী বা অস্থায়ীভাবে সংরক্ষণ করা যায়, তাকে মেমরি বলে।'
+      },
+      {
+        q: '৩। ভোলাটাইল ও নন-ভোলাটাইল মেমরি কাকে বলে?',
+        a: 'বিদ্যুৎ সংযোগ বিচ্ছিন্ন করলে যে মেমরির ডেটা মুছে যায় তাকে ভোলাটাইল মেমরি বলে, আর বিদ্যুৎ চলে গেলেও যে মেমরির ডেটা অক্ষত থাকে তাকে নন-ভোলাটাইল মেমরি বলে।'
+      },
+      {
+        q: '৩। ROM এর প্রধান অসুবিধা কী?',
+        a: 'সাধারণ ROM-এ সংরক্ষিত ডেটা সহজে পরিবর্তন বা পুনরায় লেখা যায় না।'
+      },
+      {
+        q: '৩। PROM কী?',
+        a: 'PROM (Programmable Read-Only Memory) হলো এমন এক ধরনের ROM যা তৈরির পর ব্যবহারকারী বিশেষ প্রোগ্রামার দিয়ে একবার ডেটা লিখতে পারেন।'
+      },
+      {
+        q: '৩। RAM কী?',
+        a: 'RAM (Random Access Memory) হলো প্রসেসরের প্রধান ভোলাটাইল মেমরি, যেকোনো লোকেশনে সরাসরি ডেটা পড়া ও লেখা যায়।'
+      },
+      {
+        q: '৩। RAM কে Volatile Memory বলা হয় কেন?',
+        a: 'কারণ কম্পিউটার বন্ধ হলে বা বিদ্যুৎ চলে গেলে RAM-এ সংরক্ষিত সব ডেটা মুছে যায়।'
+      },
+      {
+        q: '৩। Static RAM কী?',
+        a: 'যে RAM ফ্লিপ-ফ্লপ সার্কিট দিয়ে তৈরি এবং বিদ্যুৎ থাকলে রিফ্রেশ ছাড়াই ডেটা ধরে রাখতে পারে, তাকে স্ট্যাটিক RAM (SRAM) বলে।'
+      },
+      {
+        q: '৩। Dynamic RAM বা DRAM কী?',
+        a: 'যে RAM প্রতিটি বিট সংরক্ষণে ক্যাপাসিটর ও ট্রানজিস্টর ব্যবহার করে এবং ক্যাপাসিটরের চার্জ ধরে রাখতে নিয়মিত রিফ্রেশ করতে হয়, তাকে ডাইনামিক RAM (DRAM) বলে।'
+      },
+      {
+        q: '৩। Dynamic RAM কে Refresh করতে হয় কেন?',
+        a: 'ক্যাপাসিটরের চার্জ সময়ের সাথে লিক হয়ে ডেটা নষ্ট হওয়ার আশঙ্কা থাকে বলে তা ঠিক রাখতে রিফ্রেশ করতে হয়।'
+      },
+      {
+        q: '৩। Flash Memory কী?',
+        a: 'ফ্ল্যাশ মেমরি হলো ইলেকট্রনিক্যালি মুছে ফেলা ও পুনরায় লেখা যায় এমন নন-ভোলাটাইল সলিড-স্টেট মেমরি।'
+      },
+      {
+        q: '৩। Memory Addressing বলতে কী বুঝায়?',
+        a: 'মেমরির প্রতিটি নির্দিষ্ট ডেটা লোকেশন বা সেলের জন্য স্বতন্ত্র বাইনারি ঠিকানা নির্ধারণ ও শনাক্ত করার প্রক্রিয়াকে মেমরি অ্যাড্রেসিং বলে।'
+      },
+      {
+        q: '৪। ADC বলতে কী বুঝায়?',
+        a: 'ADC (Analog-to-Digital Converter) হলো এমন একটি সার্কিট যা অ্যানালগ সিগন্যালকে ডিজিটাল (বাইনারি) সিগন্যালে রূপান্তর করে।'
+      },
+      {
+        q: '৪। DAC বলতে কী বুঝায়?',
+        a: 'DAC (Digital-to-Analog Converter) হলো এমন একটি সার্কিট যা ডিজিটাল (বাইনারি) ইনপুটকে আনুপাতিক অ্যানালগ ভোল্টেজ বা কারেন্ট আউটপুটে রূপান্তর করে।'
+      },
+      {
+        q: '৪। D/A ও A/D কনভার্টারের কাজ কী?',
+        a: 'DAC ডিজিটাল সংকেতকে অ্যানালগ সংকেতে রূপান্তর করে এবং ADC অ্যানালগ সংকেতকে ডিজিটাল সংকেতে রূপান্তর করে।'
+      },
+      {
+        q: '৪। এ/ডি কনভার্টারের রেজোলেশন কী?',
+        a: 'ইনপুট অ্যানালগ ভোল্টেজের যে ক্ষুদ্রতম পরিবর্তনের জন্য ডিজিটাল আউটপুটে ১ বিট বা ১ ধাপ পরিবর্তন ঘটে, তাকে ADC-এর রেজোলেশন বলে।'
+      },
+      {
+        q: '৪। D/A কনভার্টারের রেজোলেশন কী?',
+        a: 'ডিজিটাল ইনপুটের LSB (Least Significant Bit) ১ বিট পরিবর্তনের ফলে আউটপুট অ্যানালগ ভোল্টেজ বা কারেন্টের যে ক্ষুদ্রতম পরিবর্তন হয়, তাকে DAC-এর রেজোলেশন বা স্টেপ সাইজ বলে।'
+      },
+      {
+        q: '৫। PLD বলতে কী বুঝ?',
+        a: 'PLD (Programmable Logic Device) হলো এমন একটি ইন্টিগ্রেটেড সার্কিট (IC) যার অভ্যন্তরীণ লজিক ফাংশন বা সংযোগ ব্যবহারকারীর প্রয়োজন অনুযায়ী প্রোগ্রাম করে নির্ধারণ করা যায়।'
+      },
+      {
+        q: '৫। ইন্টারফেসিং (Interfacing) বলতে কী বুঝ?',
+        a: 'দুটি ভিন্ন ডিভাইস বা সিস্টেমের (যেমন মাইক্রোপ্রসেসর ও I/O ডিভাইস) মধ্যে সিগন্যাল, ভোল্টেজ ও ডেটা আদান-প্রদানের জন্য সংযোগ ও সামঞ্জস্য বিধান করার প্রক্রিয়াকে ইন্টারফেসিং বলে।'
+      },
+      {
+        q: '৫। Programmable Interface বলতে কী বুঝায়?',
+        a: 'যে ইন্টারফেসিং ডিভাইস বা চিপের কার্যপদ্ধতি ও পিন কনফিগারেশন সফটওয়্যার বা প্রোগ্রামের মাধ্যমে পরিবর্তন করা যায়, তাকে প্রোগ্রামেবল ইন্টারফেস বলে।'
+      },
+      {
+        q: '৫। পূর্ণরূপ লেখ: PLA, GAL, CPLD, FPGA, PLD, PAL.',
+        a: 'PLA: Programmable Logic Array; GAL: Generic Array Logic; CPLD: Complex Programmable Logic Device; FPGA: Field-Programmable Gate Array; PLD: Programmable Logic Device; PAL: Programmable Array Logic।'
+      },
+      {
+        q: '৫। লজিক অ্যারে (Logic Array) কী?',
+        a: 'সারি ও কলামের বিন্যাসে সাজানো AND ও OR গেটের নেটওয়ার্ক, যার সংযোগ প্রোগ্রাম করে বিভিন্ন বুলিয়ান ফাংশন বাস্তবায়ন করা যায়।'
+      },
+      {
+        q: '৫। CPLD কী?',
+        a: 'CPLD (Complex Programmable Logic Device) হলো একাধিক PLD ব্লক এবং প্রোগ্রামেবল ইন্টারকানেক্টের সমন্বয়ে গঠিত উচ্চ ঘনত্বের প্রোগ্রামেবল লজিক ডিভাইস।'
+      },
+      {
+        q: '৫। FPGA কী?',
+        a: 'FPGA (Field-Programmable Gate Array) হলো কনফিগারযোগ্য লজিক ব্লক (CLB) ও প্রোগ্রামেবল ইন্টারকানেক্ট সমৃদ্ধ একটি আইসি, যা ফিল্ডেই যেকোনো ডিজিটাল সার্কিটের জন্য প্রোগ্রাম করা যায়।'
+      },
+      {
+        q: '৫। প্রোগ্রাম (Program) কাকে বলে?',
+        a: 'কোনো নির্দিষ্ট কাজ বা সমস্যা সমাধানের জন্য সাজানো সুশৃঙ্খল নির্দেশাবলির সমষ্টিকে প্রোগ্রাম বলে।'
+      }
+    ];
+
+    const SHORT_QA = [
+      {
+        q: '১। Shift Register এর ব্যবহার লেখ।',
+        a: 'সিরিয়াল থেকে প্যারালাল ও প্যারালাল থেকে সিরিয়াল ডেটা রূপান্তরে, ডেটা সাময়িকভাবে সংরক্ষণ ও স্থানান্তরে, টাইম ডিলে তৈরিতে, সিরিয়াল ডেটা কমিউনিকেশনে এবং রিং ও জনসন কাউন্টার গঠনে শিফট রেজিস্টার ব্যবহৃত হয়।'
+      },
+      {
+        q: '১। Universal Shift Register বলতে কী বুঝ?',
+        a: 'যে শিফট রেজিস্টার কন্ট্রোল সিগন্যালের মাধ্যমে একই সাথে সিরিয়াল-ইন সিরিয়াল-আউট (SISO), সিরিয়াল-ইন প্যারালাল-আউট (SIPO), প্যারালাল-ইন সিরিয়াল-আউট (PISO), প্যারালাল-ইন প্যারালাল-আউট (PIPO), শিফট-লেফট, শিফট-রাইট এবং ডেটা হোল্ড—সব ধরনের কাজ করতে পারে, তাকে ইউনিভার্সাল শিফট রেজিস্টার বলে।'
+      },
+      {
+        q: '২। কাউন্টারের ব্যবহারিক ক্ষেত্র বা প্রয়োগক্ষেত্র উল্লেখ কর।',
+        a: 'ডিজিটাল ঘড়ি ও টাইমারে, ফ্রিকোয়েন্সি ডিভাইডার ও ফ্রিকোয়েন্সি কাউন্টারে, ডিজিটাল মিটার ও ইন্সট্রুমেন্টে, প্রোগ্রাম কাউন্টার ও অ্যাড্রেস জেনারেটরে এবং ইন্ডাস্ট্রিয়াল কন্ট্রোল ও অটোমেশনে কাউন্টার ব্যবহৃত হয়।'
+      },
+      {
+        q: '২। সিনক্রোনাস ও অ্যাসিনক্রোনাস কাউন্টারের মধ্যে পার্থক্য লেখ।',
+        a: 'সিনক্রোনাস কাউন্টারে সব ফ্লিপ-ফ্লপে একসাথে ক্লক পালস যায় এবং প্রোপাগেশন ডিলে কম ও গতি বেশি; অ্যাসিনক্রোনাস কাউন্টারে ক্লক পালস ধাপে ধাপে (রিপল হয়ে) অগ্রসর হয় বলে প্রোপাগেশন ডিলে বেশি ও গতি তুলনামূলক কম।'
+      },
+      {
+        q: '২। সিনক্রোনাস আপ ও ডাউন কাউন্টারের মাঝে পার্থক্য লেখ।',
+        a: 'সিনক্রোনাস আপ কাউন্টার নিম্নমান থেকে উচ্চমানের দিকে (0, 1, 2, 3...) গণনা করে এবং পরবর্তী স্টেজে যেতে সাধারণত Q আউটপুট ব্যবহার করে; সিনক্রোনাস ডাউন কাউন্টার উচ্চমান থেকে নিম্নমানের দিকে (3, 2, 1, 0...) গণনা করে এবং পরবর্তী স্টেজে যেতে সাধারণত Q̄ আউটপুট ব্যবহার করে।'
+      },
+      {
+        q: '৩। পূর্ণরূপ লেখ: RAM, ROM, PROM, MROM, EPROM, EEROM, EAROM.',
+        a: 'RAM: Random Access Memory; ROM: Read-Only Memory; PROM: Programmable Read-Only Memory; MROM: Mask Read-Only Memory; EPROM: Erasable Programmable Read-Only Memory; EEROM (EEPROM): Electrically Erasable Programmable Read-Only Memory; EAROM: Electrically Alterable Read-Only Memory।'
+      },
+      {
+        q: '৩। RAM এর অভ্যন্তরীণ গঠন বা মেমরি কোষ অঙ্কন কর।',
+        a: 'RAM অসংখ্য মেমরি সেল বা কোষের একটি ম্যাট্রিক্স (Row ও Column) আকারে গঠিত, যেখানে প্রতিটি সেলে ১ বিট ডেটা সংরক্ষিত থাকে এবং Row Decoder, Column Decoder ও Read/Write সার্কিটের মাধ্যমে নির্দিষ্ট সেল নির্বাচন ও অ্যাক্সেস করা হয়।'
+      },
+      {
+        q: '৩। RAM এর Addressing পদ্ধতি সংক্ষেপে বর্ণনা কর।',
+        a: 'অ্যাড্রেস বাসের মাধ্যমে প্রেরিত বাইনারি অ্যাড্রেসকে রো (Row) ও কলাম (Column) ডিকোডারের সাহায্যে ডিকোড করে RAM অ্যারের নির্দিষ্ট মেমরি লোকেশন বা সেল নির্বাচন করা হয় এবং Chip Select/Enable ও Read/Write সিগন্যালের মাধ্যমে ওই লোকেশনে ডেটা পড়া বা লেখা হয়।'
+      },
+      {
+        q: '৩। একটি RAM চিপের ধারণক্ষমতা 4K×8 হলে, তার ইনপুট, আউটপুট ডাটা লাইন ও অ্যাড্রেস লাইন কত?',
+        a: 'ইনপুট ডাটা লাইন ৮টি এবং আউটপুট ডাটা লাইন ৮টি (মোট ৮-বিট ডেটা লাইন), আর অ্যাড্রেস লাইন ১২টি (কারণ 4K = 4 × 1024 = 4096 = 2^12)।'
+      },
+      {
+        q: '৩। RAM ও ROM এর মধ্যে পার্থক্য দেখাও।',
+        a: 'RAM সাধারণত ভোলাটাইল এবং এতে সহজে ডেটা পড়া ও লেখা যায়; ROM সাধারণত নন-ভোলাটাইল এবং এতে সংরক্ষিত ডেটা স্থায়ী থাকে ও সাধারণত কেবল পড়া বা বিশেষভাবে প্রোগ্রাম করা হয়।'
+      },
+      {
+        q: '৩। Static ও Dynamic RAM এর মাঝে পার্থক্য লেখ।',
+        a: 'SRAM ফ্লিপ-ফ্লপ দিয়ে তৈরি, দ্রুতগতির, ব্যয়বহুল এবং রিফ্রেশ প্রয়োজন হয় না; DRAM ট্রানজিস্টর ও ক্যাপাসিটর দিয়ে তৈরি, কম খরচে বেশি ঘনত্বের হয় এবং চার্জ ধরে রাখতে নিয়মিত রিফ্রেশ করতে হয়।'
+      },
+      {
+        q: '৪। D/A Converter এর মূল অংশগুলোর নাম লেখ।',
+        a: 'রেজিস্টার বা ল্যাচ, রেজিস্টর নেটওয়ার্ক (যেমন Binary Weighted Resistor বা R-2R Ladder), রেফারেন্স ভোল্টেজ সোর্স এবং সামিং অ্যামপ্লিফায়ার (Op-Amp)।'
+      },
+      {
+        q: '৪। D/A Converter এবং A/D Converter এর বৈশিষ্ট্যগুলি কী কী?',
+        a: 'DAC-এর প্রধান বৈশিষ্ট্য হলো রেজোলেশন, অ্যাকিউরেসি, লিনিয়ারিটি এবং সেটলিং টাইম; ADC-এর প্রধান বৈশিষ্ট্য হলো রেজোলেশন, কনভার্সন টাইম, স্যাম্পলিং রেট এবং কোয়ান্টাইজেশন এরর।'
+      },
+      {
+        q: '৪। D/A এবং A/D Converter কেন প্রয়োজন?',
+        a: 'বাস্তব জগতের অ্যানালগ সিগন্যাল (শব্দ, তাপমাত্রা, ভোল্টেজ ইত্যাদি) ডিজিটাল সিস্টেমে প্রসেস করার জন্য ADC প্রয়োজন, এবং ডিজিটাল সিস্টেমের আউটপুটকে স্পিকার, ডিসপ্লে বা অ্যাকচুয়েটরের মতো অ্যানালগ ডিভাইসে ব্যবহারের জন্য DAC প্রয়োজন।'
+      },
+      {
+        q: '৪। DAC ও ADC এর মাঝে পার্থক্য লেখ।',
+        a: 'DAC বাইনারি/ডিজিটাল ইনপুটকে অ্যানালগ ভোল্টেজ বা কারেন্ট আউটপুটে রূপান্তর করে, আর ADC অ্যানালগ সিগন্যালকে বাইনারি/ডিজিটাল আউটপুটে রূপান্তর করে।'
+      },
+      {
+        q: '৫। PLD এর সুবিধা লেখ।',
+        a: 'কম আইসি ও পিসিবি জায়গায় জটিল লজিক সার্কিট বাস্তবায়ন করা যায়, ডিজাইন দ্রুত পরিবর্তন বা আপডেট করা যায়, প্রোটোটাইপিং সহজ ও দ্রুত হয় এবং সার্কিটের নির্ভরযোগ্যতা ও গতি বৃদ্ধি পায়।'
+      },
+      {
+        q: '৫। FPGA এর বৈশিষ্ট্যগুলো লেখ।',
+        a: 'এতে কনফিগারযোগ্য লজিক ব্লক (CLB), প্রোগ্রামেবল ইন্টারকানেক্ট এবং I/O ব্লক থাকে; এটি ফিল্ডে বারবার রিকনফিগার বা প্রোগ্রাম করা যায়, উচ্চ গতি ও প্যারালাল প্রসেসিং সমর্থন করে এবং জটিল ডিজিটাল সিস্টেম ডিজাইনে ব্যবহৃত হয়।'
+      }
+    ];
+
+    const ESSAY_QA = [
+      {
+        q: '১। সিরিয়াল-ইন প্যারালাল আউট রেজিস্টার চিত্রসহ বর্ণনা কর।',
+        a: 'সিরিয়াল-ইন প্যারালাল-আউট (SIPO) রেজিস্টার হলো এমন একটি শিফট রেজিস্টার যেখানে ডেটা সিরিয়ালি (এক বিট করে পরপর ক্লক পালসে) ইনপুটে প্রবেশ করে এবং সব বিট একসাথে প্যারালাল আউটপুট লাইন (Q0, Q1, Q2, Q3) থেকে পাওয়া যায়। চারটি D ফ্লিপ-ফ্লপ পরপর যুক্ত করে ৪-বিট SIPO রেজিস্টার তৈরি করা হয়, যেখানে প্রথম ফ্লিপ-ফ্লপের D ইনপুট সিরিয়াল ডেটা ইনপুট হিসেবে কাজ করে, প্রতিটি ফ্লিপ-ফ্লপের Q আউটপুট পরবর্তী ফ্লিপ-ফ্লপের D ইনপুটে যায় এবং সব ফ্লিপ-ফ্লপে অভিন্ন ক্লক পালস প্রয়োগ করা হয়। চারটি ক্লক পালস শেষে সিরিয়াল ডেটার ৪ বিট চারটি ফ্লিপ-ফ্লপে সঞ্চিত হয় এবং প্যারালাল আউটপুট থেকে একসাথে পড়া যায়।',
+        diagram:
+`Serial In (D) ---> [ FF0 ] ---> [ FF1 ] ---> [ FF2 ] ---> [ FF3 ]
+                     | Q0        | Q1        | Q2        | Q3
+                     v           v           v           v
+                   Out 0       Out 1       Out 2       Out 3
+Clock --------------> CLK         CLK         CLK         CLK`
+      },
+      {
+        q: '১। Left Shift এবং Right Shift Register এর চিত্র অঙ্কন করে কার্যাবলি বর্ণনা কর।',
+        a: 'রাইট শিফট রেজিস্টারে প্রতিটি ক্লক পালসে ডেটা বিটগুলো বাম দিক থেকে ডান দিকে (LSB-এর দিকে, যেমন FF0 → FF1 → FF2 → FF3) এক ঘর করে সরে যায় এবং বাম প্রান্তে নতুন সিরিয়াল বিট প্রবেশ করে। লেফট শিফট রেজিস্টারে প্রতিটি ক্লক পালসে ডেটা বিটগুলো ডান দিক থেকে বাম দিকে (MSB-এর দিকে, যেমন FF3 → FF2 → FF1 → FF0) এক ঘর করে সরে যায় এবং ডান প্রান্তে নতুন সিরিয়াল বিট প্রবেশ করে।',
+        diagram:
+`Right Shift: Serial In ---> [FF0] ---> [FF1] ---> [FF2] ---> [FF3] ---> Serial Out
+Left Shift : Serial Out <-- [FF0] <--- [FF1] <--- [FF2] <--- [FF3] <--- Serial In`
+      },
+      {
+        q: '২। অ্যাসিনক্রোনাস আপ কাউন্টারের বর্তনী ও সত্যক সারণিসহ কার্যপ্রণালি বর্ণনা কর। অথবা, একটি 4-bit রিপল কাউন্টারের চিত্র অঙ্কনপূর্বক কার্যপ্রণালি বর্ণনা কর।',
+        a: '৪-বিট অ্যাসিনক্রোনাস (রিপল) আপ কাউন্টারে চারটি টগল-সক্ষম ফ্লিপ-ফ্লপ (FF0 থেকে FF3, যেখানে J=K=1) ব্যবহৃত হয়। নেগেটিভ-এজ ট্রিগার্ড আপ কাউন্টারে প্রথম ফ্লিপ-ফ্লপ (FF0, LSB) মূল ক্লক পালসে টগল করে এবং প্রতিটি পরবর্তী ফ্লিপ-ফ্লপের ক্লক তার আগের ফ্লিপ-ফ্লপের Q̄ (বা পজিটিভ-এজে Q) থেকে আসে। ফলে 0000 (0) থেকে 1111 (15) পর্যন্ত ১৬টি বাইনারি ধাপে গণনা সম্পন্ন হয় এবং ১৫-এর পর পরবর্তী ক্লকে পুনরায় 0000-তে ফিরে আসে।',
+        diagram:
+`CLK ---> [FF0 (LSB)] --(CLK1)--> [FF1] --(CLK2)--> [FF2] --(CLK3)--> [FF3 (MSB)]
+           | Q0                    | Q1                    | Q2                    | Q3`,
+        table: {
+          headers: ['Clock Pulse', 'Q3', 'Q2', 'Q1', 'Q0', 'Decimal'],
+          rows: [
+            ['Initial / 0', '0', '0', '0', '0', '0'],
+            ['1', '0', '0', '0', '1', '1'],
+            ['2', '0', '0', '1', '0', '2'],
+            ['3', '0', '0', '1', '1', '3'],
+            ['4', '0', '1', '0', '0', '4'],
+            ['...', '...', '...', '...', '...', '...'],
+            ['15', '1', '1', '1', '1', '15']
+          ]
+        }
+      },
+      {
+        q: '২। 4-bit সিনক্রোনাস কাউন্টারের কার্যপ্রণালি বর্ণনা কর।',
+        a: '৪-বিট সিনক্রোনাস কাউন্টারে চারটি ফ্লিপ-ফ্লপের (FF0, FF1, FF2, FF3) ক্লক ইনপুট একই সাথে মূল ক্লক পালসের সাথে যুক্ত থাকে। প্রথম ফ্লিপ-ফ্লপ (FF0) প্রতি ক্লকে টগল করে; FF1 তখনই টগল করে যখন Q0 = 1; FF2 তখনই টগল করে যখন Q0 · Q1 = 1; এবং FF3 তখনই টগল করে যখন Q0 · Q1 · Q2 = 1 হয়। সব ফ্লিপ-ফ্লপ একই ক্লক এজে সাড়া দেওয়ায় রিপল ডিলে কমে যায় এবং কাউন্টারটি 0000 থেকে 1111 পর্যন্ত দ্রুত গণনা করে।'
+      },
+      {
+        q: '২। চিত্রসহ ডিকেড কাউন্টার বা MOD-10 Counter এর কার্যাবলি বর্ণনা কর।',
+        a: 'ডিকেড বা MOD-10 কাউন্টার হলো এমন একটি কাউন্টার যা ১০টি ভিন্ন স্টেট (0000 থেকে 1001, অর্থাৎ দশমিক ০ থেকে ৯) গণনা করে। ৪টি ফ্লিপ-ফ্লপ দিয়ে তৈরি এই কাউন্টারে যখন আউটপুট 1010 (দশমিক ১০) হওয়ার উপক্রম হয়, তখন সংশ্লিষ্ট গেট লজিকের মাধ্যমে ক্লিয়ার/রিসেট সিগন্যাল সক্রিয় হয়ে কাউন্টারটিকে দ্রুত 0000-তে রিসেট করে দেয় এবং দশম পালসে একটি আউটপুট ক্যারি/আন্ডারফ্লো পালস দেয়।',
+        diagram:
+`Clock ---> [ 4-bit Counter (0000 -> 1001) ] ---> Output (Q3 Q2 Q1 Q0)
+                      ^         |
+                      |         v
+               Reset (at 1010) [ NAND/Reset Logic ]`
+      },
+      {
+        q: '২। চিত্রসহ 4-bit Ring Counter এর কার্যপ্রণালি বর্ণনা কর।',
+        a: '৪-বিট রিং কাউন্টারে চারটি ফ্লিপ-ফ্লপ (FF0, FF1, FF2, FF3) শিফট রেজিস্টারের মতো সংযুক্ত থাকে এবং শেষ ফ্লিপ-ফ্লপের Q3 আউটপুট প্রথম ফ্লিপ-ফ্লপের D0 ইনপুটে ফিডব্যাক হিসেবে যুক্ত থাকে, সাথে একটি অভিন্ন ক্লক পালস থাকে। শুরুতে একটি ফ্লিপ-ফ্লপে \'1\' এবং বাকিগুলোতে \'0\' সেট করা হলে (যেমন \'1000\'), প্রতিটি ক্লক পালসে \'1\' বিটটি পরপর ফ্লিপ-ফ্লপে স্থানান্তরিত হয়ে \'1000 -> 0100 -> 0010 -> 0001 -> 1000\' এই চক্রে ঘুরতে থাকে।',
+        diagram:
+`      +---------------------------------------+
+      |                                       |
+      v                                       |
++---[FF0]---+---[FF1]---+---[FF2]---+---[FF3]---+
+|    Q0     |    Q1     |    Q2     |    Q3     |
++-----------+-----------+-----------+-----------+
+      ^           ^           ^           ^
+      +-----------+-----------+-----------+--- CLK`
+      },
+      {
+        q: '৩। Memory Read Operation বর্ণনা কর।',
+        a: 'মেমরি রিড অপারেশনের মাধ্যমে নির্দিষ্ট মেমরি ঠিকানা থেকে সংরক্ষিত বাইনারি ডেটা পড়া হয়। প্রথমে অ্যাড্রেস লাইনে কাঙ্ক্ষিত লোকেশনের অ্যাড্রেস পাঠানো হয় এবং ডিকোডার সংশ্লিষ্ট মেমরি সেল/ওয়ার্ড নির্বাচন করে; এরপর কন্ট্রোল সিগন্যাল (Read / Chip Enable) সক্রিয় হলে ওই লোকেশনের ডেটা ডেটা বাস বা আউটপুট লাইনে প্রেরিত হয়।',
+        diagram:
+`Address Bus ---> [ Decoder ] ---> Selected Memory Location
+                                           |
+Control (Read/CE) -------------------------+---> Data Out (Read Data)`
+      },
+      {
+        q: '৩। Memory Write Operation বর্ণনা কর।',
+        a: 'মেমরি রাইট অপারেশনের মাধ্যমে নির্দিষ্ট মেমরি ঠিকানায় নতুন বাইনারি ডেটা সংরক্ষণ করা হয়। প্রথমে অ্যাড্রেস লাইনে গন্তব্য অ্যাড্রেস দিয়ে কাঙ্ক্ষিত লোকেশন নির্বাচন করা হয়, ডেটা লাইনে লেখার ডেটা স্থাপন করা হয় এবং Write / Chip Enable কন্ট্রোল সিগন্যাল সক্রিয় করলে ডেটা ওই মেমরি সেলে সংরক্ষিত হয়।',
+        diagram:
+`Address Bus ---> [ Decoder ] ---> Selected Memory Location
+                                           ^
+Data In (Write Data) ----------------------+
+Control (Write/CE) ------------------------+`
+      },
+      {
+        q: '৪। স্যাম্পল এন্ড হোল্ড বর্তনীর মূলনীতি চিত্রসহ বর্ণনা কর।',
+        a: 'স্যাম্পল অ্যান্ড হোল্ড (S/H) বর্তনী দ্রুত পরিবর্তনশীল অ্যানালগ সিগন্যালকে অল্প সময়ের জন্য স্থির (Hold) রাখে যাতে ADC সঠিকভাবে রূপান্তর করতে পারে। এতে একটি অ্যানালগ সুইচ, একটি হোল্ডিং ক্যাপাসিটর (C_H) এবং একটি বাফার/ভোল্টেজ ফলোয়ার (Op-Amp) থাকে; কন্ট্রোল সিগন্যাল \'Sample\' অবস্থায় সুইচ বন্ধ হয়ে ক্যাপাসিটর ইনপুট ভোল্টেজ অনুযায়ী চার্জ হয় এবং \'Hold\' অবস্থায় সুইচ খুলে গেলে ক্যাপাসিটর তার ভোল্টেজ ধরে রাখে যা বাফার আউটপুটে পাওয়া যায়।',
+        diagram:
+`Analog In ---> [ Switch ] ---+---> [ C_H ] ---> [ Buffer Op-Amp ] ---> Analog Out (Held)
+                   ^         |
+             Sample/Hold     +---> GND`
+      },
+      {
+        q: '৪। 3-bit Parallel A/D Converter বা Flash Type ADC এর কার্যপ্রণালি চিত্রসহ বর্ণনা কর।',
+        a: '৩-বিট ফ্ল্যাশ ADC-তে রেজিস্টর নেটওয়ার্কের মাধ্যমে রেফারেন্স ভোল্টেজ V_ref ভাগ করে ৭টি (2^3 - 1) তুলনামূলক রেফারেন্স স্তর তৈরি করা হয় এবং ৭টি কম্পারেটরে একসাথে অ্যানালগ ইনপুট V_in এর সাথে তুলনা করা হয়। যেসব কম্পারেটরের রেফারেন্সের চেয়ে V_in বেশি সেগুলোর আউটপুট \'1\' হয় এবং অগ্রাধিকার এনকোডার (Priority Encoder) ওই থার্মোমিটার কোডকে ৩-বিট বাইনারি আউটপুটে রূপান্তর করে; এটি সবচেয়ে দ্রুতগতির ADC।',
+        diagram:
+`V_ref ---[R]---(V7)---[R]---(V6)--- ... ---(V1)---[R]--- GND
+                 |          |                |
+V_in -----> [Comp 7]   [Comp 6]   ...   [Comp 1]
+                 |          |                |
+                 +----------+----------------+---> [Priority Encoder] ---> 3-bit Binary Out`
+      },
+      {
+        q: '৪। সাকসেসিভ অ্যাপ্রোক্সিমেশন A/D Converter এর মূলনীতি চিত্র সহকারে বর্ণনা কর।',
+        a: 'সাকসেসিভ অ্যাপ্রোক্সিমেশন রেজিস্টার (SAR) ADC বাইনারি সার্চ পদ্ধতিতে MSB থেকে LSB পর্যন্ত ধাপে ধাপে অ্যানালগ ইনপুট V_in-এর সাথে তুলনা করে ডিজিটাল মান নির্ণয় করে। প্রতিটি ধাপে SAR একটি সম্ভাব্য বাইনারি মান DAC-তে পাঠায়; DAC-এর অ্যানালগ আউটপুটকে কম্পারেটরের মাধ্যমে V_in-এর সাথে তুলনা করে সংশ্লিষ্ট বিটটি \'1\' বা \'0\' রাখা হয় এবং n-বিট রূপান্তরে সাধারণত nটি ক্লক চক্র লাগে।',
+        diagram:
+`Analog In (V_in) ---> [ Comparator ]
+                            ^
+                            |
+                     [ DAC Output ]
+                            ^
+                            |
+Clock ---> [ SAR (Successive Approximation Register) ] ---> Digital Out`
+      },
+      {
+        q: '৪। Dual Slope ADC এর চিত্রসহ কার্যপ্রণালি বর্ণনা কর।',
+        a: 'ডুয়াল স্লোপ ADC-তে একটি ইন্টিগ্রেটর, কম্পারেটর, কন্ট্রোল লজিক ও কাউন্টার থাকে। প্রথম ধাপে (নির্দিষ্ট সময় T1) অ্যানালগ ইনপুট V_in ইন্টিগ্রেটরে যুক্ত হয়ে আনুপাতিক ঢালে (Slope) চার্জ জমায়; দ্বিতীয় ধাপে ইনপুট সুইচ করে বিপরীত পোলারিটির নির্ধারিত রেফারেন্স ভোল্টেজ -V_ref যুক্ত করা হলে আউটপুট নির্ধারিত ঢালে শূন্যে ফিরে আসে এবং শূন্যে পৌঁছাতে কাউন্টার যতগুলো ক্লক পালস গোনে তা-ই V_in-এর ডিজিটাল মান নির্দেশ করে।',
+        diagram:
+`V_in / -V_ref ---> [ Switch ] ---> [ Integrator ] ---> [ Comparator ] ---> [ Control & Counter ] ---> Digital Out
+                                                             ^
+                                                         Zero Detect`
+      },
+      {
+        q: '৪। Binary Weighted Resistor বা ওজনভিত্তিক রোধ D/A Converter এর কার্যপ্রণালি চিত্রসহ বর্ণনা কর।',
+        a: 'বাইনারি ওজনভিত্তিক রোধ DAC-তে ডিজিটাল ইনপুট বিটগুলোর ওজন অনুযায়ী (R, 2R, 4R, 8R, ...) রোধ ব্যবহার করা হয় এবং সবগুলো একটি সামিং অ্যামপ্লিফায়ারের (Op-Amp) ইনভার্টিং ইনপুটে যুক্ত থাকে। প্রতিটি বাইনারি বিট \'1\' হলে সংশ্লিষ্ট সুইচ রেফারেন্স ভোল্টেজের সাথে যুক্ত হয় এবং সামিং অ্যামপ্লিফায়ার বিটগুলোর ওজনানুযায়ী যোগফল তৈরি করে অ্যানালগ আউটপুট ভোল্টেজ প্রদান করে।',
+        diagram:
+`b0 (LSB) ---> [ 8R ] ---+
+b1       ---> [ 4R ] ---+---> [ Op-Amp Summer (Feedback R_f) ] ---> Analog Out
+b2       ---> [ 2R ] ---+
+b3 (MSB) ---> [  R ] ---+`
+      },
+      {
+        q: '৪। R-2R Ladder DAC এর Operation বর্ণনা কর।',
+        a: 'R-2R ল্যাডার DAC-তে কেবল দুটি রোধ মান (R এবং 2R) ব্যবহার করে ল্যাডার নেটওয়ার্ক তৈরি করা হয়, যা ওজনভিত্তিক রোধের তুলনায় সহজে আইসিতে তৈরি ও নির্ভুল রাখা যায়। ল্যাডারের প্রতিটি ধাপে ভোল্টেজ বা কারেন্ট অর্ধেক হয়ে ভাগ হয় এবং ডিজিটাল বিটগুলোর মান অনুযায়ী সুইচগুলো গ্রাউন্ড বা আউটপুট/সামিং নোডে যুক্ত হয়ে আনুপাতিক অ্যানালগ আউটপুট ভোল্টেজ উৎপন্ন করে।',
+        diagram:
+`b3 (MSB)   b2         b1         b0 (LSB)
+  |          |          |          |
+ [2R]       [2R]       [2R]       [2R] ---> Analog Out / Op-Amp
+  |          |          |          |
+  +---[R]----+---[R]----+---[R]----+---> 2R (Termination)`
+      },
+      {
+        q: '৫। PAL এবং PLA এর মাঝে পার্থক্য লেখ।',
+        a: 'PLA-তে AND অ্যারে ও OR অ্যারে উভয়ই প্রোগ্রামেবল হওয়ায় বুলিয়ান ফাংশন বাস্তবায়নে অধিক নমনীয়তা পাওয়া যায়, কিন্তু সার্কিট জটিল ও তুলনামূলক ব্যয়বহুল; অন্যদিকে PAL-এ কেবল AND অ্যারে প্রোগ্রামেবল এবং OR অ্যারে ফিক্সড থাকায় এটি দ্রুতগতির, সহজ ও কম ব্যয়ের, তবে ফাংশন নমনীয়তা PLA-এর চেয়ে কম।'
+      },
+      {
+        q: '৫। PAL এর Logic Diagram সহ কার্যপ্রণালি বর্ণনা কর।',
+        a: 'PAL (Programmable Array Logic)-এ ইনপুট বাফার/ইনভার্টার থেকে আসা সিগন্যালগুলো একটি প্রোগ্রামেবল AND অ্যারেতে প্রবেশ করে প্রোডাক্ট টার্ম তৈরি করে এবং সেই প্রোডাক্ট টার্মগুলো একটি নির্দিষ্ট (Fixed) OR অ্যারেতে গিয়ে কাঙ্ক্ষিত আউটপুট ফাংশন গঠন করে। প্রোগ্রামিংয়ের মাধ্যমে AND গেটের সংযোগ নির্বাচন করে প্রয়োজনীয় বুলিয়ান সমীকরণ বাস্তবায়ন করা হয়।',
+        diagram:
+`Inputs ---> [ Buffers / Inverters ] ---> [ Programmable AND Array ] ---> [ Fixed OR Array ] ---> Outputs`
+      }
+    ];
+
+    const CATEGORIES = {
+      'very-short': VERY_SHORT_QA,
+      'short': SHORT_QA,
+      'essay': ESSAY_QA
+    };
+
+    let activeCategory = 'very-short';
+
+    // Update active tab styles and aria attributes
+    function syncTabs() {
+      const tabs = document.querySelectorAll('[role="tab"]');
+      tabs.forEach((tab) => {
+        const isSelected = tab.dataset.category === activeCategory;
+        tab.setAttribute('aria-selected', String(isSelected));
+        if (isSelected) {
+          tab.className = 'px-4 py-2 text-sm sm:text-base font-semibold rounded border transition-colors bg-neutral-900 text-white border-neutral-900 cursor-pointer';
+        } else {
+          tab.className = 'px-4 py-2 text-sm sm:text-base font-semibold rounded border transition-colors bg-white text-neutral-800 border-neutral-300 hover:bg-neutral-100 cursor-pointer';
+        }
+      });
+    }
+
+    function syncAllAnswersButton() {
+      const buttons = [...document.querySelectorAll('#qa-list button[aria-expanded]')];
+      const toggleButton = document.getElementById('toggle-all-answers');
+      if (!toggleButton) return;
+
+      const allOpen = buttons.length > 0 && buttons.every(
+        (button) => button.getAttribute('aria-expanded') === 'true'
+      );
+
+      toggleButton.textContent = allOpen ? 'সব উত্তর বন্ধ করুন' : 'সব উত্তর দেখুন';
+      toggleButton.setAttribute('aria-pressed', String(allOpen));
+    }
+
+    function setAllAnswers(open) {
+      document.querySelectorAll('#qa-list button[aria-expanded]').forEach((button) => {
+        const answerBox = button.nextElementSibling;
+        button.setAttribute('aria-expanded', String(open));
+        if (answerBox) answerBox.classList.toggle('hidden', !open);
+      });
+      syncAllAnswersButton();
+    }
+
+    // Render questions for the active category; clicking a question toggles its answer
+    function renderCategory() {
+      const list = document.getElementById('qa-list');
+      if (!list) return;
+
+      list.innerHTML = '';
+      const items = CATEGORIES[activeCategory] || [];
+      const fragment = document.createDocumentFragment();
+
+      items.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.className = 'py-3 border-b border-neutral-200 last:border-b-0';
+
+        const questionBtn = document.createElement('button');
+        questionBtn.type = 'button';
+        questionBtn.className = 'inline font-semibold text-neutral-950 text-left hover:underline focus:outline-none cursor-pointer';
+        questionBtn.setAttribute('aria-expanded', 'false');
+        questionBtn.id = `q-${activeCategory}-${index}`;
+        questionBtn.textContent = stripChapterPrefix(item.q);
+
+        const answerBox = document.createElement('div');
+        answerBox.className = 'hidden mt-2.5 pl-4 text-neutral-800';
+        answerBox.setAttribute('role', 'region');
+        answerBox.setAttribute('aria-labelledby', questionBtn.id);
+
+        const aPara = document.createElement('p');
+        aPara.className = 'leading-relaxed';
+        aPara.textContent = item.a;
+        answerBox.appendChild(aPara);
+
+        if (item.diagram) {
+          const pre = document.createElement('pre');
+          pre.className = 'diagram mt-3 p-3 bg-neutral-50 text-neutral-900 border border-neutral-200 rounded text-xs sm:text-sm';
+          pre.textContent = item.diagram;
+          answerBox.appendChild(pre);
+        }
+
+        if (item.table) {
+          const tableWrap = document.createElement('div');
+          tableWrap.className = 'mt-3 overflow-x-auto';
+
+          const table = document.createElement('table');
+          table.className = 'w-full border-collapse border border-neutral-300 text-sm text-center';
+
+          const thead = document.createElement('thead');
+          const headRow = document.createElement('tr');
+          item.table.headers.forEach((h) => {
+            const th = document.createElement('th');
+            th.className = 'border border-neutral-300 bg-neutral-100 px-3 py-1.5 font-semibold text-neutral-900';
+            th.textContent = h;
+            headRow.appendChild(th);
+          });
+          thead.appendChild(headRow);
+          table.appendChild(thead);
+
+          const tbody = document.createElement('tbody');
+          item.table.rows.forEach((r) => {
+            const tr = document.createElement('tr');
+            r.forEach((cell) => {
+              const td = document.createElement('td');
+              td.className = 'border border-neutral-300 px-3 py-1.5 text-neutral-800';
+              td.textContent = cell;
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          });
+          table.appendChild(tbody);
+
+          tableWrap.appendChild(table);
+          answerBox.appendChild(tableWrap);
+        }
+
+        questionBtn.addEventListener('click', () => {
+          const isOpen = questionBtn.getAttribute('aria-expanded') === 'true';
+          questionBtn.setAttribute('aria-expanded', String(!isOpen));
+          answerBox.classList.toggle('hidden', isOpen);
+          syncAllAnswersButton();
+        });
+
+        li.appendChild(questionBtn);
+        li.appendChild(answerBox);
+        fragment.appendChild(li);
+      });
+
+      list.appendChild(fragment);
+      syncAllAnswersButton();
+    }
+
+    document.querySelectorAll('[role="tab"]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeCategory = tab.dataset.category;
+        syncTabs();
+        renderCategory();
+      });
+    });
+
+    document.getElementById('toggle-all-answers').addEventListener('click', (event) => {
+      const shouldOpen = event.currentTarget.getAttribute('aria-pressed') !== 'true';
+      setAllAnswers(shouldOpen);
+    });
+
+    syncTabs();
+    renderCategory();
+  </script>
+</body>
+</html>
