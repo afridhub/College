@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <!-- Viewport settings for responsive mobile-first rendering -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Design & Development-I — প্রশ্ন ও উত্তর</title>
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Bengali fonts (Hind Siliguri & Noto Sans Bengali) and Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Configure Tailwind theme tokens and Bangla font stack -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', '"Noto Sans Bengali"', '"Inter"', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth accordion transition and clear visual polish */
+    body {
+      font-family: "Hind Siliguri", "Noto Sans Bengali", "Inter", sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease-out;
+    }
+
+    .accordion-item[data-open="true"] .accordion-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .chevron-icon {
+      transition: transform 0.2s ease;
+    }
+
+    .accordion-item[data-open="true"] .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-800">
+
+  <!-- Top Header & Hero Section -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 mb-1.5">
+            গুরুত্বপূর্ণ সাজেশন ও উত্তরমালা
+          </span>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight">
+            Web Design &amp; Development-I — প্রশ্ন ও উত্তর
+          </h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-600">
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 font-medium">অতি সংক্ষিপ্ত: ১৬</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 font-medium">সংক্ষিপ্ত: ৫</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 font-medium">রচনামূলক: ৪</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Filter Tabs, Live Search, and Action Controls -->
+    <section aria-label="ফিল্টার ও সার্চ কন্ট্রোল" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm mb-6 space-y-4">
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="প্রশ্নের ক্যাটাগরি">
+        <button
+          type="button"
+          role="tab"
+          id="tab-all"
+          data-category="all"
+          aria-selected="true"
+          class="category-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-indigo-600 text-white shadow-sm"
+        >
+          সব প্রশ্ন (<span id="count-all">25</span>)
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-very-short"
+          data-category="very-short"
+          aria-selected="false"
+          class="category-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200"
+        >
+          অতি সংক্ষিপ্ত (<span id="count-very-short">16</span>)
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-short"
+          data-category="short"
+          aria-selected="false"
+          class="category-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200"
+        >
+          সংক্ষিপ্ত (<span id="count-short">5</span>)
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-essay"
+          data-category="essay"
+          aria-selected="false"
+          class="category-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200"
+        >
+          রচনামূলক (<span id="count-essay">4</span>)
+        </button>
+      </div>
+
+      <!-- Search Box & Expand/Collapse Buttons -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <!-- Live Search Input -->
+        <div class="relative flex-1">
+          <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-slate-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="প্রশ্ন বা উত্তর দিয়ে খুঁজুন (যেমন: HTML, CSS, Bootstrap, UX)..."
+            aria-label="প্রশ্ন বা উত্তর খুঁজুন"
+            class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm sm:text-base text-slate-800 transition"
+          />
+          <button
+            type="button"
+            id="clear-search-btn"
+            title="খোঁজা মুছুন"
+            aria-label="খোঁজা মুছুন"
+            class="hidden absolute inset-y-0 right-2.5 items-center px-2 text-slate-400 hover:text-slate-600 cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Expand / Collapse All Controls -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            id="expand-all-btn"
+            class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition cursor-pointer"
+          >
+            সব উত্তর খুলুন
+          </button>
+          <button
+            type="button"
+            id="collapse-all-btn"
+            class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition cursor-pointer"
+          >
+            সব উত্তর বন্ধ করুন
+          </button>
+        </div>
+      </div>
+
+      <!-- Status / Result Counter -->
+      <div class="flex items-center justify-between text-xs sm:text-sm text-slate-500 pt-1 border-t border-slate-100">
+        <span id="results-summary">মোট ২৫টি প্রশ্ন ও উত্তর প্রদর্শিত হচ্ছে</span>
+        <span id="copy-feedback" class="text-emerald-600 font-medium opacity-0 transition-opacity duration-200" role="status" aria-live="polite">
+          উত্তর কপি হয়েছে!
+        </span>
+      </div>
+    </section>
+
+    <!-- Questions Container -->
+    <div id="qa-sections-wrapper" class="space-y-8">
+      <!-- Category 1: অতি সংক্ষিপ্ত -->
+      <section id="section-very-short" data-category-section="very-short" class="space-y-3">
+        <div class="flex items-center justify-between border-b border-indigo-200 pb-2">
+          <h2 class="text-lg sm:text-xl font-bold text-indigo-950 flex items-center gap-2">
+            <span class="inline-block w-2.5 h-6 rounded-full bg-indigo-600"></span>
+            অতি সংক্ষিপ্ত প্রশ্ন ও উত্তর
+          </h2>
+          <span class="text-xs sm:text-sm font-medium text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+            ১৬টি প্রশ্ন
+          </span>
+        </div>
+        <div id="list-very-short" class="space-y-3"></div>
+      </section>
+
+      <!-- Category 2: সংক্ষিপ্ত -->
+      <section id="section-short" data-category-section="short" class="space-y-3">
+        <div class="flex items-center justify-between border-b border-emerald-200 pb-2">
+          <h2 class="text-lg sm:text-xl font-bold text-emerald-950 flex items-center gap-2">
+            <span class="inline-block w-2.5 h-6 rounded-full bg-emerald-600"></span>
+            সংক্ষিপ্ত প্রশ্ন ও উত্তর
+          </h2>
+          <span class="text-xs sm:text-sm font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
+            ৫টি প্রশ্ন
+          </span>
+        </div>
+        <div id="list-short" class="space-y-3"></div>
+      </section>
+
+      <!-- Category 3: রচনামূলক -->
+      <section id="section-essay" data-category-section="essay" class="space-y-3">
+        <div class="flex items-center justify-between border-b border-amber-200 pb-2">
+          <h2 class="text-lg sm:text-xl font-bold text-amber-950 flex items-center gap-2">
+            <span class="inline-block w-2.5 h-6 rounded-full bg-amber-600"></span>
+            রচনামূলক প্রশ্ন ও উত্তর
+          </h2>
+          <span class="text-xs sm:text-sm font-medium text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg">
+            ৪টি প্রশ্ন
+          </span>
+        </div>
+        <div id="list-essay" class="space-y-3"></div>
+      </section>
+    </div>
+
+    <!-- Empty State Message when Search Yields No Results -->
+    <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-8 sm:p-12 text-center shadow-sm mt-6">
+      <p class="text-base sm:text-lg font-semibold text-slate-700 mb-1">কোনো প্রশ্ন বা উত্তর পাওয়া যায়নি</p>
+      <p class="text-sm text-slate-500 mb-4">অনুগ্রহ করে ভিন্ন কোনো শব্দ দিয়ে খুঁজুন অথবা ক্যাটাগরি পরিবর্তন করুন।</p>
+      <button
+        type="button"
+        id="reset-filters-btn"
+        class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer"
+      >
+        ফিল্টার রিসেট করুন
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center text-xs sm:text-sm text-slate-500">
+      Web Design &amp; Development-I — সাজেশন প্রশ্ন ও উত্তর সংকলন (অতি সংক্ষিপ্ত, সংক্ষিপ্ত ও রচনামূলক)
+    </div>
+  </footer>
+
+  <!-- Application Data & Interactive Logic -->
+  <script>
+    (function () {
+      "use strict";
+
+      /**
+       * Structured Q&A Dataset organized into three exact categories:
+       * - very-short: অতি সংক্ষিপ্ত (16 Q&As)
+       * - short: সংক্ষিপ্ত (5 Q&As)
+       * - essay: রচনামূলক (4 Q&As)
+       */
+      const QA_DATA = [
+        // ==========================================
+        // Category 1: অতি সংক্ষিপ্ত (16 Q&As)
+        // ==========================================
+        {
+          id: "vs-1",
+          category: "very-short",
+          categoryLabel: "অতি সংক্ষিপ্ত",
+          question: "১। ওয়েব টেকনোলজি (Web Technology) কী?",
+          plainAnswer:
+            "ওয়েব টেকনোলজি হলো ওয়েবসাইট বা ওয়েব অ্যাপ্লিকেশন তৈরি, পরিচালনা এবং ওয়েবের মাধ্যমে তথ্য আদান-প্রদানে ব্যবহৃত টুলস, প্রোগ্রামিং ভাষা, প্রোটোকল ও কাঠামোর সমষ্টি।",
+          renderHtml: function () {
+            return `<p class="text-slate-700 leading-relaxed">${this.plainAnswer}</p>`;
+          }
+        },
+        {
+          id: "vs-2",
+          category: "very-short",
+          categoryLabel: "অতি সংক্ষিপ্ত",
+          question: "২। ওয়েব ডেভেলপমেন্ট (Web Development) কী?",
+          plainAnswer:
+            "ইন্টারনেট বা ইন্ট্রানেটের জন্য ওয়েবসাইট বা ওয়েব অ্যাপ্লিকেশন ডিজাইন, কোডিং, ডেটাবেজ সংযোগ এবং প্রকাশের সামগ্রিক প্রক্রিয়াই হলো ওয়েব ডেভেলপমেন্ট।",
+          renderHtml: function () {
+            return `<p class="text-slate-700 leading-relaxed">${this.plainAnswer}</p>`;
+          }
+        },
+        {
+          id: "vs-3",
+          category: "very-short",
+          categoryLabel: "অতি সংক্ষিপ্ত",
+          question: "৩। ফুল স্ট্যাক ডেভেলপার (Full Stack Developer) কাকে বলে?",
+          plainAnswer:
+            "যে ডেভেলপার একটি ওয়েবসাইট বা ওয়েব অ্যাপ্লিকেশনের ফ্রন্ট-এন্ড (ব্যবহারকারীর দৃশ্যমান অংশ) এবং ব্যাক-এন্ড (সার্ভার, ডেটাবেজ ও অ্যাপ্লিকেশন লজিক)—উভয় অংশই তৈরি ও পরিচালনা করতে পারেন, তাকে ফুল স্ট্যাক ডেভেলপার বলে।",
+          renderHtml: function () {
+            return `<p class="text-slate-700 leading-relaxed">${this.plainAnswer}</p>`;
+          }
+        },
+        {
+          id: "vs-4",
+          category: "very-short",
+          categoryLabel: "অতি সংক্ষিপ্ত",
+          question: "৪। ক্লাউড কম্পিউটিং (Cloud Computing) কী?",
+          plainAnswer:
+            "ইন্টারনেটের মাধ্যমে অন-ডিমান্ড ভিত্তিতে সার্ভার, স্টোরেজ, ডেটাবেজ, নেটওয়ার্কিং ও সফটওয়্যারের মতো কম্পিউটিং সেবা ব্যবহার করার প্রযুক্তিকে ক্লাউড কম্পিউটিং বলে।",
+          renderHtml: function () {
+            return `<p class="text-slate-700 leading-relaxed">${this.plainAnswer}</p>`;
+          }
+        },
+        {
+          id: "vs-5",
+          category: "very-short",
+          categoryLabel: "অতি সংক্ষিপ্ত",
+          question: "৫। মার্কআপ ল্যাগুয়েজ (Markup Language) কী?",
+          plainAnswer:
+            "যে ভাষায় বিশেষ কিছু ট্যাগ বা কোড ব্যবহার করে ডকুমেন্ট বা ওয়েবপেজের কাঠামো, বিন্যাস ও তথ্যের অর্থ নির্ধারণ করা হয়, তাকে মার্কআপ ল্যাঙ্গুয়েজ বলে।",
+          renderHtml: function () {
+            return `<p class="text-slate-700 leading-relaxed">${this.plainAnswer}</p>`;
+          }
+        },
+        {
+          id: "vs-6",
+          category: "very-short",
+          categoryLabel: "অতি সংক্ষিপ্ত",
+          question: "৬। HTML কী?",
+          plainAnswer:
+            "HTML (HyperText Markup Language) হলো ওয়েবপেজের কাঠামো ও বিষয়বস্তু (যেমন—হেডিং, প্যারাগ্রাফ, ছবি, লিংক, টেবিল) তৈরি করার মানসম্মত মার্কআপ ল্যাঙ্গুয়েজ।",
+          renderHtml: function () {
+            return `<p class="text-slate-700 leading-relaxed">${this.plainAnswer}</p>`;
+          }
+        },
+        {
+          id: "vs-7",
+          category: "very-short",
+          categoryLabel: "অতি সংক্ষিপ্ত",
+          question: "৭। XML কী?",
+          plainAnswer:
+            "XML (eXtensible Markup Language) হলো তথ্য সংরক্ষণ ও আদান-প্রদানের জন্য ব্যবহৃত একটি মার্কআপ ল্যাঙ্গুয়েজ, যেখানে ব্যবহারকারী নিজস্ব প্রয়োজন অনুযায়ী ট্যাগ সংজ্ঞায়িত করতে পারেন।",
+          renderHtml: function () {
+            return `<p class="text-slate-700 leading-relaxed">${this.plainAnswer}</p>`;
+          }
+        },
+        {
+          id: "vs-8",
+          category: "very-short",
+          categoryLabel: "অতি সংক্ষিপ্ত",
+          question: "৮। অ্যাঙ্কর ট্যাগ (Anchor Tag) কী?",
+          plainAnswer:
+            "HTML-এ <a> ট্যাগকে অ্যাঙ্কর ট্যাগ বলে, যা দিয়ে একটি ওয়েবপেজ থেকে অন্য কোনো পেজ, সেকশন বা বাহ্যিক লিংকে যাওয়ার হাইপারলিংক তৈরি করা হয়।",
+          renderHtml: function () {
+            return `<p class="text-slate-700 leading-relaxed">HTML-এ <code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-700 text-sm">&lt;a&gt;</code> ট্যাগকে অ্যাঙ্কর ট্যাগ বলে, যা দিয়ে একটি ওয়েবপেজ থেকে অন্য কোনো পেজ, সেকশন বা বাহ্যিক লিংকে যাওয়ার হাইপারলিংক তৈরি করা হয়।</p>`;
+          }
+        },
+        {
+          id: "vs-9",
+          category: "very-short",
+          categoryLabel: "অতি সংক্ষিপ্ত",
+          question: "৯। মারকিউ (Marquee) ট্যাগের কাজ কী?",
+          plainAnswer:
+            "HTML-এ <marquee> ট্যাগের কাজ হলো ওয়েবপেজের নির্ধারিত অংশে লেখা বা ছবিকে অনুভূমিক বা উল্লম্বভাবে চলমান বা স্ক্রলিং অবস্থায় প্রদর্শন করা।",
+          renderHtml: function () {
+            return `<p class="text-slate-700 leading-relaxed">HTML-এ <code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-700 text-sm">&lt;marquee&gt;</code> ট্যাগের কাজ হলো ওয়েবপেজের নির্ধারিত অংশে লেখা বা ছবিকে অনুভূমিক বা উল্লম্বভাবে চলমান বা স্ক্রলিং অবস্থায় প্রদর্শন করা।</p>`;
+          }
+        },
+        {
+          id: "vs-10",
+          category: "very-short",
+          categoryLabel: "অতি সংক্ষিপ্ত",
+          question: "১০। পূর্ণরূপ লেখ- HTML, KML, MathML, SGML, XHTML, XML, MML, DML, DHTML.",
+          plainAnswer:
+            "HTML: HyperText Markup Language | KML: Keyhole Markup Language | MathML: Mathematical Markup Language | SGML: Standard Generalized Markup Language | XHTML: eXtensible HyperText Markup Language | XML: eXtensible Markup Language | MML: Mathematical Markup Language (বা Multimedia Markup Language প্রেক্ষাপটভেদে ব্যবহৃত হয়) | DML: Data Manipulation Language | DHTML: Dynamic HyperText Markup Language",
+          renderHtml: function () {
+            const items = [
+              ["HTML", "HyperText Markup Language"],
+              ["KML", "Keyhole Markup Language"],
+              ["MathML", "Mathematical Markup Language"],
+              ["SGML", "Standard Generalized Markup Language"],
+              ["XHTML", "eXtensible HyperText Markup Language"],
+              ["XML", "eXtensible Markup Language"],
+              ["MML", "Mathematical Markup Language (বা Multimedia Markup Language প্রেক্ষাপটভেদে ব্যবহৃত হয়)"],
+              ["DML", "Data Manipulation Language"],
+              ["DHTML", "Dynamic HyperText Markup Language"]
+            ];
+            return `
+              <ul class="space-y-1.5 text-slate-700 leading-relaxed">
+                ${items
+                  .map(
+                    ([abbr, full]) =>
+                      `<li class="flex flex-col sm:flex-row sm:items-baseline gap-1"><span class="font-semibold text-slate-900 min-w-[76px]">${abbr}:</span><span>${full}</span></li>`
+                  )
+                  .join("")}
+              </ul>
+            `;
+          }
+        },
+        {
+          id: "vs-11",
+          category: "very-short",
+          categoryLabel: "অতি সংক্ষিপ্ত",
+          question: "১১। রেসপন্সিভ ওয়েবসাইট (Responsive) কী?",
+          plainAnswer:
+            "যে ওয়েবসাইট ডেস্কটপ, ল্যাপটপ, ট্যাবলেট বা স্মার্টফোন—যেকোনো স্ক্রিনের আকার ও রেজোলিউশন অনুযায়ী লেআউট ও উপাদান স্বয়ংক্রিয়ভাবে মানিয়ে নিয়ে সুন্দরভাবে প্রদর্শিত হয়, তাকে রেসপন্সিভ ওয়েবসাইট বলে।",
+          renderHtml: function () {
+            return `<p class="text-slate-700 leading-relaxed">${this.plainAnswer}</p>`;
+          }
+        },
+        {
+          id: "vs-12",
+          category: "very-short",
+          categoryLabel: "অতি সংক্ষিপ্ত",
+          question: "১২। ফ্রেমওয়ার্ক (Framework) কী?",
+          plainAnswer:
+            "সফটওয়্যার বা ওয়েব অ্যাপ্লিকেশন দ্রুত ও কাঠামোবদ্ধভাবে তৈরি করার জন্য পূর্বনির্ধারিত কোড, লাইব্রেরি, টেমপ্লেট ও নিয়মাবলির সমন্বিত কাঠামোকে ফ্রেমওয়ার্ক বলে।",
+          renderHtml: function () {
+            return `<p class="text-slate-700 leading-relaxed">${this.plainAnswer}</p>`;
+          }
+        },
+        {
+          id: "vs-13",
+          category: "very-short",
+          categoryLabel: "অতি সংক্ষিপ্ত",
+          question: "১৩। জেকুয়েরি (JQuery) কী?",
+          plainAnswer:
+            "jQuery হলো একটি দ্রুত ও হালকা ওজনের JavaScript লাইব্রেরি, যা HTML ডকুমেন্ট ম্যানিপুলেশন, ইভেন্ট হ্যান্ডলিং, অ্যানিমেশন ও Ajax সহজতর করে।",
+          renderHtml: function () {
+            return `<p class="text-slate-700 leading-relaxed">${this.plainAnswer}</p>`;
+          }
+        },
+        {
+          id: "vs-14",
+          category: "very-short",
+          categoryLabel: "অতি সংক্ষিপ্ত",
+          question: "১৪। প্যাডিং (Padding) ও মার্জিন (Margin) কী?",
+          plainAnswer:
+            "CSS-এ কোনো এলিমেন্টের কনটেন্ট ও বর্ডারের মধ্যবর্তী ভেতরের ফাঁকা জায়গাকে Padding এবং এলিমেন্টের বর্ডারের বাইরের চারপাশের ফাঁকা জায়গাকে Margin বলে।",
+          renderHtml: function () {
+            return `<p class="text-slate-700 leading-relaxed">CSS-এ কোনো এলিমেন্টের কনটেন্ট ও বর্ডারের মধ্যবর্তী ভেতরের ফাঁকা জায়গাকে <strong class="font-semibold text-slate-900">Padding</strong> এবং এলিমেন্টের বর্ডারের বাইরের চারপাশের ফাঁকা জায়গাকে <strong class="font-semibold text-slate-900">Margin</strong> বলে।</p>`;
+          }
+        },
+        {
+          id: "vs-15",
+          category: "very-short",
+          categoryLabel: "অতি সংক্ষিপ্ত",
+          question: "১৫। কয়েকটি CSS ফ্রেমওয়ার্কের নাম লেখ।",
+          plainAnswer: "Bootstrap, Tailwind CSS, Foundation, Bulma, Materialize।",
+          renderHtml: function () {
+            return `<p class="text-slate-700 leading-relaxed">${this.plainAnswer}</p>`;
+          }
+        },
+        {
+          id: "vs-16",
+          category: "very-short",
+          categoryLabel: "অতি সংক্ষিপ্ত",
+          question: "১৬। বুটস্ট্র্যাপ (Bootstrap) কী?",
+          plainAnswer:
+            "Bootstrap হলো একটি জনপ্রিয় ওপেন-সোর্স ফ্রন্ট-এন্ড/CSS ফ্রেমওয়ার্ক, যা ব্যবহার করে দ্রুত রেসপন্সিভ ও মোবাইল-বান্ধব ওয়েবসাইট ও UI কম্পোনেন্ট তৈরি করা যায়।",
+          renderHtml: function () {
+            return `<p class="text-slate-700 leading-relaxed">${this.plainAnswer}</p>`;
+          }
+        },
+
+        // ==========================================
+        // Category 2: সংক্ষিপ্ত (5 Q&As)
+        // ==========================================
+        {
+          id: "sh-1",
+          category: "short",
+          categoryLabel: "সংক্ষিপ্ত",
+          question: "১। UX এবং UI ডিজাইনের মধ্যে পার্থক্য লেখ।",
+          plainAnswer:
+            "UX (User Experience): ব্যবহারকারী পণ্য বা ওয়েবসাইট ব্যবহার করার সময় সামগ্রিকভাবে কী অনুভব করেন, কত সহজে কাজ সম্পন্ন করতে পারেন এবং পুরো যাত্রা কতটা মসৃণ ও কার্যকর—তা নিয়ে UX কাজ করে। | UI (User Interface): ওয়েবসাইট বা অ্যাপের দৃশ্যমান ও ইন্টারেক্টিভ অংশ—যেমন লেআউট, রঙ, টাইপোগ্রাফি, বাটন, আইকন ও স্ক্রিন ডিজাইন—UI-এর অন্তর্ভুক্ত।",
+          renderHtml: function () {
+            return `
+              <ul class="space-y-2 text-slate-700 leading-relaxed list-disc pl-5">
+                <li><strong class="font-semibold text-slate-900">UX (User Experience):</strong> ব্যবহারকারী পণ্য বা ওয়েবসাইট ব্যবহার করার সময় সামগ্রিকভাবে কী অনুভব করেন, কত সহজে কাজ সম্পন্ন করতে পারেন এবং পুরো যাত্রা কতটা মসৃণ ও কার্যকর—তা নিয়ে UX কাজ করে।</li>
+                <li><strong class="font-semibold text-slate-900">UI (User Interface):</strong> ওয়েবসাইট বা অ্যাপের দৃশ্যমান ও ইন্টারেক্টিভ অংশ—যেমন লেআউট, রঙ, টাইপোগ্রাফি, বাটন, আইকন ও স্ক্রিন ডিজাইন—UI-এর অন্তর্ভুক্ত।</li>
+              </ul>
+            `;
+          }
+        },
+        {
+          id: "sh-2",
+          category: "short",
+          categoryLabel: "সংক্ষিপ্ত",
+          question: "২। বিগ ডাটা অ্যানালাইসিস (Big Data Analysis) বলতে কী বুঝায়?",
+          plainAnswer:
+            "বিপুল পরিমাণ, দ্রুতগতিসম্পন্ন এবং বৈচিত্র্যময় (স্ট্রাকচার্ড, সেমি-স্ট্রাকচার্ড ও আনস্ট্রাকচার্ড) ডেটা থেকে প্যাটার্ন, প্রবণতা, সম্পর্ক এবং কার্যকর তথ্য খুঁজে বের করার প্রক্রিয়াকে বিগ ডাটা অ্যানালাইসিস বলে, যা সিদ্ধান্ত গ্রহণ ও পূর্বাভাসে সহায়তা করে।",
+          renderHtml: function () {
+            return `<p class="text-slate-700 leading-relaxed">${this.plainAnswer}</p>`;
+          }
+        },
+        {
+          id: "sh-3",
+          category: "short",
+          categoryLabel: "সংক্ষিপ্ত",
+          question: "৩। ফ্রন্ট-এন্ড ডেভেলপার (Front End Developer) কাকে বলে এবং তার দক্ষতাগুলো লেখ।",
+          plainAnswer:
+            "যে ডেভেলপার ওয়েবসাইট বা ওয়েব অ্যাপ্লিকেশনের ব্যবহারকারীর দৃশ্যমান ও ইন্টারেক্টিভ অংশ তৈরি করেন, তাকে ফ্রন্ট-এন্ড ডেভেলপার বলে। দক্ষতাগুলো: HTML, CSS, JavaScript, রেসপন্সিভ ডিজাইন, CSS/JS ফ্রেমওয়ার্ক বা লাইব্রেরি (যেমন—Bootstrap, React), ব্রাউজার ডেভেলপার টুলস এবং Git/Version Control।",
+          renderHtml: function () {
+            return `
+              <div class="space-y-2 text-slate-700 leading-relaxed">
+                <p>যে ডেভেলপার ওয়েবসাইট বা ওয়েব অ্যাপ্লিকেশনের ব্যবহারকারীর দৃশ্যমান ও ইন্টারেক্টিভ অংশ তৈরি করেন, তাকে ফ্রন্ট-এন্ড ডেভেলপার বলে।</p>
+                <p><strong class="font-semibold text-slate-900">দক্ষতাগুলো:</strong> HTML, CSS, JavaScript, রেসপন্সিভ ডিজাইন, CSS/JS ফ্রেমওয়ার্ক বা লাইব্রেরি (যেমন—Bootstrap, React), ব্রাউজার ডেভেলপার টুলস এবং Git/Version Control।</p>
+              </div>
+            `;
+          }
+        },
+        {
+          id: "sh-4",
+          category: "short",
+          categoryLabel: "সংক্ষিপ্ত",
+          question: "৪। ওয়েব ডিজাইন ও ওয়েব ডেভেলপমেন্ট এর মধ্যে পার্থক্য লেখ।",
+          plainAnswer:
+            "ওয়েব ডিজাইন: ওয়েবসাইটের বাহ্যিক রূপ, লেআউট, রঙ, টাইপোগ্রাফি, ভিজ্যুয়াল উপস্থাপনা এবং ব্যবহারকারীর অভিজ্ঞতা (UX/UI) নির্ধারণের সাথে সম্পর্কিত। | ওয়েব ডেভেলপমেন্ট: ডিজাইনকে কার্যকর ওয়েবপেজ বা ওয়েব অ্যাপ্লিকেশনে রূপান্তর করতে কোডিং, সার্ভার, ডেটাবেজ ও কার্যকারিতা (ফ্রন্ট-এন্ড ও ব্যাক-এন্ড) বাস্তবায়নের সাথে সম্পর্কিত।",
+          renderHtml: function () {
+            return `
+              <ul class="space-y-2 text-slate-700 leading-relaxed list-disc pl-5">
+                <li><strong class="font-semibold text-slate-900">ওয়েব ডিজাইন:</strong> ওয়েবসাইটের বাহ্যিক রূপ, লেআউট, রঙ, টাইপোগ্রাফি, ভিজ্যুয়াল উপস্থাপনা এবং ব্যবহারকারীর অভিজ্ঞতা (UX/UI) নির্ধারণের সাথে সম্পর্কিত।</li>
+                <li><strong class="font-semibold text-slate-900">ওয়েব ডেভেলপমেন্ট:</strong> ডিজাইনকে কার্যকর ওয়েবপেজ বা ওয়েব অ্যাপ্লিকেশনে রূপান্তর করতে কোডিং, সার্ভার, ডেটাবেজ ও কার্যকারিতা (ফ্রন্ট-এন্ড ও ব্যাক-এন্ড) বাস্তবায়নের সাথে সম্পর্কিত।</li>
+              </ul>
+            `;
+          }
+        },
+        {
+          id: "sh-5",
+          category: "short",
+          categoryLabel: "সংক্ষিপ্ত",
+          question: "৫। CSS এর Syntax লেখ।",
+          plainAnswer: "selector {\n  property: value;\n}",
+          renderHtml: function () {
+            return `
+              <pre class="bg-slate-900 text-slate-100 rounded-xl p-4 text-sm overflow-x-auto leading-relaxed"><code>selector {
+  property: value;
+}</code></pre>
+            `;
+          }
+        },
+
+        // ==========================================
+        // Category 3: রচনামূলক (4 Q&As)
+        // ==========================================
+        {
+          id: "es-1",
+          category: "essay",
+          categoryLabel: "রচনামূলক",
+          question: "১। ওয়েব টেকনোলজি এবং ওয়েব ডেভেলপমেন্ট সম্পর্কে বর্ণনা কর।",
+          plainAnswer:
+            "ওয়েব টেকনোলজি (Web Technology): ওয়েবসাইট বা ওয়েব অ্যাপ্লিকেশন তৈরি, পরিচালনা, সংরক্ষণ এবং ইন্টারনেটের মাধ্যমে ডেটা আদান-প্রদানে ব্যবহৃত বিভিন্ন প্রযুক্তি, ভাষা, প্রোটোকল ও কাঠামোর সমষ্টিকে বোঝায়। এর প্রধান উপাদানগুলোর মধ্যে রয়েছে: মার্কআপ ও স্টাইলিং ভাষা (যেমন HTML ও CSS, যা ওয়েবপেজের কাঠামো ও দৃশ্যমান রূপ নির্ধারণ করে), স্ক্রিপ্টিং ও প্রোগ্রামিং ভাষা (যেমন JavaScript, PHP, Python, Node.js ইত্যাদি, যা ওয়েবসাইটকে ডায়নামিক ও কার্যকর করে তোলে), এবং প্রোটোকল ও সার্ভার প্রযুক্তি (যেমন HTTP/HTTPS, DNS, ওয়েব সার্ভার Apache, Nginx এবং ডেটাবেজ MySQL, MongoDB, যা ক্লায়েন্ট ও সার্ভারের মধ্যে যোগাযোগ ও তথ্য সংরক্ষণ নিশ্চিত করে)।\n\nওয়েব ডেভেলপমেন্ট (Web Development): ওয়েব ডেভেলপমেন্ট হলো ইন্টারনেট বা ইন্ট্রানেটের জন্য ওয়েবসাইট বা ওয়েব অ্যাপ্লিকেশন পরিকল্পনা, ডিজাইন অনুযায়ী কোডিং, সার্ভার ও ডেটাবেজ সংযুক্তকরণ, টেস্টিং এবং লাইভ করার সামগ্রিক প্রক্রিয়া। সাধারণত একে তিনটি ভাগে ভাগ করা হয়: ফ্রন্ট-এন্ড ডেভেলপমেন্ট (Front-End: ব্রাউজারে ব্যবহারকারীর সামনে প্রদর্শিত অংশ—লেআউট, বাটন, ফর্ম, অ্যানিমেশন ও ইন্টারঅ্যাক্টিভিটি তৈরি করা), ব্যাক-এন্ড ডেভেলপমেন্ট (Back-End: সার্ভার-সাইড লজিক, অথেনটিকেশন, API এবং ডেটাবেজের সাথে ডেটা আদান-প্রদান পরিচালনা করা), এবং ফুল স্ট্যাক ডেভেলপমেন্ট (Full-Stack: ফ্রন্ট-এন্ড ও ব্যাক-এন্ড উভয় অংশ একসাথে তৈরি ও ব্যবস্থাপনা করা)।\n\nসংক্ষেপে, ওয়েব টেকনোলজি হলো সেই ভিত্তি বা হাতিয়ারসমূহ যা ওয়েবকে সচল রাখে, আর ওয়েব ডেভেলপমেন্ট হলো সেই হাতিয়ার ব্যবহার করে বাস্তব ও কার্যকর ওয়েবসাইট বা অ্যাপ্লিকেশন নির্মাণের প্রক্রিয়া।",
+          renderHtml: function () {
+            return `
+              <div class="space-y-4 text-slate-700 leading-relaxed">
+                <div>
+                  <h4 class="font-bold text-slate-900 mb-1.5">ওয়েব টেকনোলজি (Web Technology):</h4>
+                  <p class="mb-2">ওয়েব টেকনোলজি বলতে ওয়েবসাইট বা ওয়েব অ্যাপ্লিকেশন তৈরি, পরিচালনা, সংরক্ষণ এবং ইন্টারনেটের মাধ্যমে ডেটা আদান-প্রদানে ব্যবহৃত বিভিন্ন প্রযুক্তি, ভাষা, প্রোটোকল ও কাঠামোর সমষ্টিকে বোঝায়। এর প্রধান উপাদানগুলোর মধ্যে রয়েছে:</p>
+                  <ul class="list-disc pl-5 space-y-1">
+                    <li><strong class="font-semibold text-slate-900">মার্কআপ ও স্টাইলিং ভাষা:</strong> যেমন HTML ও CSS, যা ওয়েবপেজের কাঠামো ও দৃশ্যমান রূপ নির্ধারণ করে।</li>
+                    <li><strong class="font-semibold text-slate-900">স্ক্রিপ্টিং ও প্রোগ্রামিং ভাষা:</strong> যেমন JavaScript, PHP, Python, Node.js ইত্যাদি, যা ওয়েবসাইটকে ডায়নামিক ও কার্যকর করে তোলে।</li>
+                    <li><strong class="font-semibold text-slate-900">প্রোটোকল ও সার্ভার প্রযুক্তি:</strong> যেমন HTTP/HTTPS, DNS, ওয়েব সার্ভার (Apache, Nginx) এবং ডেটাবেজ (MySQL, MongoDB), যা ক্লায়েন্ট ও সার্ভারের মধ্যে যোগাযোগ ও তথ্য সংরক্ষণ নিশ্চিত করে।</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 class="font-bold text-slate-900 mb-1.5">ওয়েব ডেভেলপমেন্ট (Web Development):</h4>
+                  <p class="mb-2">ওয়েব ডেভেলপমেন্ট হলো ইন্টারনেট বা ইন্ট্রানেটের জন্য ওয়েবসাইট বা ওয়েব অ্যাপ্লিকেশন পরিকল্পনা, ডিজাইন অনুযায়ী কোডিং, সার্ভার ও ডেটাবেজ সংযুক্তকরণ, টেস্টিং এবং লাইভ করার সামগ্রিক প্রক্রিয়া। সাধারণত একে তিনটি ভাগে ভাগ করা হয়:</p>
+                  <ul class="list-disc pl-5 space-y-1">
+                    <li><strong class="font-semibold text-slate-900">ফ্রন্ট-এন্ড ডেভেলপমেন্ট (Front-End):</strong> ব্রাউজারে ব্যবহারকারীর সামনে প্রদর্শিত অংশ (লেআউট, বাটন, ফর্ম, অ্যানিমেশন ও ইন্টারঅ্যাক্টিভিটি) তৈরি করা।</li>
+                    <li><strong class="font-semibold text-slate-900">ব্যাক-এন্ড ডেভেলপমেন্ট (Back-End):</strong> সার্ভার-সাইড লজিক, অথেনটিকেশন, API এবং ডেটাবেজের সাথে ডেটা আদান-প্রদান পরিচালনা করা।</li>
+                    <li><strong class="font-semibold text-slate-900">ফুল স্ট্যাক ডেভেলপমেন্ট (Full-Stack):</strong> ফ্রন্ট-এন্ড ও ব্যাক-এন্ড উভয় অংশ একসাথে তৈরি ও ব্যবস্থাপনা করা।</li>
+                  </ul>
+                </div>
+
+                <p class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800">
+                  সংক্ষেপে, ওয়েব টেকনোলজি হলো সেই ভিত্তি বা হাতিয়ারসমূহ যা ওয়েবকে সচল রাখে, আর ওয়েব ডেভেলপমেন্ট হলো সেই হাতিয়ার ব্যবহার করে বাস্তব ও কার্যকর ওয়েবসাইট বা অ্যাপ্লিকেশন নির্মাণের প্রক্রিয়া।
+                </p>
+              </div>
+            `;
+          }
+        },
+        {
+          id: "es-2",
+          category: "essay",
+          categoryLabel: "রচনামূলক",
+          question: "২। HTML এর ৫টি ট্যাগের বর্ণনা দাও।",
+          plainAnswer:
+            "HTML-এ ব্যবহৃত ৫টি গুরুত্বপূর্ণ ট্যাগের বর্ণনা নিচে দেওয়া হলো:\n- <h1> থেকে <h6> (Heading Tag): ওয়েবপেজের বিভিন্ন স্তরের শিরোনাম বা হেডিং প্রদর্শনের জন্য ব্যবহৃত হয়। এখানে <h1> সবচেয়ে বড় ও প্রধান শিরোনাম এবং <h6> সবচেয়ে ছোট শিরোনাম নির্দেশ করে।\n- <p> (Paragraph Tag): ওয়েবপেজে অনুচ্ছেদ বা প্যারাগ্রাফ আকারে লেখা প্রদর্শনের জন্য ব্যবহৃত হয়। ব্রাউজার স্বয়ংক্রিয়ভাবে প্যারাগ্রাফের আগে ও পরে কিছু ফাঁকা জায়গা যুক্ত করে।\n- <a> (Anchor Tag): একটি ওয়েবপেজ থেকে অন্য কোনো পেজ, ফাইলে বা ওয়েবসাইটে যাওয়ার জন্য হাইপারলিংক তৈরি করতে ব্যবহৃত হয়। এর সাথে href অ্যাট্রিবিউট ব্যবহার করে গন্তব্য ঠিকানা দেওয়া হয়, যেমন: <a href=\"https://example.com\">ভিজিট করুন</a>।\n- <img> (Image Tag): ওয়েবপেজে ছবি প্রদর্শনের জন্য ব্যবহৃত হয়। এটি একটি এম্পটি বা সেলফ-ক্লোজিং ট্যাগ; এতে src অ্যাট্রিবিউটে ছবির পথ এবং alt অ্যাট্রিবিউটে বিকল্প টেক্সট উল্লেখ করা হয়।\n- <table> (Table Tag): ওয়েবপেজে সারি (row) ও কলাম (column) আকারে সুশৃঙ্খল তথ্য বা ছক উপস্থাপনের জন্য ব্যবহৃত হয়। এর ভেতরে সাধারণত <tr> (Table Row), <th> (Table Header) এবং <td> (Table Data) ট্যাগ ব্যবহৃত হয়।",
+          renderHtml: function () {
+            return `
+              <div class="space-y-3 text-slate-700 leading-relaxed">
+                <p>HTML-এ ব্যবহৃত ৫টি গুরুত্বপূর্ণ ট্যাগের বর্ণনা নিচে দেওয়া হলো:</p>
+                <ul class="list-disc pl-5 space-y-2">
+                  <li>
+                    <code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-700 text-sm">&lt;h1&gt;</code> থেকে <code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-700 text-sm">&lt;h6&gt;</code> <strong class="font-semibold text-slate-900">(Heading Tag):</strong> ওয়েবপেজের বিভিন্ন স্তরের শিরোনাম বা হেডিং প্রদর্শনের জন্য ব্যবহৃত হয়। এখানে <code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-700 text-sm">&lt;h1&gt;</code> সবচেয়ে বড় ও প্রধান শিরোনাম এবং <code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-700 text-sm">&lt;h6&gt;</code> সবচেয়ে ছোট শিরোনাম নির্দেশ করে।
+                  </li>
+                  <li>
+                    <code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-700 text-sm">&lt;p&gt;</code> <strong class="font-semibold text-slate-900">(Paragraph Tag):</strong> ওয়েবপেজে অনুচ্ছেদ বা প্যারাগ্রাফ আকারে লেখা প্রদর্শনের জন্য ব্যবহৃত হয়। ব্রাউজার স্বয়ংক্রিয়ভাবে প্যারাগ্রাফের আগে ও পরে কিছু ফাঁকা জায়গা যুক্ত করে।
+                  </li>
+                  <li>
+                    <code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-700 text-sm">&lt;a&gt;</code> <strong class="font-semibold text-slate-900">(Anchor Tag):</strong> একটি ওয়েবপেজ থেকে অন্য কোনো পেজ, ফাইলে বা ওয়েবসাইটে যাওয়ার জন্য হাইপারলিংক তৈরি করতে ব্যবহৃত হয়। এর সাথে <code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-700 text-sm">href</code> অ্যাট্রিবিউট ব্যবহার করে গন্তব্য ঠিকানা দেওয়া হয়, যেমন: <code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-700 text-sm">&lt;a href="https://example.com"&gt;ভিজিট করুন&lt;/a&gt;</code>।
+                  </li>
+                  <li>
+                    <code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-700 text-sm">&lt;img&gt;</code> <strong class="font-semibold text-slate-900">(Image Tag):</strong> ওয়েবপেজে ছবি প্রদর্শনের জন্য ব্যবহৃত হয়। এটি একটি এম্পটি বা সেলফ-ক্লোজিং ট্যাগ; এতে <code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-700 text-sm">src</code> অ্যাট্রিবিউটে ছবির পথ এবং <code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-700 text-sm">alt</code> অ্যাট্রিবিউটে বিকল্প টেক্সট উল্লেখ করা হয়।
+                  </li>
+                  <li>
+                    <code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-700 text-sm">&lt;table&gt;</code> <strong class="font-semibold text-slate-900">(Table Tag):</strong> ওয়েবপেজে সারি (row) ও কলাম (column) আকারে সুশৃঙ্খল তথ্য বা ছক উপস্থাপনের জন্য ব্যবহৃত হয়। এর ভেতরে সাধারণত <code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-700 text-sm">&lt;tr&gt;</code> (Table Row), <code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-700 text-sm">&lt;th&gt;</code> (Table Header) এবং <code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-700 text-sm">&lt;td&gt;</code> (Table Data) ট্যাগ ব্যবহৃত হয়।
+                  </li>
+                </ul>
+              </div>
+            `;
+          }
+        },
+        {
+          id: "es-3",
+          category: "essay",
+          categoryLabel: "রচনামূলক",
+          question: "৩। জাভাস্ক্রিপ্ট (Java Script) ফ্রেমওয়ার্কগুলো বর্ণনা কর।",
+          plainAnswer:
+            "JavaScript ফ্রেমওয়ার্ক (ও জনপ্রিয় লাইব্রেরি) হলো পূর্বগঠিত কোড কাঠামো, টুল ও নিয়মাবলির সমষ্টি, যা ব্যবহার করে আধুনিক, দ্রুত ও ইন্টারেক্টিভ ওয়েব অ্যাপ্লিকেশন সহজে তৈরি করা যায়। নিচে কয়েকটি প্রধান JavaScript ফ্রেমওয়ার্ক/লাইব্রেরির বর্ণনা দেওয়া হলো:\n- React: এটি মূলত একটি জনপ্রিয় JavaScript UI লাইব্রেরি (যা অনেক ক্ষেত্রে ফ্রেমওয়ার্ক হিসেবেও পরিচিত)। কম্পোনেন্ট-ভিত্তিক আর্কিটেকচার এবং Virtual DOM ব্যবহারের কারণে এটি দ্রুত ও পুনঃব্যবহারযোগ্য ইউজার ইন্টারফেস তৈরি করতে ব্যাপকভাবে ব্যবহৃত হয়।\n- Angular: এটি একটি পূর্ণাঙ্গ ফ্রন্ট-এন্ড ওয়েব অ্যাপ্লিকেশন ফ্রেমওয়ার্ক। এতে TypeScript, রাউটিং, ফর্ম হ্যান্ডলিং, স্টেট ম্যানেজমেন্ট ও ডিপেন্ডেন্সি ইনজেকশনের মতো বিল্ট-ইন সুবিধা থাকায় বড় ও জটিল এন্টারপ্রাইজ অ্যাপ্লিকেশন তৈরিতে এটি উপযোগী।\n- Vue.js: এটি একটি সহজবোধ্য, নমনীয় ও প্রগ্রেসিভ JavaScript ফ্রেমওয়ার্ক। এর সহজ সিনট্যাক্স ও রিঅ্যাক্টিভ ডেটা বাইন্ডিং ছোট থেকে মাঝারি ও বড়—সব ধরনের ওয়েব অ্যাপ্লিকেশন দ্রুত তৈরিতে সহায়তা করে।\n- Next.js: এটি React-এর ওপর নির্মিত একটি জনপ্রিয় ফুল-স্ট্যাক ফ্রেমওয়ার্ক। এতে Server-Side Rendering (SSR), Static Site Generation (SSG), রাউটিং ও SEO অপ্টিমাইজেশনের মতো উন্নত সুবিধা পাওয়া যায়।\n- Node.js / Express.js: Node.js সার্ভার সাইডে JavaScript চালানোর পরিবেশ তৈরি করে এবং Express.js হলো Node.js-এর ওপর নির্মিত একটি হালকা ও দ্রুত ব্যাক-এন্ড ফ্রেমওয়ার্ক, যা ওয়েব সার্ভার ও API তৈরিতে ব্যবহৃত হয়।",
+          renderHtml: function () {
+            return `
+              <div class="space-y-3 text-slate-700 leading-relaxed">
+                <p>JavaScript ফ্রেমওয়ার্ক (ও জনপ্রিয় লাইব্রেরি) হলো পূর্বগঠিত কোড কাঠামো, টুল ও নিয়মাবলির সমষ্টি, যা ব্যবহার করে আধুনিক, দ্রুত ও ইন্টারেক্টিভ ওয়েব অ্যাপ্লিকেশন সহজে তৈরি করা যায়। নিচে কয়েকটি প্রধান JavaScript ফ্রেমওয়ার্ক/লাইব্রেরির বর্ণনা দেওয়া হলো:</p>
+                <ul class="list-disc pl-5 space-y-2">
+                  <li><strong class="font-semibold text-slate-900">React:</strong> এটি মূলত একটি জনপ্রিয় JavaScript UI লাইব্রেরি (যা অনেক ক্ষেত্রে ফ্রেমওয়ার্ক হিসেবেও পরিচিত)। কম্পোনেন্ট-ভিত্তিক আর্কিটেকচার এবং Virtual DOM ব্যবহারের কারণে এটি দ্রুত ও পুনঃব্যবহারযোগ্য ইউজার ইন্টারফেস তৈরি করতে ব্যাপকভাবে ব্যবহৃত হয়।</li>
+                  <li><strong class="font-semibold text-slate-900">Angular:</strong> এটি একটি পূর্ণাঙ্গ ফ্রন্ট-এন্ড ওয়েব অ্যাপ্লিকেশন ফ্রেমওয়ার্ক। এতে TypeScript, রাউটিং, ফর্ম হ্যান্ডলিং, স্টেট ম্যানেজমেন্ট ও ডিপেন্ডেন্সি ইনজেকশনের মতো বিল্ট-ইন সুবিধা থাকায় বড় ও জটিল এন্টারপ্রাইজ অ্যাপ্লিকেশন তৈরিতে এটি উপযোগী।</li>
+                  <li><strong class="font-semibold text-slate-900">Vue.js:</strong> এটি একটি সহজবোধ্য, নমনীয় ও প্রগ্রেসিভ JavaScript ফ্রেমওয়ার্ক। এর সহজ সিনট্যাক্স ও রিঅ্যাক্টিভ ডেটা বাইন্ডিং ছোট থেকে মাঝারি ও বড়—সব ধরনের ওয়েব অ্যাপ্লিকেশন দ্রুত তৈরিতে সহায়তা করে।</li>
+                  <li><strong class="font-semibold text-slate-900">Next.js:</strong> এটি React-এর ওপর নির্মিত একটি জনপ্রিয় ফুল-স্ট্যাক ফ্রেমওয়ার্ক। এতে Server-Side Rendering (SSR), Static Site Generation (SSG), রাউটিং ও SEO অপ্টিমাইজেশনের মতো উন্নত সুবিধা পাওয়া যায়।</li>
+                  <li><strong class="font-semibold text-slate-900">Node.js / Express.js:</strong> Node.js সার্ভার সাইডে JavaScript চালানোর পরিবেশ তৈরি করে এবং Express.js হলো Node.js-এর ওপর নির্মিত একটি হালকা ও দ্রুত ব্যাক-এন্ড ফ্রেমওয়ার্ক, যা ওয়েব সার্ভার ও API তৈরিতে ব্যবহৃত হয়।</li>
+                </ul>
+              </div>
+            `;
+          }
+        },
+        {
+          id: "es-4",
+          category: "essay",
+          categoryLabel: "রচনামূলক",
+          question: "৪। ওয়েবসাইটে সিএসএস ব্যবহারের সুবিধা ও অসুবিধা লেখ।",
+          plainAnswer:
+            "ওয়েবসাইটে CSS ব্যবহারের সুবিধা:\n- কনটেন্ট ও ডিজাইন আলাদা রাখা: HTML-এ শুধু কাঠামো এবং CSS-এ ডিজাইন ও লেআউট রাখায় কোড পরিষ্কার, পঠনযোগ্য ও সহজে রক্ষণাবেক্ষণযোগ্য থাকে।\n- সময় ও শ্রম সাশ্রয়: একটিমাত্র এক্সটার্নাল CSS ফাইলের মাধ্যমে পুরো ওয়েবসাইটের একাধিক পেজের রঙ, ফন্ট, স্পেসিং ও লেআউট একসাথে নিয়ন্ত্রণ করা যায়।\n- পেজ লোডিং গতি বৃদ্ধি: ব্রাউজার একবার CSS ফাইল ক্যাশে করলে পরবর্তী পেজগুলোতে তা পুনরায় ডাউনলোড করতে হয় না, ফলে ওয়েবসাইট দ্রুত লোড হয়।\n- রেসপন্সিভ ডিজাইনে সহায়তা: Media Queries, Flexbox ও Grid ব্যবহার করে ডেস্কটপ থেকে মোবাইল—সব স্ক্রিনের উপযোগী লেআউট তৈরি করা সহজ হয়।\n- সমন্বিত ভিজ্যুয়াল স্টাইল: পুরো সাইটে রঙ, টাইপোগ্রাফি ও ডিজাইনের ধারাবাহিকতা বজায় রাখা যায়।\n\nওয়েবসাইটে CSS ব্যবহারের অসুবিধা:\n- ব্রাউজার সামঞ্জস্যতার সমস্যা: ভিন্ন ভিন্ন ব্রাউজার বা পুরোনো ভার্সনে কিছু নতুন CSS প্রপার্টি বা লেআউট আচরণগত পার্থক্য দেখাতে পারে।\n- বড় প্রজেক্টে জটিলতা: সুনির্দিষ্ট নিয়ম ও কাঠামো না মানলে বড় ওয়েবসাইটে CSS ফাইল খুব বড় হয়ে যায় এবং Specificity বা Cascade-এর কারণে স্টাইল ওভাররাইড বা ডিবাগ করা কঠিন হতে পারে।\n- ভিন্ন ভার্সন ও সাপোর্ট: নতুন ফিচার যুক্ত হওয়ার সাথে সাথে পুরোনো ডিভাইস বা ব্রাউজারে পূর্ণ সমর্থন না পাওয়ার ঝুঁকি থাকে।",
+          renderHtml: function () {
+            return `
+              <div class="space-y-4 text-slate-700 leading-relaxed">
+                <div>
+                  <h4 class="font-bold text-slate-900 mb-1.5">ওয়েবসাইটে CSS ব্যবহারের সুবিধা:</h4>
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong class="font-semibold text-slate-900">কনটেন্ট ও ডিজাইন আলাদা রাখা:</strong> HTML-এ শুধু কাঠামো এবং CSS-এ ডিজাইন ও লেআউট রাখায় কোড পরিষ্কার, পঠনযোগ্য ও সহজে রক্ষণাবেক্ষণযোগ্য থাকে।</li>
+                    <li><strong class="font-semibold text-slate-900">সময় ও শ্রম সাশ্রয়:</strong> একটিমাত্র এক্সটার্নাল CSS ফাইলের মাধ্যমে পুরো ওয়েবসাইটের একাধিক পেজের রঙ, ফন্ট, স্পেসিং ও লেআউট একসাথে নিয়ন্ত্রণ করা যায়।</li>
+                    <li><strong class="font-semibold text-slate-900">পেজ লোডিং গতি বৃদ্ধি:</strong> ব্রাউজার একবার CSS ফাইল ক্যাশে করলে পরবর্তী পেজগুলোতে তা পুনরায় ডাউনলোড করতে হয় না, ফলে ওয়েবসাইট দ্রুত লোড হয়।</li>
+                    <li><strong class="font-semibold text-slate-900">রেসপন্সিভ ডিজাইনে সহায়তা:</strong> Media Queries, Flexbox ও Grid ব্যবহার করে ডেস্কটপ থেকে মোবাইল—সব স্ক্রিনের উপযোগী লেআউট তৈরি করা সহজ হয়।</li>
+                    <li><strong class="font-semibold text-slate-900">সমন্বিত ভিজ্যুয়াল স্টাইল:</strong> পুরো সাইটে রঙ, টাইপোগ্রাফি ও ডিজাইনের ধারাবাহিকতা বজায় রাখা যায়।</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 class="font-bold text-slate-900 mb-1.5">ওয়েবসাইটে CSS ব্যবহারের অসুবিধা:</h4>
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong class="font-semibold text-slate-900">ব্রাউজার সামঞ্জস্যতার সমস্যা:</strong> ভিন্ন ভিন্ন ব্রাউজার বা পুরোনো ভার্সনে কিছু নতুন CSS প্রপার্টি বা লেআউট আচরণগত পার্থক্য দেখাতে পারে।</li>
+                    <li><strong class="font-semibold text-slate-900">বড় প্রজেক্টে জটিলতা:</strong> সুনির্দিষ্ট নিয়ম ও কাঠামো না মানলে বড় ওয়েবসাইটে CSS ফাইল খুব বড় হয়ে যায় এবং Specificity বা Cascade-এর কারণে স্টাইল ওভাররাইড বা ডিবাগ করা কঠিন হতে পারে।</li>
+                    <li><strong class="font-semibold text-slate-900">ভিন্ন ভার্সন ও সাপোর্ট:</strong> নতুন ফিচার যুক্ত হওয়ার সাথে সাথে পুরোনো ডিভাইস বা ব্রাউজারে পূর্ণ সমর্থন না পাওয়ার ঝুঁকি থাকে।</li>
+                  </ul>
+                </div>
+              </div>
+            `;
+          }
+        }
+      ];
+
+      // Application state
+      const state = {
+        activeCategory: "all",
+        searchQuery: ""
+      };
+
+      // DOM element references
+      const listVeryShort = document.getElementById("list-very-short");
+      const listShort = document.getElementById("list-short");
+      const listEssay = document.getElementById("list-essay");
+      const sectionVeryShort = document.getElementById("section-very-short");
+      const sectionShort = document.getElementById("section-short");
+      const sectionEssay = document.getElementById("section-essay");
+      const searchInput = document.getElementById("search-input");
+      const clearSearchBtn = document.getElementById("clear-search-btn");
+      const expandAllBtn = document.getElementById("expand-all-btn");
+      const collapseAllBtn = document.getElementById("collapse-all-btn");
+      const resetFiltersBtn = document.getElementById("reset-filters-btn");
+      const resultsSummary = document.getElementById("results-summary");
+      const emptyState = document.getElementById("empty-state");
+      const copyFeedback = document.getElementById("copy-feedback");
+      const categoryTabs = Array.from(document.querySelectorAll(".category-tab"));
+
+      let copyTimeoutId = null;
+
+      /**
+       * Creates a single accordion/card DOM element for a Q&A item.
+       */
+      function createQaCard(item) {
+        const card = document.createElement("article");
+        card.className =
+          "accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-indigo-300 transition overflow-hidden";
+        card.dataset.id = item.id;
+        card.dataset.category = item.category;
+        card.dataset.open = "false";
+
+        // Header button to toggle accordion
+        const headerRow = document.createElement("div");
+        headerRow.className = "flex items-start justify-between gap-3 p-4 sm:p-5";
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className =
+          "flex-1 text-left flex items-start justify-between gap-3 cursor-pointer focus:outline-none group";
+        toggleBtn.setAttribute("aria-expanded", "false");
+        toggleBtn.setAttribute("aria-controls", `panel-${item.id}`);
+
+        const questionText = document.createElement("span");
+        questionText.className =
+          "text-base sm:text-lg font-semibold text-slate-900 group-hover:text-indigo-700 transition leading-snug";
+        questionText.textContent = item.question;
+
+        const chevron = document.createElement("span");
+        chevron.className =
+          "chevron-icon mt-1 shrink-0 w-6 h-6 rounded-full bg-slate-100 text-slate-600 group-hover:bg-indigo-50 group-hover:text-indigo-600 flex items-center justify-center";
+        chevron.setAttribute("aria-hidden", "true");
+        chevron.innerHTML = `
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        `;
+
+        toggleBtn.appendChild(questionText);
+        toggleBtn.appendChild(chevron);
+
+        // Copy answer button
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.title = "উত্তর কপি করুন";
+        copyBtn.setAttribute("aria-label", `${item.question} এর উত্তর কপি করুন`);
+        copyBtn.className =
+          "shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200 transition cursor-pointer flex items-center gap-1";
+        copyBtn.innerHTML = `
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>কপি</span>
+        `;
+
+        toggleBtn.addEventListener("click", () => {
+          const isOpen = card.dataset.open === "true";
+          setCardOpen(card, !isOpen);
+        });
+
+        copyBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          copyAnswerToClipboard(item, copyBtn);
+        });
+
+        headerRow.appendChild(toggleBtn);
+        headerRow.appendChild(copyBtn);
+
+        // Collapsible panel
+        const panel = document.createElement("div");
+        panel.id = `panel-${item.id}`;
+        panel.className = "accordion-panel";
+
+        const panelInner = document.createElement("div");
+        panelInner.className = "accordion-inner";
+
+        const answerBody = document.createElement("div");
+        answerBody.className =
+          "px-4 sm:px-5 pb-5 pt-3 border-t border-slate-100 bg-slate-50/50 text-sm sm:text-base";
+        answerBody.innerHTML = item.renderHtml();
+
+        panelInner.appendChild(answerBody);
+        panel.appendChild(panelInner);
+
+        card.appendChild(headerRow);
+        card.appendChild(panel);
+
+        return card;
+      }
+
+      /**
+       * Opens or closes an individual accordion card.
+       */
+      function setCardOpen(card, open) {
+        card.dataset.open = open ? "true" : "false";
+        const btn = card.querySelector("button[aria-expanded]");
+        if (btn) {
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+      }
+
+      /**
+       * Copies question and answer text to clipboard using document.execCommand fallback
+       * alongside Clipboard API for maximum iframe compatibility.
+       */
+      function copyAnswerToClipboard(item, buttonEl) {
+        const textToCopy = `${item.question}\n${item.plainAnswer}`;
+        let copied = false;
+
+        try {
+          const textarea = document.createElement("textarea");
+          textarea.value = textToCopy;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.left = "-9999px";
+          document.body.appendChild(textarea);
+          textarea.select();
+          copied = document.execCommand("copy");
+          document.body.removeChild(textarea);
+        } catch (err) {
+          copied = false;
+        }
+
+        if (!copied && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(textToCopy).catch(() => {});
+        }
+
+        // Visual button & status confirmation
+        const labelSpan = buttonEl.querySelector("span");
+        const originalText = labelSpan ? labelSpan.textContent : "কপি";
+        if (labelSpan) {
+          labelSpan.textContent = "কপি হয়েছে";
+        }
+        buttonEl.classList.add("bg-emerald-50", "text-emerald-700", "border-emerald-200");
+
+        if (copyFeedback) {
+          copyFeedback.textContent = `"${item.question}" এর উত্তর কপি হয়েছে!`;
+          copyFeedback.classList.remove("opacity-0");
+          if (copyTimeoutId) {
+            clearTimeout(copyTimeoutId);
+          }
+          copyTimeoutId = setTimeout(() => {
+            copyFeedback.classList.add("opacity-0");
+          }, 2200);
+        }
+
+        setTimeout(() => {
+          if (labelSpan) {
+            labelSpan.textContent = originalText;
+          }
+          buttonEl.classList.remove("bg-emerald-50", "text-emerald-700", "border-emerald-200");
+        }, 1600);
+      }
+
+      /**
+       * Renders all cards into their respective category containers.
+       */
+      function renderInitialCards() {
+        QA_DATA.forEach((item) => {
+          const card = createQaCard(item);
+          if (item.category === "very-short") {
+            listVeryShort.appendChild(card);
+          } else if (item.category === "short") {
+            listShort.appendChild(card);
+          } else if (item.category === "essay") {
+            listEssay.appendChild(card);
+          }
+        });
+      }
+
+      /**
+       * Updates tab active styling and filters visible cards/sections based on category & search query.
+       */
+      function applyFilters() {
+        const query = state.searchQuery.trim().toLowerCase();
+        const activeCat = state.activeCategory;
+
+        // Update tab states
+        categoryTabs.forEach((tab) => {
+          const isSelected = tab.dataset.category === activeCat;
+          tab.setAttribute("aria-selected", isSelected ? "true" : "false");
+          if (isSelected) {
+            tab.className =
+              "category-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-indigo-600 text-white shadow-sm";
+          } else {
+            tab.className =
+              "category-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+          }
+        });
+
+        // Toggle clear search button
+        if (query.length > 0) {
+          clearSearchBtn.classList.remove("hidden");
+          clearSearchBtn.classList.add("flex");
+        } else {
+          clearSearchBtn.classList.add("hidden");
+          clearSearchBtn.classList.remove("flex");
+        }
+
+        let visibleTotal = 0;
+        const sectionCounts = {
+          "very-short": 0,
+          short: 0,
+          essay: 0
+        };
+
+        QA_DATA.forEach((item) => {
+          const cardEl = document.querySelector(`[data-id="${item.id}"]`);
+          if (!cardEl) return;
+
+          const matchesCategory = activeCat === "all" || item.category === activeCat;
+          const haystack = `${item.question} ${item.plainAnswer}`.toLowerCase();
+          const matchesQuery = query === "" || haystack.includes(query);
+
+          const isVisible = matchesCategory && matchesQuery;
+          cardEl.classList.toggle("hidden", !isVisible);
+
+          // Automatically expand matching cards when user types a search query
+          if (isVisible && query !== "") {
+            setCardOpen(cardEl, true);
+          }
+
+          if (isVisible) {
+            visibleTotal += 1;
+            sectionCounts[item.category] += 1;
+          }
+        });
+
+        // Show/hide category sections based on matching cards
+        sectionVeryShort.classList.toggle("hidden", sectionCounts["very-short"] === 0);
+        sectionShort.classList.toggle("hidden", sectionCounts.short === 0);
+        sectionEssay.classList.toggle("hidden", sectionCounts.essay === 0);
+
+        // Show/hide empty state
+        emptyState.classList.toggle("hidden", visibleTotal > 0);
+
+        // Update summary counter
+        if (query === "" && activeCat === "all") {
+          resultsSummary.textContent = `মোট ${visibleTotal}টি প্রশ্ন ও উত্তর প্রদর্শিত হচ্ছে`;
+        } else {
+          resultsSummary.textContent = `${visibleTotal}টি প্রশ্ন ও উত্তর পাওয়া গেছে`;
+        }
+      }
+
+      // Event Listeners
+      categoryTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          state.activeCategory = tab.dataset.category || "all";
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value || "";
+        applyFilters();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        state.searchQuery = "";
+        applyFilters();
+        searchInput.focus();
+      });
+
+      expandAllBtn.addEventListener("click", () => {
+        const visibleCards = Array.from(document.querySelectorAll(".accordion-item:not(.hidden)"));
+        visibleCards.forEach((card) => setCardOpen(card, true));
+      });
+
+      collapseAllBtn.addEventListener("click", () => {
+        const allCards = Array.from(document.querySelectorAll(".accordion-item"));
+        allCards.forEach((card) => setCardOpen(card, false));
+      });
+
+      resetFiltersBtn.addEventListener("click", () => {
+        state.activeCategory = "all";
+        state.searchQuery = "";
+        searchInput.value = "";
+        applyFilters();
+      });
+
+      // Initialize app on load
+      renderInitialCards();
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>
