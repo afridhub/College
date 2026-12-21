@@ -4,6 +4,7 @@ A collection of Java programming exercises and interactive college study resourc
 
 ## Structure
 
+- `environmental-studies/` - Environmental Studies exam material
 - `digital-electronics/` - Digital Electronics II exam material
 - `web-design-development/` - Web Design & Development I exam material
 - `java-programming/` - Java programs and exam preparation material
