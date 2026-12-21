@@ -3,167 +3,146 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111312">
-  <meta name="description" content="A personal collection of college study tools, programming notes, and interactive learning resources.">
-  <title>Study space — College resources</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23c9f27a'/%3E%3Cpath d='M18 18h28v6H25v8h18v6H25v8h21v6H18z' fill='%23111312'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f4f1e8">
+  <meta name="description" content="A personal collection of college study guides, practice programs, and interactive resources.">
+  <title>College — Learning Library</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #111312;
-      --surface: #191c1a;
-      --surface-raised: #202421;
-      --line: #303632;
-      --text: #f0f2ed;
-      --muted: #a0a9a0;
-      --accent: #c9f27a;
-      --accent-ink: #1b2411;
-      --orange: #f6a982;
-      --blue: #a5c8ff;
-      --violet: #d3b8ff;
+      --paper: #f4f1e8;
+      --ink: #1d1d1a;
+      --muted: #74756e;
+      --line: #d8d5ca;
+      --lime: #d8ff73;
+      --orange: #ff9e66;
+      --blue: #86b8ff;
+      --lavender: #c7b7ff;
+      --white: #fffef9;
     }
 
     * { box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       min-width: 320px;
       margin: 0;
-      background:
-        radial-gradient(ellipse at 87% 2%, rgb(91 123 67 / 12%), transparent 30rem),
-        var(--bg);
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
     a { color: inherit; }
 
-    .icon-sprite {
-      position: absolute;
-      width: 0;
-      height: 0;
-      overflow: hidden;
+    .shell {
+      width: min(1180px, calc(100% - 48px));
+      margin-inline: auto;
     }
 
-    .icon {
-      width: 1.15rem;
-      height: 1.15rem;
-      fill: none;
-      stroke: currentColor;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-width: 1.7;
-      flex: 0 0 auto;
-    }
-
-    .page-shell {
-      width: 100%;
-      margin: 0;
-      padding: 0 clamp(20px, 4vw, 72px);
-    }
-
-    .topbar {
+    header {
+      height: 84px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 88px;
-      border-bottom: 1px solid rgb(255 255 255 / 7%);
+      border-bottom: 1px solid var(--line);
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       text-decoration: none;
     }
 
     .brand-mark {
-      display: grid;
       width: 38px;
       height: 38px;
+      display: grid;
       place-items: center;
-      border-radius: 12px;
-      background: var(--accent);
-      color: var(--accent-ink);
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 3px 3px 0 var(--ink);
     }
 
-    .brand-mark .icon { width: 21px; height: 21px; stroke-width: 2; }
-
-    .brand-name {
-      font-size: 15px;
-      font-weight: 650;
-      letter-spacing: -.025em;
+    .brand-mark svg {
+      width: 18px;
+      height: 18px;
     }
 
-    .brand-caption {
+    .brand strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .brand small {
+      display: block;
       margin-top: 2px;
       color: var(--muted);
-      font-size: 11px;
-      letter-spacing: .025em;
-    }
-
-    .topbar-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .online-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px rgb(201 242 122 / 65%);
-    }
-
-    main { padding-bottom: 68px; }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 264px;
-      align-items: center;
-      gap: 52px;
-      padding: 82px 0 68px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 20px;
-      color: var(--accent);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: .14em;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
     }
 
-    .eyebrow .icon { width: 14px; height: 14px; }
-
-    h1 {
-      max-width: 650px;
-      margin: 0;
-      font-size: clamp(42px, 7vw, 72px);
-      font-weight: 590;
-      letter-spacing: -.075em;
-      line-height: .99;
+    .header-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
     }
 
-    h1 span {
-      color: var(--accent);
+    .header-link span {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .header-link:hover span {
+      transform: rotate(45deg);
+      background: var(--lime);
+    }
+
+    .hero {
+      min-height: 470px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.45fr);
+      align-items: end;
+      gap: 42px;
+      padding: 64px 0 58px;
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      margin: 0;
       font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(60px, 8.4vw, 112px);
+      font-weight: 500;
+      line-height: 0.86;
+      letter-spacing: -7px;
+    }
+
+    .hero h1 em {
+      position: relative;
+      display: inline-block;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--ink);
       font-weight: 400;
-      font-style: italic;
-      letter-spacing: -.06em;
     }
 
     .hero-copy {
-      max-width: 490px;
-      margin: 23px 0 0;
+      max-width: 380px;
+      margin: 30px 0 0;
       color: var(--muted);
       font-size: 15px;
       line-height: 1.75;
@@ -171,474 +150,382 @@
 
     .hero-aside {
       position: relative;
-      min-height: 206px;
+      margin-bottom: 2px;
       padding: 24px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: linear-gradient(145deg, rgb(255 255 255 / 4%), transparent 80%), var(--surface);
+      border: 1px solid var(--ink);
+      border-radius: 20px 20px 20px 4px;
+      background: var(--lime);
+      box-shadow: 7px 7px 0 var(--ink);
+      transform: rotate(-1deg);
     }
 
-    .aside-orbit {
-      position: absolute;
-      right: -44px;
-      bottom: -72px;
-      width: 180px;
-      height: 180px;
-      border: 1px solid rgb(201 242 122 / 18%);
-      border-radius: 50%;
-    }
-
-    .aside-orbit::before,
-    .aside-orbit::after {
-      position: absolute;
-      inset: 18px;
-      border: 1px solid rgb(201 242 122 / 15%);
-      border-radius: 50%;
+    .hero-aside::after {
       content: "";
+      position: absolute;
+      right: 28px;
+      bottom: -17px;
+      width: 28px;
+      height: 28px;
+      border-right: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      background: var(--lime);
+      transform: rotate(45deg);
     }
 
-    .aside-orbit::after { inset: 38px; }
-
-    .aside-icon {
-      display: grid;
-      width: 42px;
-      height: 42px;
-      place-items: center;
-      margin-bottom: 28px;
-      border-radius: 13px;
-      background: rgb(201 242 122 / 11%);
-      color: var(--accent);
+    .hero-aside .number {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 54px;
+      line-height: 1;
+      letter-spacing: -3px;
     }
 
-    .aside-icon .icon { width: 21px; height: 21px; }
-
-    .aside-label {
-      margin: 0 0 8px;
-      color: var(--muted);
+    .hero-aside p {
+      margin: 10px 0 0;
       font-size: 11px;
-      font-weight: 650;
-      letter-spacing: .09em;
+      font-weight: 850;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
     }
 
-    .aside-title {
-      position: relative;
-      margin: 0;
-      font-size: 17px;
-      font-weight: 560;
-      letter-spacing: -.03em;
+    .library {
+      padding: 44px 0 72px;
+      border-top: 1px solid var(--ink);
     }
 
-    .section-heading {
+    .section-head {
       display: flex;
       align-items: end;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
       margin-bottom: 22px;
     }
 
-    .section-kicker {
-      margin: 0 0 8px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 650;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    h2 {
+    .section-head h2 {
       margin: 0;
-      font-size: 25px;
-      font-weight: 560;
-      letter-spacing: -.045em;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 38px;
+      font-weight: 500;
+      letter-spacing: -2px;
     }
 
-    .resource-count {
+    .section-head p {
+      margin: 6px 0 0;
       color: var(--muted);
       font-size: 12px;
     }
 
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 7px;
+    }
+
+    .filter {
+      min-height: 34px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter:hover,
+    .filter.active {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--white);
+    }
+
     .resource-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 15px;
-    }
-
-    .programs { margin-top: 54px; }
-
-    .program-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .program-card {
-      display: flex;
-      min-width: 0;
-      align-items: center;
-      gap: 13px;
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--surface);
-      text-decoration: none;
-      transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
-    }
-
-    .program-card:hover,
-    .program-card:focus-visible {
-      transform: translateY(-2px);
-      border-color: rgb(201 242 122 / 48%);
-      background: var(--surface-raised);
-      outline: none;
-    }
-
-    .program-card:focus-visible { box-shadow: 0 0 0 3px rgb(201 242 122 / 20%); }
-
-    .program-icon {
-      display: grid;
-      width: 38px;
-      height: 38px;
-      flex: 0 0 auto;
-      place-items: center;
-      border-radius: 11px;
-      background: rgb(201 242 122 / 10%);
-      color: var(--accent);
-    }
-
-    .program-icon .icon { width: 18px; height: 18px; }
-
-    .program-info { min-width: 0; }
-
-    .program-name {
-      display: block;
-      overflow: hidden;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 580;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .program-type {
-      display: block;
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: 10px;
-    }
-
-    .program-arrow {
-      width: 15px;
-      height: 15px;
-      margin-left: auto;
-      color: var(--muted);
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
     }
 
     .resource-card {
-      --card-accent: var(--accent);
+      --accent: var(--lime);
+      position: relative;
+      grid-column: span 4;
+      min-height: 320px;
       display: flex;
-      min-height: 250px;
       flex-direction: column;
-      padding: 21px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: linear-gradient(155deg, rgb(255 255 255 / 2%), transparent 55%), var(--surface);
+      overflow: hidden;
+      border: 1px solid var(--ink);
+      border-radius: 18px;
+      background: var(--white);
       text-decoration: none;
-      transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+      transition: transform 180ms ease, box-shadow 180ms ease;
     }
+
+    .resource-card.wide { grid-column: span 8; }
+    .resource-card.tall { min-height: 360px; }
+    .resource-card[data-type="interactive"] { --accent: var(--blue); }
+    .resource-card[data-type="exam"] { --accent: var(--orange); }
+    .resource-card[data-type="practice"] { --accent: var(--lavender); }
 
     .resource-card:hover,
     .resource-card:focus-visible {
-      transform: translateY(-4px);
-      border-color: color-mix(in srgb, var(--card-accent) 60%, var(--line));
-      background-color: var(--surface-raised);
+      transform: translateY(-5px);
+      box-shadow: 7px 7px 0 var(--ink);
       outline: none;
     }
 
-    .resource-card:focus-visible { box-shadow: 0 0 0 3px rgb(201 242 122 / 20%); }
-
-    .resource-card.java { --card-accent: var(--orange); }
-    .resource-card.exam { --card-accent: var(--orange); }
-    .resource-card.logic { --card-accent: var(--blue); }
-    .resource-card.misc { --card-accent: var(--violet); }
-
-    .card-topline {
+    .card-art {
+      height: 118px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
+      padding: 17px;
+      border-bottom: 1px solid var(--ink);
+      background:
+        radial-gradient(circle at 82% 38%, var(--white) 0 17px, transparent 18px),
+        var(--accent);
     }
 
-    .card-icon {
-      display: grid;
-      width: 43px;
-      height: 43px;
-      place-items: center;
-      border: 1px solid color-mix(in srgb, var(--card-accent) 23%, transparent);
-      border-radius: 13px;
-      background: color-mix(in srgb, var(--card-accent) 10%, transparent);
-      color: var(--card-accent);
+    .wide .card-art {
+      height: 132px;
     }
 
-    .card-icon .icon { width: 21px; height: 21px; }
+    .card-index {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 38px;
+      line-height: 1;
+      letter-spacing: -2px;
+    }
 
     .card-tag {
-      padding: 6px 9px;
-      border: 1px solid var(--line);
+      padding: 7px 9px;
+      border: 1px solid var(--ink);
       border-radius: 999px;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .025em;
+      background: var(--white);
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
     }
 
-    .card-content { margin-top: 23px; }
+    .card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 21px;
+    }
 
-    .card-title {
+    .card-body h3 {
       margin: 0;
-      font-size: 17px;
-      font-weight: 580;
-      letter-spacing: -.035em;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      font-weight: 500;
+      letter-spacing: -1.2px;
     }
 
-    .card-description {
-      margin: 9px 0 0;
+    .card-body p {
+      margin: 9px 0 18px;
       color: var(--muted);
       font-size: 12px;
       line-height: 1.65;
     }
 
-    .card-footer {
+    .card-action {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-top: auto;
-      padding-top: 20px;
-      color: var(--card-accent);
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
       font-size: 11px;
-      font-weight: 650;
+      font-weight: 900;
     }
 
-    .card-arrow {
+    .arrow {
+      width: 30px;
+      height: 30px;
       display: grid;
-      width: 29px;
-      height: 29px;
       place-items: center;
-      border: 1px solid color-mix(in srgb, var(--card-accent) 27%, transparent);
+      border: 1px solid var(--ink);
       border-radius: 50%;
+      background: var(--accent);
       transition: transform 180ms ease;
     }
 
-    .exam-links {
-      display: grid;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 20px;
+    .resource-card:hover .arrow {
+      transform: rotate(45deg);
     }
 
-    .exam-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 42px;
-      padding: 10px 12px;
-      border: 1px solid color-mix(in srgb, var(--card-accent) 20%, var(--line));
-      border-radius: 10px;
-      color: var(--card-accent);
-      font-size: 11px;
-      font-weight: 650;
-      text-decoration: none;
-      transition: background-color 180ms ease, border-color 180ms ease;
-    }
 
-    .exam-link:hover,
-    .exam-link:focus-visible {
-      border-color: color-mix(in srgb, var(--card-accent) 55%, var(--line));
-      background: color-mix(in srgb, var(--card-accent) 8%, transparent);
-      outline: none;
-    }
-
-    .resource-card:hover .card-arrow { transform: translate(2px, -2px); }
-    .card-arrow .icon { width: 14px; height: 14px; }
-
-    .bottom-note {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 25px;
-      padding: 18px 20px;
-      border: 1px solid rgb(255 255 255 / 6%);
-      border-radius: 14px;
-      background: rgb(255 255 255 / 2%);
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    .bottom-note .icon { color: var(--accent); }
-    .bottom-note strong { color: var(--text); font-weight: 560; }
+    [hidden] { display: none !important; }
 
     footer {
+      min-height: 96px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      padding: 20px 0 28px;
-      border-top: 1px solid rgb(255 255 255 / 7%);
-      color: #788078;
+      border-top: 1px solid var(--ink);
+      color: var(--muted);
       font-size: 11px;
     }
 
-    footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--accent); }
-
-    @media (max-width: 760px) {
-      .page-shell { padding-inline: 20px; }
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 34px;
-        padding: 64px 0 52px;
-      }
-      .hero-aside {
-        display: grid;
-        min-height: auto;
-        grid-template-columns: auto 1fr;
-        align-items: center;
-        column-gap: 16px;
-        padding: 17px;
-      }
-      .aside-icon { grid-row: span 2; margin: 0; }
-      .aside-label { margin-bottom: 4px; }
-      .aside-title { font-size: 15px; }
-      .resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    footer a {
+      font-weight: 800;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
     }
 
-    @media (max-width: 520px) {
-      .page-shell { padding-inline: 18px; }
-      .topbar { min-height: 72px; }
-      .topbar-note { font-size: 0; }
-      .topbar-note .online-dot { width: 8px; height: 8px; }
-      .hero { padding: 55px 0 45px; }
-      .eyebrow { margin-bottom: 16px; }
-      h1 { font-size: clamp(43px, 13vw, 62px); }
-      .hero-copy { margin-top: 18px; font-size: 14px; }
-      .section-heading { align-items: center; }
-      h2 { font-size: 22px; }
-      .resource-grid,
-      .program-grid { grid-template-columns: 1fr; }
-      .resource-grid { gap: 11px; }
-      .resource-card { min-height: 218px; padding: 19px; }
-      .bottom-note { align-items: flex-start; }
-      footer { flex-direction: column; gap: 8px; }
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr 240px;
+      }
+
+      .resource-card,
+      .resource-card.wide {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .shell {
+        width: min(100% - 32px, 1180px);
+      }
+
+      header { height: 72px; }
+      .brand small { display: none; }
+
+      .header-link {
+        font-size: 0;
+      }
+
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 38px;
+        padding: 52px 0 44px;
+      }
+
+      .hero h1 {
+        font-size: clamp(56px, 20vw, 78px);
+        letter-spacing: -5px;
+      }
+
+      .hero h1 em {
+        -webkit-text-stroke-width: 1.5px;
+      }
+
+      .hero-copy {
+        margin-top: 22px;
+      }
+
+      .hero-aside {
+        width: 82%;
+        margin-left: auto;
+      }
+
+      .library {
+        padding-top: 34px;
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .section-head h2 { font-size: 32px; }
+
+      .filter-bar {
+        justify-content: flex-start;
+      }
+
+      .resource-card,
+      .resource-card.wide {
+        grid-column: 1 / -1;
+        min-height: 300px;
+      }
+
+      .wide .card-art {
+        height: 118px;
+      }
+
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      * {
         scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
 <body>
-  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="icon-book" viewBox="0 0 24 24">
-      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/>
-      <path d="M4 5.5v16M8 7h8M8 11h7"/>
-    </symbol>
-    <symbol id="icon-spark" viewBox="0 0 24 24">
-      <path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-2-5.8L4 11l6-2.2z"/>
-      <path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>
-    </symbol>
-    <symbol id="icon-code" viewBox="0 0 24 24">
-      <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>
-    </symbol>
-    <symbol id="icon-circuit" viewBox="0 0 24 24">
-      <path d="M4 12h4m8 0h4M8 7v10M16 7v10"/>
-      <path d="M8 8h4a4 4 0 0 1 0 8H8z"/>
-      <circle cx="4" cy="12" r="1.5"/><circle cx="20" cy="12" r="1.5"/>
-      <path d="M12 4v3m0 10v3"/>
-    </symbol>
-    <symbol id="icon-grid" viewBox="0 0 24 24">
-      <rect x="3" y="3" width="7" height="7" rx="1.5"/>
-      <rect x="14" y="3" width="7" height="7" rx="1.5"/>
-      <rect x="3" y="14" width="7" height="7" rx="1.5"/>
-      <rect x="14" y="14" width="7" height="7" rx="1.5"/>
-    </symbol>
-    <symbol id="icon-arrow" viewBox="0 0 24 24">
-      <path d="M7 17 17 7M7 7h10v10"/>
-    </symbol>
-    <symbol id="icon-lightbulb" viewBox="0 0 24 24">
-      <path d="M9 18h6m-5 3h4m-2-19a7 7 0 0 0-4 12.7c.7.5 1 1.2 1 2v.3h6V17c0-.8.3-1.5 1-2A7 7 0 0 0 12 2z"/>
-    </symbol>
-  </svg>
-
-  <div class="page-shell">
-    <header class="topbar">
-      <a class="brand" href="./" aria-label="Study space home">
-        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg></span>
+  <div class="shell">
+    <header>
+      <a class="brand" href="./" aria-label="College learning library home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v16H5.5A2.5 2.5 0 0 0 3 21.5z"/>
+            <path d="M3 5.5v16M7 7h9M7 11h7"/>
+          </svg>
+        </span>
         <span>
-          <span class="brand-name">Study space</span>
-          <span class="brand-caption">A personal learning library</span>
+          <strong>College</strong>
+          <small>Learning library</small>
         </span>
       </a>
-      <span class="topbar-note"><span class="online-dot"></span>Made for curious minds</span>
+      <a class="header-link" href="#library">
+        Browse resources
+        <span aria-hidden="true">↓</span>
+      </a>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="page-title">
         <div>
-          <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg>COLLEGE RESOURCE HUB</p>
-          <h1 id="page-title">A little space<br>to <span>learn more.</span></h1>
-          <p class="hero-copy">Notes, practice, and hands-on tools for the things I'm learning. Pick a subject and jump right in.</p>
+          <h1 id="page-title">Learn.<br><em>Practice.</em><br>Repeat.</h1>
+          <p class="hero-copy">A growing collection of study guides, visual tools, and practical exercises for the subjects that matter.</p>
         </div>
-        <aside class="hero-aside" aria-label="Study space note">
-          <span class="aside-orbit" aria-hidden="true"></span>
-          <span class="aside-icon"><svg class="icon" aria-hidden="true"><use href="#icon-lightbulb"/></svg></span>
-          <p class="aside-label">Your next idea starts here</p>
-          <p class="aside-title">Explore, practice, repeat.</p>
+        <aside class="hero-aside" aria-label="Library size">
+          <span class="number" id="resource-count">5</span>
+          <p>Study resources</p>
         </aside>
       </section>
 
-      <section aria-labelledby="resources-title">
-        <div class="section-heading">
+      <section class="library" id="library" aria-labelledby="library-title">
+        <div class="section-head">
           <div>
-            <p class="section-kicker">The collection</p>
-            <h2 id="resources-title">Pick up where you like</h2>
+            <h2 id="library-title">The collection</h2>
+            <p>Study materials and hands-on learning tools</p>
           </div>
-          <span class="resource-count">03 resources</span>
+          <div class="filter-bar" aria-label="Filter resources">
+            <button class="filter active" type="button" data-filter="all">All</button>
+            <button class="filter" type="button" data-filter="exam">Exam guides</button>
+            <button class="filter" type="button" data-filter="interactive">Interactive</button>
+            <button class="filter" type="button" data-filter="practice">Practice</button>
+          </div>
         </div>
 
-        <div class="resource-grid">
-          <div class="resource-card exam">
-            <div class="card-topline">
-              <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg></span>
-              <span class="card-tag">EXAM PREP</span>
+        <div class="resource-grid" id="resource-grid">
+          <a class="resource-card wide" data-type="exam" href="digital_electronics_ii_study_guide.html">
+            <div class="card-art">
+              <span class="card-index">01</span>
+              <span class="card-tag">Exam guide</span>
             </div>
-            <div class="card-content">
-              <h3 class="card-title">Exam prep</h3>
-              <p class="card-description">Choose a subject and open its study guide.</p>
+            <div class="card-body">
+              <h3>Digital Electronics II</h3>
+              <p>Question and answer study guide with concise explanations and visual diagrams.</p>
+              <span class="card-action">Open study guide <span class="arrow" aria-hidden="true">↗</span></span>
             </div>
-            <div class="exam-links">
-              <a class="exam-link" href="digital_electronics_ii_study_guide.html">
-                <span>Digital Electronics II</span>
-                <svg class="icon card-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-              </a>
-              <a class="exam-link" href="java-programming/java_programming_exam_prep.html">
-                <span>Java Programming</span>
-                <svg class="icon card-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-              </a>
-            </div>
-          </div>
+          </a>
 
-          <a class="resource-card logic" href="digital-logic/logic_gates_interactive_studio.html">
-            <div class="card-topline">
-              <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-circuit"/></svg></span>
-              <span class="card-tag">INTERACTIVE</span>
-            </div>
-            <div class="card-content">
-              <h3 class="card-title">Digital logic studio</h3>
-              <p class="card-description">Explore logic gates and build an intuitive feel for how digital circuits work.</p>
             </div>
             <div class="card-footer">
               <span>Launch the studio</span>
@@ -646,81 +533,99 @@
             </div>
           </a>
 
-          <a class="resource-card misc" href="misc/afrid.html">
-            <div class="card-topline">
-              <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg></span>
-              <span class="card-tag">PERSONAL</span>
+          <a class="resource-card" data-type="exam" href="java-programming/java_programming_exam_prep.html">
+            <div class="card-art">
+              <span class="card-index">03</span>
+              <span class="card-tag">Exam guide</span>
             </div>
-            <div class="card-content">
-              <h3 class="card-title">Miscellaneous</h3>
-              <p class="card-description">A small collection of personal experiments and odds and ends.</p>
-            </div>
-            <div class="card-footer">
-              <span>Take a look</span>
-              <span class="card-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></span>
+            <div class="card-body">
+              <h3>Java Programming</h3>
+              <p>Review core Java concepts, examples, and exam preparation material.</p>
+              <span class="card-action">Open study guide <span class="arrow" aria-hidden="true">↗</span></span>
             </div>
           </a>
-        </div>
 
-        <section class="programs" aria-labelledby="programs-title">
-          <div class="section-heading">
-            <div>
-              <p class="section-kicker">Java programming</p>
-              <h2 id="programs-title">Practice programs</h2>
+          <a class="resource-card" data-type="interactive" href="digital-logic/logic_gates_interactive_studio.html">
+            <div class="card-art">
+              <span class="card-index">04</span>
+              <span class="card-tag">Interactive</span>
             </div>
-            <span class="resource-count">07 source files</span>
-          </div>
+            <div class="card-body">
+              <h3>Logic Gates Studio</h3>
+              <p>Build an intuition for digital circuits through hands-on logic gate exploration.</p>
+              <span class="card-action">Launch studio <span class="arrow" aria-hidden="true">↗</span></span>
+            </div>
+          </a>
 
-          <div class="program-grid">
-            <a class="program-card" href="java-programming/CircleArea.java">
-              <span class="program-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg></span>
-              <span class="program-info"><span class="program-name">Circle area</span><span class="program-type">Java source</span></span>
-              <svg class="icon program-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="program-card" href="java-programming/EvenOdd.java">
-              <span class="program-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg></span>
-              <span class="program-info"><span class="program-name">Even or odd</span><span class="program-type">Java source</span></span>
-              <svg class="icon program-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="program-card" href="java-programming/ForLoop.java">
-              <span class="program-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg></span>
-              <span class="program-info"><span class="program-name">For loop</span><span class="program-type">Java source</span></span>
-              <svg class="icon program-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="program-card" href="java-programming/GreatestNumber.java">
-              <span class="program-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg></span>
-              <span class="program-info"><span class="program-name">Greatest number</span><span class="program-type">Java source</span></span>
-              <svg class="icon program-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="program-card" href="java-programming/SwitchProgram.java">
-              <span class="program-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg></span>
-              <span class="program-info"><span class="program-name">Switch program</span><span class="program-type">Java source</span></span>
-              <svg class="icon program-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="program-card" href="java-programming/TriangleArea.java">
-              <span class="program-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg></span>
-              <span class="program-info"><span class="program-name">Triangle area</span><span class="program-type">Java source</span></span>
-              <svg class="icon program-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="program-card" href="java-programming/WhileLoop.java">
-              <span class="program-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg></span>
-              <span class="program-info"><span class="program-name">While loop</span><span class="program-type">Java source</span></span>
-              <svg class="icon program-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-          </div>
-        </section>
+          <a class="resource-card wide" data-type="practice" href="misc/afrid.html">
+            <div class="card-art">
+              <span class="card-index">05</span>
+              <span class="card-tag">Personal</span>
+            </div>
+            <div class="card-body">
+              <h3>Miscellaneous Lab</h3>
+              <p>Small experiments, visual ideas, and work that does not fit a traditional subject folder.</p>
+              <span class="card-action">Explore the lab <span class="arrow" aria-hidden="true">↗</span></span>
+            </div>
+          </a>
 
-        <div class="bottom-note">
-          <svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg>
-          <span><strong>Keep exploring.</strong> This library grows as new ideas and study resources come along.</span>
+          <a class="resource-card" data-type="practice" href="java-programming/CircleArea.java">
+            <div class="card-art"><span class="card-index">06</span><span class="card-tag">Java</span></div>
+            <div class="card-body"><h3>Circle Area</h3><p>Calculate the area of a circle in a Java program.</p><span class="card-action">Open source <span class="arrow" aria-hidden="true">↗</span></span></div>
+          </a>
+          <a class="resource-card" data-type="practice" href="java-programming/EvenOdd.java">
+            <div class="card-art"><span class="card-index">07</span><span class="card-tag">Java</span></div>
+            <div class="card-body"><h3>Even or Odd</h3><p>Check whether a number is even or odd using Java.</p><span class="card-action">Open source <span class="arrow" aria-hidden="true">↗</span></span></div>
+          </a>
+          <a class="resource-card" data-type="practice" href="java-programming/ForLoop.java">
+            <div class="card-art"><span class="card-index">08</span><span class="card-tag">Java</span></div>
+            <div class="card-body"><h3>For Loop</h3><p>Practice repetition and iteration with a Java for loop.</p><span class="card-action">Open source <span class="arrow" aria-hidden="true">↗</span></span></div>
+          </a>
+          <a class="resource-card" data-type="practice" href="java-programming/GreatestNumber.java">
+            <div class="card-art"><span class="card-index">09</span><span class="card-tag">Java</span></div>
+            <div class="card-body"><h3>Greatest Number</h3><p>Compare values and find the greatest number in Java.</p><span class="card-action">Open source <span class="arrow" aria-hidden="true">↗</span></span></div>
+          </a>
+          <a class="resource-card" data-type="practice" href="java-programming/SwitchProgram.java">
+            <div class="card-art"><span class="card-index">10</span><span class="card-tag">Java</span></div>
+            <div class="card-body"><h3>Switch Program</h3><p>Explore branching with Java switch statements.</p><span class="card-action">Open source <span class="arrow" aria-hidden="true">↗</span></span></div>
+          </a>
+          <a class="resource-card" data-type="practice" href="java-programming/TriangleArea.java">
+            <div class="card-art"><span class="card-index">11</span><span class="card-tag">Java</span></div>
+            <div class="card-body"><h3>Triangle Area</h3><p>Calculate the area of a triangle using Java.</p><span class="card-action">Open source <span class="arrow" aria-hidden="true">↗</span></span></div>
+          </a>
+          <a class="resource-card" data-type="practice" href="java-programming/WhileLoop.java">
+            <div class="card-art"><span class="card-index">12</span><span class="card-tag">Java</span></div>
+            <div class="card-body"><h3>While Loop</h3><p>Practice condition-based repetition with a Java while loop.</p><span class="card-action">Open source <span class="arrow" aria-hidden="true">↗</span></span></div>
+          </a>
         </div>
       </section>
     </main>
 
     <footer>
-      <span>© <span id="year">2026</span> Study space · Made for learning</span>
+      <span>© <span id="year"></span> College Learning Library</span>
       <a href="README.md">About this collection</a>
     </footer>
   </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const filters = document.querySelectorAll(".filter");
+    const cards = document.querySelectorAll(".resource-card");
+    document.getElementById("resource-count").textContent = cards.length;
+
+    filters.forEach((button) => {
+      button.addEventListener("click", () => {
+        const type = button.dataset.filter;
+
+        filters.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+
+        cards.forEach((card) => {
+          card.hidden = type !== "all" && card.dataset.type !== type;
+        });
+      });
+    });
+  </script>
 </body>
 </html>
