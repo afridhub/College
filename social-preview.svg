@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f4f1e8"/>
+  <rect x="62" y="62" width="1076" height="506" rx="28" fill="#fffef9" stroke="#1d1d1a" stroke-width="5"/>
+  <rect x="62" y="62" width="1076" height="20" rx="10" fill="#d8ff73"/>
+  <circle cx="124" cy="145" r="38" fill="#d8ff73" stroke="#1d1d1a" stroke-width="5"/>
+  <path d="M111 127h25v8h-17v10h14v8h-14v21h-8z" fill="#1d1d1a"/>
+  <text x="185" y="155" fill="#74756e" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="3">COLLEGE LEARNING LIBRARY</text>
+  <text x="112" y="310" fill="#1d1d1a" font-family="Georgia, serif" font-size="112" letter-spacing="-6">Learn. Practice.</text>
+  <text x="112" y="410" fill="#1d1d1a" font-family="Georgia, serif" font-size="112" font-style="italic" letter-spacing="-6">Keep growing.</text>
+  <rect x="112" y="478" width="328" height="48" rx="24" fill="#ff9e66" stroke="#1d1d1a" stroke-width="3"/>
+  <text x="276" y="510" fill="#1d1d1a" font-family="Arial, sans-serif" font-size="20" font-weight="800" text-anchor="middle">STUDY RESOURCES</text>
+</svg>
